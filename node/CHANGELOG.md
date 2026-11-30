@@ -10,6 +10,16 @@
 
 ### Fixed
 
+- Text typed into a list filter could be replaced by an earlier version of itself: when the user
+  paused, the filter was applied, and typing on before the list had caught up put the applied text
+  back into the input, dropping the characters typed since. The filter form (`FilterDiv`) now keeps
+  what the user typed and takes the filters over only when they change from outside it — a filter
+  reset, a saved query, browser navigation. (VD-2957)
+- The browser no longer autocorrects, capitalizes, spell-checks or offers earlier entries for the
+  text in a `SearchField` (and so in `SearchInput` and the `search` list filter); an autocorrection
+  applied on leaving the input replaced the searched name with another word. Pass
+  `slotProps.htmlInput` to turn one of them back on; `SearchFieldProps` no longer has the deprecated
+  `inputProps`, which `slotProps.htmlInput` replaces. (VD-2957)
 - In Firefox a preference set through the per-user store could fall back to its previous value
   right after it was saved: Firefox can answer `localStorage.getItem` with the value from before the
   last write, and `useStore` re-reads the store after each write. A widget added to the dashboard
