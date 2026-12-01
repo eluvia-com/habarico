@@ -1,6 +1,6 @@
 // @ts-nocheck
 import {cloneDeep, get, isEqual, mergeWith, set} from 'lodash-es';
-import React, {useEffect, useMemo} from 'react';
+import React, {useEffect, useMemo, useRef} from 'react';
 import {
   FilterLiveFormProps,
   FormGroupsProvider,
@@ -52,8 +52,15 @@ export const FilterLiveDiv = (props: FilterLiveDivProps) => {
   const {handleSubmit, getValues, reset, watch, formState} = formContext;
   const {isValid} = formState;
 
+  // True from a user edit until its debounced submit runs.
+  const hasPendingEdit = useRef(false);
+
   // Reapply filterValues when they change externally
   useEffect(() => {
+    // The form is ahead of these filterValues: resetting to them would drop what the user typed.
+    if (hasPendingEdit.current) {
+      return;
+    }
     const newValues = getFilterFormValues(getValues(), filterValues);
     const previousValues = getValues();
     if (!isEqual(newValues, previousValues)) {
@@ -65,6 +72,7 @@ export const FilterLiveDiv = (props: FilterLiveDivProps) => {
   }, [JSON.stringify(filterValues), getValues, reset]);
 
   const onSubmit = (values: any): void => {
+    hasPendingEdit.current = false;
     // Do not call setFilters if the form is invalid
     if (!isValid) {
       return;
@@ -80,6 +88,7 @@ export const FilterLiveDiv = (props: FilterLiveDivProps) => {
       // Check that the name is present to avoid setting filters when
       // watch was triggered by a reset
       if (name) {
+        hasPendingEdit.current = true;
         if (get(values, name) === '') {
           const newValues = cloneDeep(values);
           set(newValues, name, '');
