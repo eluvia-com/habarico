@@ -33,6 +33,8 @@
 ### Fixed
 
 - A neutral `soft` chip was hard to read in dark mode; its text is now grey 400 there. (PSNI-453)
+- `<Chip variant="soft">` and `variant="text"` failed to typecheck in an application: the type
+  declarations of the package lacked the two variants the theme adds. (PSNI-453)
 
 ## [7.4.0] — 2026-12-05
 

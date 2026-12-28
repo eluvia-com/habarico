@@ -1,5 +1,6 @@
-// Side-effect: loads the `theme.iconSet` module augmentation so consumers of this barrel
-// (and the `Icon` component) can see `theme.iconSet` without importing it separately.
+// Side-effects: load the module augmentations (`theme.iconSet`, the `soft` and `text` chip
+// variants) so they reach consumers of this barrel and the published type declarations.
+import './chipVariants';
 import './iconSet';
 
 export * from './shadows';
