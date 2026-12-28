@@ -7,7 +7,7 @@
     ],
     "subtle": [
       "radial-gradient(ellipse at 110% 0%, rgb(9 187 203 / 3%) 0%, transparent 60%)",
-      "radial-gradient(ellipse at 130% 100%, rgb(247 25 121 / 6%) 0%, transparent 80%)",
+      "radial-gradient(ellipse at 130% 100%, rgb(160 65 180 / 6%) 0%, transparent 80%)",
       "linear-gradient(rgb(252 253 253), rgb(247 249 251))"
     ],
     "neutral": [
@@ -23,7 +23,7 @@
     ],
     "subtle": [
       "radial-gradient(ellipse at 110% 0%, rgb(9 187 203 / 15%) 0%, transparent 60%)",
-      "radial-gradient(ellipse at 130% 100%, rgb(247 25 121 / 20%) 0%, transparent 80%)",
+      "radial-gradient(ellipse at 130% 100%, rgb(72 104 240 / 12%) 0%, transparent 80%)",
       "linear-gradient(rgb(20 26 33), rgb(20 26 33))"
     ],
     "neutral": [

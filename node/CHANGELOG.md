@@ -23,6 +23,13 @@
   (PSNI-453)
 - `HeaderActionsPortal` and `RegisterForm` are exported. (PSNI-453)
 
+### Changed
+
+- The accent in the lower right corner of the `subtle` background gradient (sidebar, menus,
+  popovers, side panels) is cooler than the magenta it was: violet in the light theme, a fainter
+  blue in the dark one. (PSNI-453)
+- The glow behind the active menu item is fainter in the dark theme. (PSNI-453)
+
 ### Fixed
 
 - A neutral `soft` chip was hard to read in dark mode; its text is now grey 400 there. (PSNI-453)

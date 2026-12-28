@@ -69,7 +69,7 @@ export function navigation(theme: Theme): NavigationConfig {
     activeHoverBackground: varAlpha(palette.primary.mainChannel, isLight ? 0.12 : 0.28),
     activeForeground: isLight ? palette.primary.dark : palette.primary.light,
     activeIcon: isLight ? palette.primary.main : palette.primary.lighter,
-    glow: varAlpha(palette.primary.lighterChannel, isLight ? 0.15 : 0.2),
+    glow: varAlpha(palette.primary.lighterChannel, isLight ? 0.15 : 0.12),
     treeLine: varAlpha(palette.grey['500Channel'], 0.32),
     separator: palette.background.default,
     collapseControlBackground: palette.background.default,
