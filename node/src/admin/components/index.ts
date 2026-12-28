@@ -10,6 +10,7 @@ export type {InputProps} from './inputs/types';
 export {ChangePasswordDialog, type ChangePasswordDialogProps} from './auth/ChangePasswordDialog';
 export {UpdateIdentityDialog, type UpdateIdentityDialogProps} from './auth/UpdateIdentityDialog';
 export {AuthPage, type AuthPageProps, type LoginNoticeSlot} from './auth/AuthPage';
+export {RegisterForm, type RegisterFormProps} from './auth/RegisterForm';
 export {ResetPasswordPage, type ResetPasswordPageProps} from './auth/ResetPasswordPage';
 export {LogoutPage} from './auth/LogoutPage';
 

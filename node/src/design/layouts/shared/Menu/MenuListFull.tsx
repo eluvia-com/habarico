@@ -1,7 +1,6 @@
 import React, {useState} from 'react';
 import {usePathname} from '@foundation/hooks/usePathname';
 import {Box, Collapse, ListItem, useTheme} from '@mui/material';
-import {varAlpha} from '../../../theme/utils';
 import {LayoutMenuItem} from '../../types';
 import {MenuItem} from './MenuItem';
 import {useActiveExpanded} from './useActiveExpanded';
@@ -68,7 +67,7 @@ const MenuListFullItem = ({item, level, onItemClick}: MenuListFullItemProps) => 
 export const MenuListFull = ({items, level, onItemClick}: MenuListFullProps) => {
   const theme = useTheme();
   const isSub = level >= 1;
-  const lineColor = varAlpha(theme.palette.grey['500Channel'], 0.32);
+  const lineColor = theme.navigation.treeLine;
   // Sub-items sit flush (gap 0), so a row is exactly the item height.
   const row = parseInt(String(theme.layout?.navItemHeight)) || 44;
   const half = row / 2;

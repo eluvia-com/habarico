@@ -5,7 +5,7 @@ import {varAlpha} from '../utils';
 // Types
 // ----------------------------------------------------------------------
 
-interface CustomShadows {
+export interface CustomShadows {
   z1?: string;
   z4?: string;
   z8?: string;
@@ -22,6 +22,7 @@ interface CustomShadows {
   error?: string;
   //
   card?: string;
+  metric?: string;
   dialog?: string;
   dropdown?: string;
   pinnedColumn?: string;
@@ -63,8 +64,8 @@ export function customShadows(intensity: number, theme: Theme) {
     //
     dialog: `0 0 2px 0 ${varAlpha(baseColorChannel, 0.2)}, 0 12px 24px -4px ${varAlpha(baseColorChannel, 0.12)}`,
     card: `0 0 2px 0 ${varAlpha(baseColorChannel, 0.2)}, 0 12px 24px -4px ${varAlpha(baseColorChannel, 0.12)}`,
+    metric: 'none',
     dropdown: theme.shadows[8],
-    // dropdown: `0 0 2px 0 ${varAlpha(baseColorChannel, 0.24)}, -20px 20px 40px -4px ${varAlpha(baseColorChannel, 0.24)}`,
     pinnedColumn: `0 0 10px ${varAlpha(baseColorChannel, 0.8)}`,
     //
     primary: createShadowColor(theme.palette.primary.mainChannel),

@@ -1,5 +1,32 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- `createBrandThemes({shared, light, dark})` builds the light and the dark theme of a brand from
+  one configuration; a per-mode value replaces the shared one, grouped options merge key by key.
+  (PSNI-453)
+- `createLightTheme` / `createDarkTheme` take the whole brand: `grey`, `common`, `background`,
+  `text`, `divider`, `actionColor`, `fonts`, `radius`, `customShadows`, `navigation` and
+  `components`. Text, backgrounds, overlays and shadows are derived from the given grey scale.
+  `colors`, `gradients` and `layout` may now name only what differs from the Habarico values.
+  (PSNI-453)
+- `theme.navigation` holds the colours of the sidebar, its collapsed rail, the mobile drawer and
+  the navigation footer apart from the content palette, so a sidebar can be dark beside light
+  content. (PSNI-453)
+- `composeComponents(base, extra)` lays MUI component overrides over others without dropping any:
+  default props merge, styles of a slot apply one after the other, `variants` concatenate. The
+  `components` option of the theme factories uses it over the library's own overrides. (PSNI-453)
+- `habarico/styles/fonts.css` loads the fonts of the default theme (DM Sans, Barlow). (PSNI-453)
+- The custom shadow `metric` frames the metric tiles of `ObjectHero`; `none` by default.
+  (PSNI-453)
+- `HeaderActionsPortal` and `RegisterForm` are exported. (PSNI-453)
+
+### Fixed
+
+- A neutral `soft` chip was hard to read in dark mode; its text is now grey 400 there. (PSNI-453)
+
 ## [7.4.0] — 2026-12-05
 
 ### Added

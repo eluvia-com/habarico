@@ -71,7 +71,7 @@ export function NavMobile({
             pt: theme.layout?.navPt,
             px: theme.layout?.navPx,
             overflow: 'unset',
-            background: theme.palette.background.gradient?.subtle,
+            background: theme.navigation.background,
             width: theme.layout?.navMobileWidth,
             ...sx,
           },
@@ -84,7 +84,7 @@ export function NavMobile({
             height={theme.layout?.navLogoHeight}
             px={3}
             mb={2}
-            inverted={theme.palette.mode === 'dark'}
+            inverted={theme.navigation.logoInverted}
             href="/"
           />
         )}
