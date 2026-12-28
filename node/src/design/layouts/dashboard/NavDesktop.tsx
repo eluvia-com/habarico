@@ -3,7 +3,6 @@ import {Box, IconButton, SxProps, Theme} from '@mui/material';
 import {Breakpoint, useTheme} from '@mui/material/styles';
 import {Icon, IconType} from '../../atoms/Icon';
 import {Scrollbar} from '../../atoms/Scrollbar';
-import {varAlpha} from '../../theme/utils';
 import {Menu, MenuGlow} from '../shared/Menu';
 import {WorkspacesPopover} from '../shared/WorkspacesPopover';
 import {LayoutWorkspace, LogoSlot, MarketingSlot, MenuSlot, StatusSlot} from '../types';
@@ -47,11 +46,11 @@ export function NavDesktop({
         height: 1,
         position: 'fixed',
         flexDirection: 'column',
-        background: theme.palette.background.gradient?.subtle,
+        background: theme.navigation.background,
         zIndex: theme.layout?.navZIndex,
         width: collapsed ? theme.layout?.navVerticalCollapsedWidth : theme.layout?.navVerticalWidth,
         transition: 'width 120ms ease-in-out',
-        borderRight: `1px solid ${varAlpha(theme.palette.grey['500Channel'], 0.08)}, ${varAlpha(theme.palette.grey['500Channel'], 0.12)})`,
+        borderRight: theme.navigation.border,
         display: 'none',
         [theme.breakpoints.up(layoutBreakpoint)]: {
           display: 'flex',
@@ -66,9 +65,10 @@ export function NavDesktop({
           position: 'absolute',
           right: '-18px',
           bottom: `${parseInt(String(theme.layout?.headerDesktopHeight)) / 2 - 20}px`,
-          backgroundColor: theme.palette.background.default,
+          backgroundColor: theme.navigation.collapseControlBackground,
+          color: theme.navigation.collapseControlForeground,
           '&:hover': {
-            backgroundColor: theme.palette.background.default,
+            backgroundColor: theme.navigation.collapseControlBackground,
           },
         }}
       >
@@ -81,7 +81,7 @@ export function NavDesktop({
           height={theme.layout?.navLogoHeight}
           px={collapsed ? 1 : 3}
           mb={2}
-          inverted={theme.palette.mode === 'dark'}
+          inverted={theme.navigation.logoInverted}
           icon={collapsed}
           href="/"
         />

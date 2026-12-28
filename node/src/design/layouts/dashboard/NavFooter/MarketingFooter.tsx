@@ -24,7 +24,10 @@ export const MarketingFooter = ({
         />
       )}
       {!collapsed && label && (
-        <Typography variant="caption" color="text.disabled">
+        <Typography
+          variant="caption"
+          sx={{color: (theme) => theme.navigation?.footerTitle ?? theme.palette.text.disabled}}
+        >
           {label}
         </Typography>
       )}

@@ -216,7 +216,7 @@ const HeroAvatar = ({
   );
 };
 
-/** One KPI tile: a bold value over a muted caption, with no frame. */
+/** One KPI tile: a bold value over a muted caption, framed by the `metric` custom shadow. */
 const MetricTile = ({value, label}: ObjectHeroMetric) => (
   <Box
     sx={{
@@ -226,6 +226,7 @@ const MetricTile = ({value, label}: ObjectHeroMetric) => (
       minWidth: 88,
       backgroundColor: 'background.paper',
       borderRadius: (t) => `${t.radius.lg}px`,
+      boxShadow: (t) => t.customShadows.metric,
     }}
   >
     <Typography variant="h3">{value}</Typography>

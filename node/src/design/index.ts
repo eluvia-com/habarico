@@ -105,6 +105,8 @@ export {
   PortalBreadcrumbItem,
   type PortalBreadcrumbItemProps,
 } from './layouts/shared/PortalBreadcrumbs';
+// Portals a custom screen's actions into the header slot of `DashboardLayout`.
+export {HeaderActionsPortal} from './layouts/shared/HeaderActions';
 // The search overlay's presentational pieces. Schema-agnostic — they take results as a prop — so
 // anything can fill them. Exported so a project building its own global search renders the same
 // overlay the shell opens.

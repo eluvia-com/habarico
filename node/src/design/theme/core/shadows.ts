@@ -1,14 +1,15 @@
 import {Shadows} from '@mui/material';
 import {varAlpha} from '../utils';
-import {grey} from './palette';
+import {grey as defaultGrey} from './palette';
 
 export function shadows(
   intensity: number,
+  greyScale: Record<string, string> = defaultGrey,
   opacity1: number = 0.45,
   opacity2: number = 0.35,
   opacity3: number = 0.25
 ): Shadows {
-  const colorChannel = grey[`${intensity}Channel`];
+  const colorChannel = greyScale[`${intensity}Channel`];
 
   const color1 = varAlpha(colorChannel, opacity1);
   const color2 = varAlpha(colorChannel, opacity2);

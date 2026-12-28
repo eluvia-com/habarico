@@ -81,3 +81,16 @@ It is best to keep all React Admin packages on the same version. If the bundle e
 copies of `ra-core`, the store, the identity and the notifications are no longer shared;
 `npm ls ra-core` shows whether that is the case.
 :::
+
+## Fonts
+
+The default theme sets its text in DM Sans and its large headings in Barlow. The package carries
+both; import the stylesheet once, at the entry point of the application:
+
+```ts
+import 'habarico/styles/fonts.css';
+```
+
+Without it the text falls back to the system font. An application with fonts of its own leaves the
+import out and loads its files instead — see [Branding](/concepts/guides/branding#4-fonts).
+

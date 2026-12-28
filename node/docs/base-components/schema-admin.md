@@ -68,11 +68,11 @@ const App = () => (
 | Name | Type | Default | Description |
 |---|---|---|---|
 | `LayoutComponent` | `LayoutComponentType` | `SchemaLayout` | Replaces the whole layout shell |
-| `LogoComponent` | `LogoComponentType` | — | Logo in the menu header |
+| `LogoComponent` | `LogoComponentType` | — | [Logo](/concepts/guides/branding#10-logo) in the menu header and on the pages outside the shell |
 | `marketingFooter` | `MarketingSlot` | — | Marketing block at the bottom of the sidebar — `{logo?, label?, href?}` |
 | `statusFooter` | `StatusSlot` | — | Version / environment strip at the bottom of the sidebar — `{version?, environment?, labels?}` |
 | `arrangement` | `ArrangementSlot` | — | Enables the page-width control in the settings panel; `true` for the defaults, or `{labels?, tooltip?, header?}` |
-| `lightTheme` / `darkTheme` | `object` | built-in themes | MUI themes |
+| `lightTheme` / `darkTheme` | `object` | built-in themes | MUI themes; build them with `createBrandThemes` — see [Branding](/concepts/guides/branding) |
 | `contentMaxWidth` | `'sm' \| 'md' \| 'lg' \| 'xl' \| false` | `'xl'` | Max width of the content area; `false` removes the cap |
 | `iconsMap` | `IconsMap` | — | Named icons referenced from the schema, e.g. by `options.choices.iconsKey` |
 | `extraMenuItems` | `ExtraMenuItem[]` | `[]` | Extra or reordered menu entries — see below |

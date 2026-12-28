@@ -12,7 +12,10 @@ const ENV_COLOR: Record<Exclude<LayoutEnvironment, 'prod'>, ChipProps['color']> 
 
 const StatusRow = ({label, children}: {label: ReactNode; children: ReactNode}) => (
   <Stack direction="row" spacing={1} alignItems="center" justifyContent="center">
-    <Typography variant="caption" color="text.secondary">
+    <Typography
+      variant="caption"
+      sx={{color: (theme) => theme.navigation?.footerForeground ?? theme.palette.text.secondary}}
+    >
       {label}
     </Typography>
     {children}
@@ -23,7 +26,22 @@ export type StatusFooterProps = StatusSlot & {collapsed: boolean};
 
 export const StatusFooter = ({version, environment, labels, collapsed}: StatusFooterProps) => {
   const env = environment && environment !== 'prod' ? environment : undefined;
-  const versionChip = <Chip size="small" variant="soft" color="default" label={version} />;
+  const versionChip = (
+    <Chip
+      size="small"
+      variant="soft"
+      color="default"
+      label={version}
+      sx={(theme) => ({
+        ...(theme.navigation?.footerChipBackground && {
+          backgroundColor: theme.navigation.footerChipBackground,
+        }),
+        ...(theme.navigation?.footerChipForeground && {
+          color: theme.navigation.footerChipForeground,
+        }),
+      })}
+    />
+  );
   const envChip = env && (
     <Chip
       size="small"

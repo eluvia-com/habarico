@@ -1,5 +1,5 @@
 import {PaletteMode, PaletteOptions} from '@mui/material';
-import {createPaletteChannel, varAlpha} from '../utils';
+import {createPaletteChannel, hexToRgbChannel, varAlpha} from '../utils';
 import CORE_COLORS from './colors.json';
 
 // ----------------------------------------------------------------------
@@ -132,46 +132,53 @@ export type GradientsConfig = {
 // Values
 // ----------------------------------------------------------------------
 
-export const grey = createPaletteChannel(CORE_COLORS.grey);
+export type GreyScale = Record<
+  '50' | '100' | '200' | '300' | '400' | '500' | '600' | '700' | '800' | '900',
+  string
+>;
 
-export const common = createPaletteChannel(CORE_COLORS.common);
-
-export const text = {
-  light: createPaletteChannel({
-    primary: grey[800],
-    secondary: grey[600],
-    disabled: grey[500],
-  }),
-  dark: createPaletteChannel({primary: '#FFFFFF', secondary: grey[500], disabled: grey[600]}),
+/** Neutral roles of one colour mode; each one left out is derived from the grey scale. */
+export type NeutralsConfig = {
+  grey?: GreyScale;
+  common?: {black: string; white: string};
+  background?: {default?: string; paper?: string; neutral?: string};
+  text?: {primary?: string; secondary?: string; disabled?: string};
+  /** Divider colour, any CSS colour. */
+  divider?: string;
+  /** Hex colour of the hover, selected, focus and disabled-background overlays; grey 500 by default. */
+  actionColor?: string;
 };
 
-export const action = {
-  light: {
-    hover: varAlpha(grey['500Channel'], 0.08),
-    selected: varAlpha(grey['500Channel'], 0.12),
-    focus: varAlpha(grey['500Channel'], 0.2),
-    disabled: varAlpha(grey['500Channel'], 0.8),
-    disabledBackground: varAlpha(grey['500Channel'], 0.24),
+type Channelled<T extends Record<string, string>> = T &
+  Record<`${keyof T & string}Channel`, string>;
+
+const channelled = <T extends Record<string, string>>(values: T) =>
+  createPaletteChannel(values) as Channelled<T>;
+
+export const grey = channelled(CORE_COLORS.grey as GreyScale);
+
+export const common = channelled(CORE_COLORS.common);
+
+const actions = (mode: PaletteMode, greyScale: Channelled<GreyScale>, color?: string) => {
+  const grey500 = greyScale['500Channel'];
+  const channel = color ? hexToRgbChannel(color) : grey500;
+  return {
+    hover: varAlpha(channel, 0.08),
+    selected: varAlpha(channel, mode === 'light' ? 0.12 : 0.16),
+    focus: varAlpha(channel, mode === 'light' ? 0.2 : 0.24),
+    disabled: varAlpha(grey500, 0.8),
+    disabledBackground: varAlpha(channel, 0.24),
     hoverOpacity: 0.08,
     disabledOpacity: 0.48,
-    active: grey[600],
-  },
-  dark: {
-    hover: varAlpha(grey['500Channel'], 0.08),
-    selected: varAlpha(grey['500Channel'], 0.16),
-    focus: varAlpha(grey['500Channel'], 0.24),
-    disabled: varAlpha(grey['500Channel'], 0.8),
-    disabledBackground: varAlpha(grey['500Channel'], 0.24),
-    hoverOpacity: 0.08,
-    disabledOpacity: 0.48,
-    active: grey[500],
-  },
+    active: mode === 'light' ? greyScale[600] : greyScale[500],
+  };
 };
 
 export function palette(
   mode: PaletteMode,
   colors: ColorsConfig,
-  gradients: GradientsConfig
+  gradients: GradientsConfig,
+  neutrals: NeutralsConfig = {}
 ): PaletteOptions {
   const primary = createPaletteChannel(colors.primary);
   const secondary = createPaletteChannel(colors.secondary);
@@ -180,26 +187,26 @@ export function palette(
   const warning = createPaletteChannel(colors.warning);
   const error = createPaletteChannel(colors.error);
 
+  const greyScale = neutrals.grey ? channelled(neutrals.grey) : grey;
+  const commonColors = neutrals.common ? channelled(neutrals.common) : common;
+  const isLight = mode === 'light';
+
+  const text = channelled({
+    primary: neutrals.text?.primary ?? (isLight ? greyScale[800] : '#FFFFFF'),
+    secondary: neutrals.text?.secondary ?? (isLight ? greyScale[600] : greyScale[500]),
+    disabled: neutrals.text?.disabled ?? (isLight ? greyScale[500] : greyScale[600]),
+  });
+
   const background = {
-    light: {
-      ...createPaletteChannel({
-        paper: '#FFFFFF',
-        default: grey[100],
-        neutral: grey[100],
-      }),
-      gradient: {
-        vivid: gradients.light.vivid.join(', '),
-        subtle: gradients.light.subtle.join(', '),
-        neutral: gradients.light.neutral.join(', '),
-      },
-    },
-    dark: {
-      ...createPaletteChannel({paper: grey[800], default: grey[900], neutral: '#28323D'}),
-      gradient: {
-        vivid: gradients.dark.vivid.join(', '),
-        subtle: gradients.dark.subtle.join(', '),
-        neutral: gradients.dark.neutral.join(', '),
-      },
+    ...channelled({
+      paper: neutrals.background?.paper ?? (isLight ? '#FFFFFF' : greyScale[800]),
+      default: neutrals.background?.default ?? (isLight ? greyScale[100] : greyScale[900]),
+      neutral: neutrals.background?.neutral ?? (isLight ? greyScale[100] : '#28323D'),
+    }),
+    gradient: {
+      vivid: gradients[mode].vivid.join(', '),
+      subtle: gradients[mode].subtle.join(', '),
+      neutral: gradients[mode].neutral.join(', '),
     },
   };
 
@@ -210,13 +217,13 @@ export function palette(
     success,
     warning,
     error,
-    grey,
-    common,
-    divider: varAlpha(grey['500Channel'], mode === 'light' ? 0.3 : 0.4),
-    stripeRow: varAlpha(grey['500Channel'], 0.07),
-    text: mode === 'light' ? text.light : text.dark,
-    background: mode === 'light' ? background.light : background.dark,
-    action: mode === 'light' ? action.light : action.dark,
+    grey: greyScale,
+    common: commonColors,
+    divider: neutrals.divider ?? varAlpha(greyScale['500Channel'], isLight ? 0.3 : 0.4),
+    stripeRow: varAlpha(greyScale['500Channel'], 0.07),
+    text,
+    background,
+    action: actions(mode, greyScale, neutrals.actionColor),
     mode,
   };
 }

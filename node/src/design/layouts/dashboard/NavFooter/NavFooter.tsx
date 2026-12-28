@@ -4,10 +4,10 @@ import {MarketingSlot, StatusSlot} from '../../types';
 import {MarketingFooter} from './MarketingFooter';
 import {StatusFooter} from './StatusFooter';
 
-// Each footer section is topped by a dashed divider tinted with the page background.
+// Each footer section is topped by a dashed divider in the navigation separator colour.
 // Negative horizontal margin cancels the sidebar's padding so it spans edge to edge.
 const dividerSx = (theme: Theme) => ({
-  borderColor: 'background.default',
+  borderColor: theme.navigation?.separator ?? theme.palette.background.default,
   mx: `calc(${theme.layout?.navPx} * -1)`,
 });
 
@@ -29,7 +29,8 @@ export type NavFooterProps = {
  * not through the dynamic dashboard layout context.
  */
 export const NavFooter = ({marketing, status, collapsed = false}: NavFooterProps) => {
-  const inverted = useTheme().palette.mode === 'dark';
+  const theme = useTheme();
+  const inverted = theme.navigation?.logoInverted ?? theme.palette.mode === 'dark';
 
   const hasMarketing = !!marketing && (!!marketing.logo || !!marketing.label);
   const hasVersion = !!status?.version;

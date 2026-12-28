@@ -153,7 +153,8 @@
   },
   "files": [
     "lib/**/*",
-    "!lib/dts"
+    "!lib/dts",
+    "styles/*.css"
   ],
   "allowScripts": {
     "@bicstone/ra-language-japanese@5.12.1": true,

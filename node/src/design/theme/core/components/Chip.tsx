@@ -53,6 +53,7 @@ const softVariant: Record<string, ComponentsVariants<Theme>['MuiChip']> = {
       props: ({ownerState}) => ownerState.variant === 'soft' && ownerState.color === 'default',
       style: ({theme}) => ({
         color: theme.palette.grey[600],
+        ...theme.applyStyles('dark', {color: theme.palette.grey[400]}),
         backgroundColor: varAlpha(theme.palette.grey['500Channel'], 0.16),
         [`&.${chipClasses.clickable}:hover`]: {
           backgroundColor: varAlpha(theme.palette.grey['500Channel'], 0.32),

@@ -1,7 +1,6 @@
 import React, {useLayoutEffect, useRef, useState} from 'react';
 import {usePathname} from '@foundation/hooks/usePathname';
 import {Box, useTheme} from '@mui/material';
-import {varAlpha} from '../../../theme/utils';
 
 type GlowRect = {top: number; height: number};
 
@@ -18,7 +17,6 @@ type GlowRect = {top: number; height: number};
  */
 export const MenuGlow = () => {
   const theme = useTheme();
-  const isLight = theme.palette.mode === 'light';
   const pathname = usePathname();
   const glowRef = useRef<HTMLDivElement>(null);
   const [rect, setRect] = useState<GlowRect | null>(null);
@@ -96,10 +94,7 @@ export const MenuGlow = () => {
         zIndex: -1,
         // Ellipse anchored to the left edge (its left half falls off-screen), so it
         // lights the menu sideways — matching a 353×243 glow bleeding in from the left.
-        background: `radial-gradient(176px 121px at 0% 50%, ${varAlpha(
-          theme.palette.primary.lighterChannel,
-          isLight ? 0.15 : 0.2
-        )} 0%, transparent 100%)`,
+        background: `radial-gradient(176px 121px at 0% 50%, ${theme.navigation.glow} 0%, transparent 100%)`,
         // Positioned in a layout effect (pre-paint) so mounting snaps into place;
         // later selection changes slide via this transition.
         transition: theme.transitions.create(['top', 'opacity'], {
