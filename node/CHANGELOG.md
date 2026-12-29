@@ -22,6 +22,8 @@
 - The custom shadow `metric` frames the metric tiles of `ObjectHero`; `none` by default.
   (PSNI-453)
 - `HeaderActionsPortal` and `RegisterForm` are exported. (PSNI-453)
+- The custom shadow `nestedCard` outlines a `nested` `Panel`, plain and emphasized; `none` by
+  default. (PSNI-456)
 
 ### Changed
 
