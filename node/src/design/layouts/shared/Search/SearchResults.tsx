@@ -1,14 +1,49 @@
 import React from 'react';
 import {useNavigate} from 'react-router-dom';
+import {Icon, IconType} from '@design/atoms/Icon';
 import {RichText, hasRichText} from '@design/molecules/RichText';
-import {Box, List, ListItem, ListItemButton, ListItemText, useTheme} from '@mui/material';
+import {
+  Box,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemText,
+  SxProps,
+  Theme,
+  useTheme,
+} from '@mui/material';
 import {Section} from '../../../molecules/Section';
 import {SectionContent} from '../../../molecules/SectionContent';
 import {SectionHeader} from '../../../molecules/SectionHeader';
 import {PanelGrid, PanelGridItem} from '../../../organisms/PanelGrid';
+import {varAlpha} from '../../../theme/utils';
 import {LayoutSearchResult} from '../../types';
 import {SearchLoading} from './SearchLoading';
 import {SearchNotFound} from './SearchNotFound';
+
+// A result takes the nested `Panel` shape and shadow on a translucent grey, which stays visible on
+// the light `subtle` gradient where `background.neutral` would not; hover and keyboard focus lay
+// the emphasized panel's 2px `primary.main` inset outline over a light primary tint.
+const resultSx = (theme: Theme): SxProps<Theme> => {
+  const surfaceShadow = theme.customShadows.nestedCard ?? 'none';
+  const outline = `inset 0 0 0 2px ${theme.palette.primary.main}`;
+  return {
+    alignItems: 'center',
+    px: 2,
+    py: 1.25,
+    borderRadius: `${theme.radius.md}px`,
+    bgcolor: varAlpha(theme.palette.grey['500Channel'], 0.08),
+    boxShadow: surfaceShadow,
+    transition: theme.transitions.create(['background-color', 'box-shadow'], {
+      duration: theme.transitions.duration.shortest,
+    }),
+    '&:hover, &.Mui-focusVisible': {
+      bgcolor: varAlpha(theme.palette.primary.mainChannel, 0.08),
+      boxShadow: surfaceShadow === 'none' ? outline : `${outline}, ${surfaceShadow}`,
+      '& .SearchResult-chevron': {color: 'primary.main'},
+    },
+  };
+};
 
 export type SearchResultsProps = {
   isLoading?: boolean;
@@ -81,10 +116,7 @@ export const SearchResults = ({
                       <ListItem disablePadding key={objectIndex}>
                         <ListItemButton
                           onClick={() => handleClick(object.href)}
-                          sx={{
-                            border: `1px solid ${theme.palette.divider}`,
-                            borderRadius: 2,
-                          }}
+                          sx={resultSx(theme)}
                         >
                           <ListItemText
                             primary={
@@ -121,6 +153,12 @@ export const SearchResults = ({
                                 ))}
                               </>
                             }
+                          />
+                          <Icon
+                            className="SearchResult-chevron"
+                            icon={IconType.ChevronRight}
+                            width={20}
+                            sx={{flexShrink: 0, ml: 1, color: 'text.disabled'}}
                           />
                         </ListItemButton>
                       </ListItem>
