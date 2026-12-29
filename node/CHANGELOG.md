@@ -22,9 +22,16 @@
 - The custom shadow `metric` frames the metric tiles of `ObjectHero`; `none` by default.
   (PSNI-453)
 - `HeaderActionsPortal` and `RegisterForm` are exported. (PSNI-453)
+- The custom shadow `nestedCard` outlines a `nested` `Panel`, plain and emphasized; `none` by
+  default. (PSNI-456)
 
 ### Changed
 
+- The global search opens as a floating panel like the settings panel: 8px from the viewport
+  edges, rounded corners, the `subtle` background gradient; the results scroll inside it and
+  each result type is a `Section` column with a `SectionHeader`, laid out by `PanelGrid` with
+  the gap of the density setting. A result is a grey box with a chevron, shaped like a nested
+  panel; hover and keyboard focus outline it in the primary colour. (PSNI-456)
 - The accent in the lower right corner of the `subtle` background gradient (sidebar, menus,
   popovers, side panels) is cooler than the magenta it was: violet in the light theme, a fainter
   blue in the dark one. (PSNI-453)

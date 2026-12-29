@@ -22,6 +22,7 @@ export interface CustomShadows {
   error?: string;
   //
   card?: string;
+  nestedCard?: string;
   metric?: string;
   dialog?: string;
   dropdown?: string;
@@ -64,6 +65,7 @@ export function customShadows(intensity: number, theme: Theme) {
     //
     dialog: `0 0 2px 0 ${varAlpha(baseColorChannel, 0.2)}, 0 12px 24px -4px ${varAlpha(baseColorChannel, 0.12)}`,
     card: `0 0 2px 0 ${varAlpha(baseColorChannel, 0.2)}, 0 12px 24px -4px ${varAlpha(baseColorChannel, 0.12)}`,
+    nestedCard: 'none',
     metric: 'none',
     dropdown: theme.shadows[8],
     pinnedColumn: `0 0 10px ${varAlpha(baseColorChannel, 0.8)}`,

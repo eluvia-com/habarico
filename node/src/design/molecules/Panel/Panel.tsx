@@ -15,7 +15,8 @@ export type PanelProps = {
   /**
    * Surface style:
    *  - `root`   — 12px corners, `background.paper`, card shadow (top-level shell).
-   *  - `nested` — 6px corners, `background.default`, no shadow (sits inside another Panel).
+   *  - `nested` — 6px corners, `background.neutral`, `customShadows.nestedCard` (sits inside
+   *    another Panel; `none` by default).
    * When omitted, the variant is derived from context: a Panel rendered inside another
    * Panel is `nested`, otherwise `root` (see `InsidePanelContext`). Pass it explicitly to
    * override the automatic choice.
@@ -129,26 +130,25 @@ export const Panel = ({
   };
 
   // `root` relies on the Card theme default (12px / paper / card shadow); `nested`
-  // tones it down to a flat 6px surface on the default background.
-  const nestedSx: SxProps<Theme> =
-    resolvedVariant === 'nested'
-      ? {
-          borderRadius: `${theme.radius.md}px`,
-          backgroundColor: 'background.neutral',
-          boxShadow: 'none',
-        }
-      : {};
+  // tones it down to a 6px surface on the neutral background with the `nestedCard` shadow.
+  const isNested = resolvedVariant === 'nested';
+  const surfaceShadow =
+    (isNested ? theme.customShadows.nestedCard : theme.customShadows.card) ?? 'none';
+  const nestedSx: SxProps<Theme> = isNested
+    ? {
+        borderRadius: `${theme.radius.md}px`,
+        backgroundColor: 'background.neutral',
+        boxShadow: surfaceShadow,
+      }
+    : {};
 
-  // Emphasis draws a 2px `primary.main` outline as an *inset* box-shadow, so it sits inside the
-  // surface without enlarging it (a real border would push the panel 2px wider than its grid
-  // siblings). For a `root` panel it is layered in front of the base card shadow; a `nested`
-  // panel has none, so the outline stands alone.
+  // Emphasis draws a 2px `primary.main` outline as an *inset* box-shadow in front of the surface
+  // shadow, so it never enlarges the panel relative to its grid siblings, as a border would.
+  const emphasisOutline = `inset 0 0 0 2px ${theme.palette.primary.main}`;
   const emphasizedSx: SxProps<Theme> = emphasized
     ? {
         boxShadow:
-          resolvedVariant === 'nested'
-            ? `inset 0 0 0 2px ${theme.palette.primary.main}`
-            : `inset 0 0 0 2px ${theme.palette.primary.main}, ${theme.customShadows.card}`,
+          surfaceShadow === 'none' ? emphasisOutline : `${emphasisOutline}, ${surfaceShadow}`,
       }
     : {};
 

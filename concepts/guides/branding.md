@@ -197,7 +197,8 @@ the way to trade elevation for an outline:
 
 | Key | Surface |
 |---|---|
-| `card` | Cards and panels |
+| `card` | Cards and top-level panels |
+| `nestedCard` | Panels inside another panel; `none` by default |
 | `metric` | The metric tiles of an object hero; `none` by default |
 | `dialog` | Dialogs |
 | `dropdown` | Menus, popovers, autocomplete lists |
@@ -207,7 +208,13 @@ the way to trade elevation for an outline:
 ```ts
 // Outlined panels instead of raised ones.
 createBrandThemes({
-  light: {customShadows: {card: '0 0 0 1px #E7E5E4', metric: '0 0 0 1px #E7E5E4'}},
+  light: {
+    customShadows: {
+      card: '0 0 0 1px #E7E5E4',
+      nestedCard: '0 0 0 1px #E7E5E4',
+      metric: '0 0 0 1px #E7E5E4',
+    },
+  },
 });
 ```
 

@@ -41,7 +41,7 @@ const meta: Meta<typeof Panel> = {
           'The panel **shell** — the single container used to build detail/edit forms, nested ' +
           'lists, dashboard widgets and similar sections. It is a compound: compose `PanelHeader`, ' +
           '`PanelContent` and `PanelFooter` inside it. The `Panel` owns only the surface style — ' +
-          '`root` (12px, paper, shadow) or `nested` (6px, default background, flat) — and the ' +
+          '`root` (12px, paper, shadow) or `nested` (6px, neutral background, `customShadows.nestedCard`, flat by default) — and the ' +
           'collapse state, shared with its slots via context. Drag and resize are built-in ' +
           'presentational affordances toggled by props (no drag/resize logic). See ' +
           '`PanelHeader` / `PanelContent` / `PanelFooter` for the slots.',

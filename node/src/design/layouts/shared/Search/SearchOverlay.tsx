@@ -9,9 +9,10 @@ export type SearchOverlayProps = {
 };
 
 /**
- * The fixed search shell: the `Modal` backdrop plus a `Slide` that drops the search
- * content down from under the header. The content itself (form + results) is supplied
- * via `children` — configured through the layout's `search` slot — while this wrapper
+ * The fixed search shell: the `Modal` backdrop plus a `Slide` that drops a floating panel down
+ * from the top edge. The panel matches `InspectorPanel` laid horizontally — 8px from the viewport
+ * edges, rounded corners and the `subtle` background gradient. The content itself (form + results)
+ * is supplied via `children` — configured through the layout's `search` slot — while this wrapper
  * stays hardcoded so every consumer gets the same backdrop / slide behaviour.
  */
 export const SearchOverlay = ({open, onClose, children, sx}: SearchOverlayProps) => (
@@ -19,13 +20,19 @@ export const SearchOverlay = ({open, onClose, children, sx}: SearchOverlayProps)
     <Slide direction="down" in={open} mountOnEnter unmountOnExit>
       <Box
         sx={[
-          {
-            top: 0,
-            left: 0,
-            zIndex: 99,
-            width: '100%',
+          (theme) => ({
             position: 'absolute',
-          },
+            top: theme.spacing(1),
+            left: theme.spacing(1),
+            right: theme.spacing(1),
+            maxHeight: `calc(100% - ${theme.spacing(2)})`,
+            display: 'flex',
+            flexDirection: 'column',
+            overflow: 'hidden',
+            borderRadius: `${theme.radius.lg}px`,
+            background: theme.palette.background.gradient?.subtle,
+            outline: 'none',
+          }),
           ...(Array.isArray(sx) ? sx : [sx]),
         ]}
       >

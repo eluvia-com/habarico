@@ -1,7 +1,6 @@
 import React, {useRef, useState} from 'react';
-import {Box, Button, Input, InputAdornment, alpha, debounce, useTheme} from '@mui/material';
+import {Box, Button, Input, InputAdornment, debounce} from '@mui/material';
 import {Icon, IconType} from '../../../atoms/Icon';
-import {bgBlur} from '../../../theme/mixins';
 
 const DEBOUNCE_TIMEOUT = 300;
 
@@ -15,8 +14,6 @@ export const SearchForm = ({
   searchQuery = '',
   onSearch,
 }: SearchFormProps) => {
-  const theme = useTheme();
-
   // --------------------------------------------------------------------------
   // Fulltext search value used for debounced search
   // --------------------------------------------------------------------------
@@ -47,22 +44,7 @@ export const SearchForm = ({
   // --------------------------------------------------------------------------
 
   return (
-    <Box
-      sx={{
-        ...bgBlur({
-          color: alpha(theme.palette.background.paper, 0.95),
-        }),
-        display: 'flex',
-        alignItems: 'center',
-        width: '100%',
-        boxShadow: theme.customShadows.z8,
-        height: {
-          xs: theme.layout?.headerMobileHeight,
-          md: theme.layout?.headerDesktopHeight,
-        },
-        px: {xs: 3, md: 5},
-      }}
-    >
+    <Box sx={{display: 'flex', alignItems: 'center', gap: 1.5, flexShrink: 0, px: 2, py: 1.75}}>
       <Input
         autoFocus
         fullWidth
