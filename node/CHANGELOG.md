@@ -27,6 +27,10 @@
 
 ### Changed
 
+- The global search opens as a floating panel like the settings panel: 8px from the viewport
+  edges, rounded corners, the `subtle` background gradient; the results scroll inside it and
+  each result type is a `Section` column with a `SectionHeader`, laid out by `PanelGrid` with
+  the gap of the density setting. (PSNI-456)
 - The accent in the lower right corner of the `subtle` background gradient (sidebar, menus,
   popovers, side panels) is cooler than the magenta it was: violet in the light theme, a fainter
   blue in the dark one. (PSNI-453)

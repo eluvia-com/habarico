@@ -49,15 +49,58 @@ type Story = StoryObj<typeof SearchToggle>;
 // from a backend fulltext query.
 const _searchResults: LayoutSearchResult[] = [
   {
-    meta: {label: 'Users', icon: <Icon size={20} icon={IconType.Groups} />},
+    meta: {label: 'Customers', icon: <Icon size={20} icon={IconType.Groups} />},
     objects: [
-      {href: '/user/1', title: 'Jane Cooper', description: 'jane.cooper@example.com'},
-      {href: '/user/2', title: 'Cody Fisher', description: 'cody.fisher@example.com'},
+      {href: '/customer/1', title: 'Jane Cooper', description: 'jane.cooper@example.com'},
+      {href: '/customer/2', title: 'Cody Fisher', description: 'cody.fisher@example.com'},
+      {
+        href: '/customer/3',
+        title: 'Esther [highlight]Howard[/highlight]',
+        description: 'esther.howard@example.com',
+      },
+      {href: '/customer/4', title: 'Jenny Wilson', description: 'jenny.wilson@example.com'},
     ],
   },
   {
     meta: {label: 'Products', icon: <Icon size={20} icon={IconType.ShoppingCart} />},
-    objects: [{href: '/product/42', title: 'Wireless headphones', description: 'SKU-42'}],
+    objects: [
+      {href: '/product/42', title: 'Wireless headphones', description: 'SKU-42 · $129.00'},
+      {href: '/product/43', title: 'Noise-cancelling earbuds', description: 'SKU-43 · $89.00'},
+      {
+        href: '/product/44',
+        title: 'Bluetooth speaker',
+        description: 'SKU-44 · $59.00',
+        highlights: [
+          {label: 'description', value: 'Pairs with [highlight]Howard[/highlight] Audio hubs'},
+        ],
+      },
+    ],
+  },
+  {
+    meta: {label: 'Orders', icon: <Icon size={20} icon={IconType.Receipt} />},
+    objects: [
+      {href: '/order/1024', title: 'Order #1024', description: 'Esther Howard · $218.00 · Shipped'},
+      {href: '/order/1031', title: 'Order #1031', description: 'Cody Fisher · $89.00 · Paid'},
+      {
+        href: '/order/1037',
+        title: 'Order #1037',
+        description: 'Jenny Wilson · $59.00 · New',
+        highlights: [{label: 'note', value: 'Deliver to E. [highlight]Howard[/highlight]'}],
+      },
+    ],
+  },
+  {
+    meta: {label: 'Categories', icon: <Icon size={20} icon={IconType.Inventory} />},
+    objects: [
+      {href: '/category/3', title: 'Audio', description: '24 products'},
+      {href: '/category/7', title: 'Accessories', description: '58 products'},
+    ],
+  },
+  {
+    meta: {label: 'Invoices', icon: <Icon size={20} icon={IconType.Description} />},
+    objects: [
+      {href: '/invoice/2026-0412', title: 'INV-2026-0412', description: 'Order #1024 · Due Jan 12'},
+    ],
   },
 ];
 
