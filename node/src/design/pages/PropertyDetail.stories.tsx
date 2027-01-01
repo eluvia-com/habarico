@@ -18,8 +18,8 @@ import {PageShell, SettingsDataTable, SettingsPropertyList} from './_shell';
 const HERO = {
   image: 'https://picsum.photos/seed/habarico/200/200',
   category: 'Property',
-  title: 'Jihlavská 521/62, Prague – Michle',
-  attributes: ['Unit 521/62', 'flat', '2 + 1', '50 m²', 'Petr Kašák'],
+  title: '62 Maple Street, Springfield',
+  attributes: ['Unit 4B', 'flat', '2 bed + study', '50 m²', 'Peter Harris'],
   metrics: [
     {value: 1, label: 'Management contract'},
     {value: 3, label: 'Lease agreements'},
@@ -59,14 +59,14 @@ const IMAGES: GalleryImage[] = [
 ];
 
 const LOCATION_PROPERTIES: {label: string; value: React.ReactNode}[] = [
-  {label: 'Region', value: 'Prague'},
-  {label: 'Municipality', value: 'Michle'},
-  {label: 'District', value: 'Michle'},
-  {label: 'ZIP code', value: '140 00'},
-  {label: 'Street', value: 'Jihlavská'},
-  {label: 'Number type', value: 'building no.'},
-  {label: 'Number', value: '521'},
-  {label: 'Orientation number', value: '62'},
+  {label: 'State', value: 'Illinois'},
+  {label: 'County', value: 'Sangamon'},
+  {label: 'City', value: 'Springfield'},
+  {label: 'ZIP code', value: '62704'},
+  {label: 'Street', value: 'Maple Street'},
+  {label: 'Number type', value: 'street number'},
+  {label: 'Number', value: '62'},
+  {label: 'Unit', value: '4B'},
 ];
 
 type BuildingNumber = {value: string};
@@ -186,7 +186,7 @@ const PropertyDetailPage = () => {
       breadcrumbs={[
         {title: 'Dashboard', path: '/'},
         {title: 'Properties', path: '/properties'},
-        {title: 'Jihlavská 521/62'},
+        {title: '62 Maple Street'},
       ]}
       headerActions={
         <ButtonsStack

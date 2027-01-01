@@ -36,7 +36,7 @@ interface LayerInfo {
 const LAYERS: LayerInfo[] = [
   {
     name: 'schema',
-    blurb: 'Schema-driven: input = Habarico schema → output = a complete admin IS.',
+    blurb: 'Schema-driven: input = Habarico schema → output = a complete admin system.',
   },
   {
     name: 'admin',

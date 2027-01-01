@@ -55,7 +55,7 @@ const CustomDialogDemo = ({
       >
         <CustomDialogTitle
           title={'New owner'}
-          subtitle={'for property Jihlavská 521/62, Prague – Michle'}
+          subtitle={'for property 62 Maple Street, Springfield'}
           actions={<HeaderActions />}
         />
         <DialogContent>
@@ -136,7 +136,7 @@ const buildPlaygroundSource = ({
 >
   <CustomDialogTitle
     title="New owner"
-    subtitle="for property Jihlavská 521/62, Prague – Michle"
+    subtitle="for property 62 Maple Street, Springfield"
     actions={<ButtonsStack surface="button" variant="contained" size="small" maxVisible={1} buttons={headerActions} />}
   />
   <DialogContent>

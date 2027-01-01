@@ -63,8 +63,7 @@ screenshot to `src/**/__screenshots__/`, which CI uploads as a job artifact.
 - **Path aliases** (`@foundation`, `@design`, `@admin`, `@schema`, `@typing`) are available in tests via `vitest.config.ts`
 - **Test data is English** — labels, titles, record names, fixture values. The full rule, its
   exceptions and the diacritics/locale traps are in the repository-root `CLAUDE.md` ("Tests").
-  Storybook is the exception that matters here: stories and `_data.ts` / `_i18n.ts` / `_shell.tsx`
-  stay Czech.
+  Stories and `_data.ts` / `_shell.tsx` are English too.
 
 ## Storybook
 
@@ -394,11 +393,12 @@ templates and the e-shop example domain. Where things go:
 | A schema type the backend sends | `docs/types-and-schemas/` |
 | Anything a paid component does | `node-enterprise/docs/` in `habarico-enterprise`, same path |
 
-A new design-layer component needs both: its story (see [Storybook](#storybook)) and a page whose
-front matter carries `storybook: <story-id>`, the id Storybook builds from the story `title` plus
-the export name (`design/atoms/Button` + `Playground` → `design-atoms-button--playground`). Run
-`npm run capture:stories` in a checkout of `hab-docs` for the screenshot — it lands beside the page
-here, ready to commit — and `npm run check:stories` to verify the id resolves.
+A design-layer component is documented by its story alone (see [Storybook](#storybook)); it needs
+no page in `docs/`. A page that does show one carries `storybook: <story-id>` in its front matter,
+the id Storybook builds from the story `title` plus the export name (`design/atoms/Button` +
+`Playground` → `design-atoms-button--playground`). Run `npm run capture:stories` in a checkout of
+`hab-docs` for the screenshot — it lands beside the page here, ready to commit — and
+`npm run check:stories` to verify the id resolves.
 
 The four `src/*/README.md` files are the exception: they document the internal architecture of each
 layer for whoever works **on** the library, and stay in the repository.

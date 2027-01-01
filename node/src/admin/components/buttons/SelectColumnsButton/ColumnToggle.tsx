@@ -1,8 +1,8 @@
 import React, {useRef} from 'react';
 import {FieldTitle, useResourceContext} from 'react-admin';
 import {DraggableCore, type DraggableEventHandler} from 'react-draggable';
-import {getEventClientPoint} from '@admin/utils/dragEvents';
 import {Icon, IconType} from '@design/atoms/Icon';
+import {getEventClientPoint} from '@foundation/utils/dragEvents';
 import {Box, Switch, Typography} from '@mui/material';
 
 export type ColumnToggleProps = {

@@ -36,6 +36,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Repository convention: Storybook stories and their fixtures are written in English, like the
+  test data. (HAB-1108)
 - `WidgetConfig.filters` accepts any JSON value: a stored dashboard keeps each filter value in the
   type of its filter (a boolean, an array of a multiple choice, a number), while the contract named
   strings only and the backends refused the whole dashboard over one such value. String values

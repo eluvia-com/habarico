@@ -56,7 +56,7 @@ const buildDefaultSource = () => `const {Dialog, openDialog} = useDialog();
   <Dialog maxWidth="sm" fullWidth>
     <CustomDialogTitle
       title="New owner"
-      subtitle="for property Jihlavská 521/62, Prague – Michle"
+      subtitle="for property 62 Maple Street, Springfield"
       actions={
         <ButtonsStack
           surface="button"
@@ -98,7 +98,7 @@ export const Default: Story = {
         <Dialog maxWidth={'sm'} fullWidth>
           <CustomDialogTitle
             title={'New owner'}
-            subtitle={'for property Jihlavská 521/62, Prague – Michle'}
+            subtitle={'for property 62 Maple Street, Springfield'}
             actions={
               <ButtonsStack
                 surface={'button'}

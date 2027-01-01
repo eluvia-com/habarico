@@ -94,13 +94,10 @@ Use YouTrack issue prefixes: e.g. `HAB-275`, `VD-1918`.
 The three implementations are read side by side and their tests are the executable specification of
 one shared contract, so an example only reads as an example when it is written in the language the
 rest of the code is. This holds the same way in `node/src/**/__tests__/`, `python/tests/` and
-`ruby/test/`.
+`ruby/test/`, and for Storybook: stories and their fixtures (`_data.ts`, `_shell.tsx`) are English.
 
-Three things the rule does **not** cover:
+Two things the rule does **not** cover:
 
-- **Storybook stays Czech.** The stories and the fixture data behind them (`*.stories.tsx`,
-  `node/src/**/_data.ts`, `_i18n.ts`, `_shell.tsx`) are a demo of a Czech admin — leave them as they
-  are.
 - **A translation test must use the language it asserts.** A test pinning that a locale catalog is
   actually on the load path (`I18n.with_locale(:cs)`, `translation.override("cs")`) compares against
   the Czech string; that string is the assertion, not fixture noise.

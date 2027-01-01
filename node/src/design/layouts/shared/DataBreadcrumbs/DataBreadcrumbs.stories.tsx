@@ -47,15 +47,15 @@ type Story = StoryObj<typeof DataBreadcrumbs>;
 
 const _twoItems: LayoutBreadcrumb[] = [
   {title: 'Properties', path: '/properties'},
-  {title: 'Byt č. 521/8, 2 + 1, Jihlavská 521/62, 140 00 Praha – Michle'},
+  {title: 'Flat 4B, 2 bed + study, 62 Maple Street, Springfield, IL 62704'},
 ];
 
 const _manyItems: LayoutBreadcrumb[] = [
   {title: 'Properties', path: '/properties'},
-  {title: 'Praha', path: '/properties/praha'},
-  {title: 'Michle', path: '/properties/praha/michle'},
-  {title: 'Jihlavská 521/62', path: '/properties/praha/michle/521'},
-  {title: 'Byt č. 521/8, 2 + 1'},
+  {title: 'Illinois', path: '/properties/illinois'},
+  {title: 'Springfield', path: '/properties/illinois/springfield'},
+  {title: '62 Maple Street', path: '/properties/illinois/springfield/62'},
+  {title: 'Flat 4B, 2 bed + study'},
 ];
 
 /** Two crumbs — both shown, separated by the dot. The last is the current page. */

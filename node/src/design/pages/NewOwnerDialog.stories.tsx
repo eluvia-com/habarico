@@ -75,10 +75,10 @@ const NewOwnerForm = () => (
             <TextInput placeholder={'name@example.com'} />
           </PropertyItem>
           <PropertyItem label={'Phone'}>
-            <TextInput placeholder={'+420'} />
+            <TextInput placeholder={'+1'} />
           </PropertyItem>
           <PropertyItem label={'Date of birth'}>
-            <TextInput placeholder={'DD. MM. YYYY'} />
+            <TextInput placeholder={'MM/DD/YYYY'} />
           </PropertyItem>
           <PropertyItem label={'Gender'}>
             <SelectInput options={['Female', 'Male', 'Other']} />
@@ -147,10 +147,7 @@ const noop = () => {};
  */
 const NewOwnerDialogPage = () => (
   <CustomDialog open disableClose maxWidth={'lg'} fullWidth>
-    <CustomDialogTitle
-      title={'New owner'}
-      subtitle={'for property Jihlavská 521/62, Prague – Michle'}
-    />
+    <CustomDialogTitle title={'New owner'} subtitle={'for property 62 Maple Street, Springfield'} />
     <DialogContent>
       <NewOwnerForm />
     </DialogContent>

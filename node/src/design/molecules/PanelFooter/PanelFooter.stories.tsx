@@ -101,3 +101,31 @@ export const Playground: Story = {
     },
   },
 };
+
+/** A long status message on the left wraps and leaves the actions in place. */
+export const LongLeftContent: Story = {
+  render: () => (
+    <Box sx={{width: 460}}>
+      <Panel>
+        <PanelHeader label={'Monthly close'} icon={IconType.CalendarMonth} />
+        <PanelContent>
+          <SampleBody />
+        </PanelContent>
+        <PanelFooter
+          left={
+            <Typography variant={'body2'} color={'text.secondary'}>
+              14 of 20 properties are ready; the remaining six are waiting for the ledger import.
+            </Typography>
+          }
+          right={
+            <>
+              <Button variant={'outlined'}>Remind</Button>
+              <Button variant={'contained'}>Close month</Button>
+            </>
+          }
+        />
+      </Panel>
+    </Box>
+  ),
+  parameters: {controls: {include: []}, docs: {canvas: {sourceState: 'none'}}},
+};

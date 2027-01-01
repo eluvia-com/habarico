@@ -4,7 +4,7 @@ import type {CSSObject, Theme} from '@mui/material';
 import {ACTIONS_FIELD} from './constants';
 
 // Per-row semantic tinting: a row gets a `color-*` class (via `getRowClassName`) and its data cells
-// take a soft tint of that palette color — as in the "List správ" screen.
+// take a soft tint of that palette color — as in a list of management contracts.
 
 /** Class applied to a row (via `getRowClassName`) to tint it with a semantic color. */
 export const rowColorClass = (color: ColorType): string => `color-${color}`;

@@ -18,10 +18,10 @@ const dataProvider = testDataProvider();
 
 const CURRENT_USER = {
   id: 1,
-  firstName: 'Martina',
-  lastName: 'Nováková',
-  fullName: 'Martina Nováková',
-  email: 'martina.novakova@example.com',
+  firstName: 'Megan',
+  lastName: 'Norris',
+  fullName: 'Megan Norris',
+  email: 'megan.norris@example.com',
   avatar: 'https://i.pravatar.cc/300?img=5',
 };
 

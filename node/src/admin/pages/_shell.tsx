@@ -56,8 +56,8 @@ const noop = () => {};
 
 const CURRENT_USER: LayoutUser = {
   id: 1,
-  fullName: 'Martina Nováková',
-  email: 'martina.novakova@example.com',
+  fullName: 'Megan Norris',
+  email: 'megan.norris@example.com',
   avatar: 'https://i.pravatar.cc/300?img=5',
 };
 
@@ -70,19 +70,19 @@ const SEARCH_RESULTS: LayoutSearchResult[] = [
     objects: [
       {
         href: '/properties/1',
-        title: 'Kyjovská 578/13, Prague – Michle',
-        description: 'Flat · 2+1 · 52 m²',
+        title: '578 Kingsley Avenue, Portland – Sellwood',
+        description: 'Flat · 1 bedroom · 52 m²',
       },
       {
         href: '/properties/3',
-        title: 'Baarova 2670/13, Prague – Michle',
-        description: 'Flat · 2+kk · 48 m²',
+        title: '2670 Barlow Street, Portland – Sellwood',
+        description: 'Flat · 1 bedroom · 48 m²',
       },
     ],
   },
   {
     meta: {label: 'Owners', icon: <Icon size={20} icon={IconType.Groups} />},
-    objects: [{href: '/owners/1', title: 'Jiří Daněk', description: 'Owner no. 1'}],
+    objects: [{href: '/owners/1', title: 'James Dawson', description: 'Owner no. 1'}],
   },
 ];
 
@@ -104,7 +104,7 @@ const authProvider: AuthProvider & {
   checkAuth: () => Promise.resolve(),
   checkError: () => Promise.resolve(),
   getPermissions: () => Promise.resolve(),
-  getIdentity: () => Promise.resolve({...CURRENT_USER, firstName: 'Martina', lastName: 'Nováková'}),
+  getIdentity: () => Promise.resolve({...CURRENT_USER, firstName: 'Megan', lastName: 'Norris'}),
   updateIdentity: () => Promise.resolve(new Response()),
   changePassword: () => Promise.resolve(),
 };

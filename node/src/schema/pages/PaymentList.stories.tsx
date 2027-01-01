@@ -6,7 +6,7 @@ import {PAGE_STORY_PARAMETERS} from './_storyParameters';
 
 /**
  * Schema-driven payment **list**, generated entirely from the mock schema: the `SchemaList` view
- * reads the resource's `list` view schema (variable symbol / property relation / CZK amount /
+ * reads the resource's `list` view schema (payment reference / property relation / USD amount /
  * coloured direction & status chips / due date columns, search + status + direction filters) and
  * renders the admin `ListShell` + datagrid. Landing route: `/estates/payments`.
  *
@@ -18,9 +18,8 @@ import {PAGE_STORY_PARAMETERS} from './_storyParameters';
  *
  * `options.dynamicRender.showQuery` (`show_query` on the python descriptor) hides the button on
  * rows already settled or cancelled, and the mock provider really writes the change, so clicking
- * it flips the status chip to Uhrazeno and the button disappears from that row on the refresh
- * that follows. The condition names the accented `"Stornováno"` status directly: string literals
- * in a condition may hold any Unicode text.
+ * it flips the status chip to Paid and the button disappears from that row on the refresh
+ * that follows.
  */
 const meta: Meta<typeof SchemaStoryShell> = {
   title: 'schema/pages/PaymentList',

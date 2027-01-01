@@ -91,7 +91,7 @@ const meta: Meta<PlaygroundArgs> = {
   },
   args: {
     title: 'New owner',
-    subtitle: 'for property Jihlavská 521/62, Prague – Michle',
+    subtitle: 'for property 62 Maple Street, Springfield',
     actions: true,
     divider: false,
   },
@@ -147,7 +147,7 @@ export const Anatomy: Story = {
             node: (
               <CustomDialogTitle
                 title={'New owner'}
-                subtitle={'for property Jihlavská 521/62, Prague – Michle'}
+                subtitle={'for property 62 Maple Street, Springfield'}
               />
             ),
           },
@@ -156,7 +156,7 @@ export const Anatomy: Story = {
             node: (
               <CustomDialogTitle
                 title={'New owner'}
-                subtitle={'for property Jihlavská 521/62, Prague – Michle'}
+                subtitle={'for property 62 Maple Street, Springfield'}
                 actions={<HeaderActions />}
               />
             ),
@@ -166,7 +166,7 @@ export const Anatomy: Story = {
             node: (
               <CustomDialogTitle
                 title={'New owner'}
-                subtitle={'for property Jihlavská 521/62, Prague – Michle'}
+                subtitle={'for property 62 Maple Street, Springfield'}
                 actions={<HeaderActions />}
                 divider
               />

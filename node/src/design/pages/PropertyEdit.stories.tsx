@@ -25,8 +25,8 @@ import {PageShell, SettingsFormTable, SettingsPropertyList} from './_shell';
 const HERO = {
   image: 'https://picsum.photos/seed/habarico/200/200',
   category: 'Property',
-  title: 'Jihlavská 521/62, Prague – Michle',
-  attributes: ['Unit 521/62', 'flat', '2 + 1', '50 m²', 'Petr Kašák'],
+  title: '62 Maple Street, Springfield',
+  attributes: ['Unit 4B', 'flat', '2 bed + study', '50 m²', 'Peter Harris'],
   metrics: [
     {value: 1, label: 'Management contract'},
     {value: 3, label: 'Lease agreements'},
@@ -50,7 +50,7 @@ const TABS = [
   'Messages',
 ];
 
-const LAYOUTS = ['1 + kk', '1 + 1', '2 + kk', '2 + 1', '3 + 1'];
+const LAYOUTS = ['Studio', '1 bed', '2 bed', '2 bed + study', '3 bed + study'];
 
 /* -- "Basic properties" edit panel -- */
 
@@ -75,7 +75,7 @@ const BasicPropertiesForm = () => (
     <PropertyItem label={'Layout'}>
       <Autocomplete
         options={LAYOUTS}
-        defaultValue={'2 + 1'}
+        defaultValue={'2 bed + study'}
         size={'small'}
         renderInput={(params) => <TextField {...params} />}
       />
@@ -278,7 +278,7 @@ const PropertyEditPage = () => {
       breadcrumbs={[
         {title: 'Dashboard', path: '/'},
         {title: 'Properties', path: '/properties'},
-        {title: 'Jihlavská 521/62'},
+        {title: '62 Maple Street'},
         {title: 'Edit'},
       ]}
       headerActions={

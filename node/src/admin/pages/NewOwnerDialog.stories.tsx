@@ -44,7 +44,7 @@ const NewOwnerCreate = () => (
     <CreateShell
       controllerProps={{resource: 'owners', redirect: false}}
       title="New owner"
-      subtitle="for property Kyjovská 578/13, Prague – Michle"
+      subtitle="for property 578 Kingsley Avenue, Portland – Sellwood"
       formActions={dialogFormActions}
     >
       <PanelGrid>

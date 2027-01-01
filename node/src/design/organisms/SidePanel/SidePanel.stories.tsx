@@ -11,10 +11,10 @@ import {SidePanel} from './SidePanel';
 // A dummy record the panel previews — mirrors the docked detail panel a list opens beside its grid.
 const PROPERTY = {
   type: 'Flat',
-  address: 'Kyjovská 578/13, Prague – Michle',
-  layout: '2 + 1',
+  address: '578 Oak Avenue, Springfield',
+  layout: '2 bed + study',
   area: '52 m²',
-  owner: 'Jiří Daněk',
+  owner: 'George Dean',
   involvement: 'let / manage',
   unitNumber: '578/13',
   floor: '3',
@@ -134,12 +134,12 @@ const SidePanelDemo = () => {
 // "Hooks live in a top-level demo component" rule), so "Show code" would otherwise show that
 // helper's tag instead of the real usage this stands in for.
 const PLAYGROUND_SOURCE = `<SidePanel onClose={handleClose} onResizeStart={onResizeStart} sx={{width}}>
-  <PanelHeader label="Kyjovská 578/13, Prague – Michle" />
+  <PanelHeader label="578 Oak Avenue, Springfield" />
   <PanelContent>
     <PropertyList>
       <PropertyItem label="Type">Flat</PropertyItem>
-      <PropertyItem label="Address">Kyjovská 578/13, Prague – Michle</PropertyItem>
-      <PropertyItem label="Layout">2 + 1</PropertyItem>
+      <PropertyItem label="Address">578 Oak Avenue, Springfield</PropertyItem>
+      <PropertyItem label="Layout">2 bed + study</PropertyItem>
       <PropertyItem label="Area">52 m²</PropertyItem>
       {/* … more PropertyItems */}
     </PropertyList>

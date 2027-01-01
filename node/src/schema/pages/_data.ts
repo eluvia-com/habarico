@@ -70,18 +70,18 @@ const PAYMENTS_URL = `${SERVICE_URL}/payments/`;
 const PHOTOS_URL = `${SERVICE_URL}/photos/`;
 
 // ----------------------------------------------------------------------------
-// Languages — the harness offers Czech (primary) and English so the story can exercise the language
+// Languages — the harness offers English (primary) and Czech so the story can exercise the language
 // switch. Two entries make SchemaAdmin render the language picker; switching locale refetches the
 // service + record schemas *and* the data endpoints with the new `meta.locale`, and the locale-aware
-// `mockSchemaProvider` / `decorate` below return English labels for `en` (see `localizeSchema` /
-// `LABELS_EN`) — so the per-record `meta.schema.actions` (row-action / detail-toolbar labels) follow
+// `mockSchemaProvider` / `decorate` below return Czech labels for `cs` (see `localizeSchema` /
+// `LABELS_CS`) — so the per-record `meta.schema.actions` (row-action / detail-toolbar labels) follow
 // the language too (HAB-782). React Admin's own built-in strings switch via the polyglot provider
 // (`messages` ships both `cs` and `en`).
 // ----------------------------------------------------------------------------
 
 export const LANGUAGES: AdminLanguage[] = [
-  {title: 'Čeština', locale: 'cs-CZ'},
   {title: 'English', locale: 'en-GB'},
+  {title: 'Čeština', locale: 'cs-CZ'},
 ];
 
 // ----------------------------------------------------------------------------
@@ -100,7 +100,7 @@ export type Owner = {
 export type BuildingNumber = {number: string; kind: string};
 export type Parcel = {parcel_number: string; parcel_area: number; parcel_type: string};
 // HAB-837 coverage: item shape for the `equipment` choices array (`SchemaChoicesArrayBox`) — one
-// row per `equipment_type` enum value, `note` is only meaningful for the free "Jiné" rows.
+// row per `equipment_type` enum value, `note` is only meaningful for the free "Other" rows.
 export type Equipment = {equipment_type: string; note?: string};
 
 export type Property = {
@@ -123,10 +123,10 @@ export type Property = {
   cadastral_area: string;
   gps_lat: number;
   gps_lng: number;
-  // Nested object — backs the `object` detail box (Kontakt tab). Injected in the mock data seed
+  // Nested object — backs the `object` detail box (Contact tab). Injected in the mock data seed
   // (see createMockDataProviderFactory) rather than hand-written on every fixture, hence optional.
   contact?: {email: string; phone: string};
-  // Backs the "Bankovní účet" simple box on the Vlastníci tab. Injected in the mock data seed too.
+  // Backs the "Bank account" simple box on the Owners tab. Injected in the mock data seed too.
   bank_account?: string;
   building_numbers: BuildingNumber[];
   parcels: Parcel[];
@@ -136,280 +136,280 @@ export type Property = {
 export const OWNERS: Owner[] = [
   {
     id: 1,
-    first_name: 'Jiří',
-    surname: 'Daněk',
-    full_name: 'Jiří Daněk',
-    email: 'jiri.danek@example.com',
-    phone: '+420 601 111 222',
+    first_name: 'George',
+    surname: 'Dawson',
+    full_name: 'George Dawson',
+    email: 'george.dawson@example.com',
+    phone: '+44 20 7946 0122',
   },
   {
     id: 2,
-    first_name: 'Eva',
-    surname: 'Vohralíková',
-    full_name: 'Eva Vohralíková',
-    email: 'eva.v@example.com',
-    phone: '+420 602 333 444',
+    first_name: 'Eve',
+    surname: 'Vaughan',
+    full_name: 'Eve Vaughan',
+    email: 'eve.v@example.com',
+    phone: '+44 20 7946 0344',
   },
   {
     id: 3,
-    first_name: 'Gabriela',
-    surname: 'Bendová',
-    full_name: 'Gabriela Bendová',
-    email: 'gabriela.b@example.com',
-    phone: '+420 603 555 666',
+    first_name: 'Grace',
+    surname: 'Bennett',
+    full_name: 'Grace Bennett',
+    email: 'grace.b@example.com',
+    phone: '+44 20 7946 0566',
   },
   {
     id: 4,
-    first_name: 'Jan',
-    surname: 'Mareš',
-    full_name: 'Ing. Jan Mareš',
-    email: 'jan.mares@example.com',
-    phone: '+420 604 777 888',
+    first_name: 'John',
+    surname: 'Marsh',
+    full_name: 'Dr John Marsh',
+    email: 'john.marsh@example.com',
+    phone: '+44 20 7946 0788',
   },
   {
     id: 5,
-    first_name: 'Miroslav',
-    surname: 'Bureš',
-    full_name: 'Miroslav Bureš',
-    email: 'm.bures@example.com',
-    phone: '+420 605 999 000',
+    first_name: 'Michael',
+    surname: 'Burns',
+    full_name: 'Michael Burns',
+    email: 'm.burns@example.com',
+    phone: '+44 20 7946 0900',
   },
   {
     id: 6,
-    first_name: 'Petra',
-    surname: 'Nováková',
-    full_name: 'Petra Nováková',
-    email: 'petra.n@example.com',
-    phone: '+420 606 121 314',
+    first_name: 'Penny',
+    surname: 'Newman',
+    full_name: 'Penny Newman',
+    email: 'penny.n@example.com',
+    phone: '+44 20 7946 0131',
   },
 ];
 
 export const PROPERTIES: Property[] = [
   {
     id: 1,
-    type: 'Byt',
-    address: 'Kyjovská 578/13, Praha – Michle',
-    layout: '2 + 1',
+    type: 'Flat',
+    address: 'Flat 13, 57 Kingsway, London – Holborn',
+    layout: '2 bed',
     area: 52,
     owner_id: 1,
-    involvement: 'Pronájem a správa',
+    involvement: 'Letting and management',
     complete: true,
     active: true,
     residential: true,
-    unit_number: '578/13',
+    unit_number: '57/13',
     floor_number: 3,
     floor_count: 6,
     barrier_free: false,
-    heating: 'Dálkové',
+    heating: 'District',
     note: '',
-    cadastral_area: 'Michle',
-    gps_lat: 50.0512,
-    gps_lng: 14.463,
+    cadastral_area: 'Holborn',
+    gps_lat: 51.5172,
+    gps_lng: -0.1197,
     building_numbers: [
-      {number: '578', kind: 'Popisné'},
-      {number: '13', kind: 'Orientační'},
+      {number: '57', kind: 'Street'},
+      {number: '13', kind: 'Unit'},
     ],
     parcels: [
-      {parcel_number: '1234/5', parcel_area: 210, parcel_type: 'Zastavěná plocha'},
-      {parcel_number: '1234/6', parcel_area: 80, parcel_type: 'Zahrada'},
+      {parcel_number: '1234/5', parcel_area: 210, parcel_type: 'Built-up area'},
+      {parcel_number: '1234/6', parcel_area: 80, parcel_type: 'Garden'},
     ],
     equipment: [
-      {equipment_type: 'Klimatizace'},
-      {equipment_type: 'Výtah'},
-      {equipment_type: 'Jiné', note: 'Sklep'},
+      {equipment_type: 'Air conditioning'},
+      {equipment_type: 'Lift'},
+      {equipment_type: 'Other', note: 'Cellar'},
     ],
   },
   {
     id: 2,
-    type: 'Dům',
-    address: 'Karla Čapka 841, Nýrsko',
-    layout: '5 + 1',
+    type: 'House',
+    address: 'Rose Cottage, 84 Church Lane, Chipping Norton',
+    layout: '4 bed',
     area: 180,
     owner_id: 2,
-    involvement: 'Pronájem a správa',
+    involvement: 'Letting and management',
     complete: true,
     active: true,
     residential: true,
-    unit_number: '841',
+    unit_number: '84',
     floor_number: 1,
     floor_count: 2,
     barrier_free: false,
-    heating: 'Ústřední',
+    heating: 'Central',
     note: '',
-    cadastral_area: 'Nýrsko',
-    gps_lat: 49.2925,
-    gps_lng: 13.144,
-    building_numbers: [{number: '841', kind: 'Popisné'}],
+    cadastral_area: 'Chipping Norton',
+    gps_lat: 51.9417,
+    gps_lng: -1.5453,
+    building_numbers: [{number: '84', kind: 'Street'}],
     parcels: [
-      {parcel_number: '452', parcel_area: 320, parcel_type: 'Zastavěná plocha'},
-      {parcel_number: '453', parcel_area: 900, parcel_type: 'Zahrada'},
+      {parcel_number: '452', parcel_area: 320, parcel_type: 'Built-up area'},
+      {parcel_number: '453', parcel_area: 900, parcel_type: 'Garden'},
     ],
-    equipment: [{equipment_type: 'Alarm'}, {equipment_type: 'Bazén'}],
+    equipment: [{equipment_type: 'Alarm'}, {equipment_type: 'Pool'}],
   },
   {
     id: 3,
-    type: 'Byt',
-    address: 'Baarova 2670/13, Praha – Michle',
-    layout: '2 + kk',
+    type: 'Flat',
+    address: 'Flat 13, 26 Baker Street, London – Marylebone',
+    layout: '1 bed',
     area: 48,
     owner_id: 3,
-    involvement: 'Správa',
+    involvement: 'Management',
     complete: false,
     active: true,
     residential: true,
-    unit_number: '2670/13',
+    unit_number: '26/13',
     floor_number: 2,
     floor_count: 5,
     barrier_free: false,
-    heating: 'Dálkové',
-    note: 'Profil není kompletní.',
-    cadastral_area: 'Michle',
-    gps_lat: 50.0498,
-    gps_lng: 14.4585,
+    heating: 'District',
+    note: 'Profile incomplete.',
+    cadastral_area: 'Holborn',
+    gps_lat: 51.5206,
+    gps_lng: -0.1569,
     building_numbers: [
-      {number: '2670', kind: 'Popisné'},
-      {number: '13', kind: 'Orientační'},
+      {number: '26', kind: 'Street'},
+      {number: '13', kind: 'Unit'},
     ],
-    parcels: [{parcel_number: '2100/3', parcel_area: 150, parcel_type: 'Zastavěná plocha'}],
+    parcels: [{parcel_number: '2100/3', parcel_area: 150, parcel_type: 'Built-up area'}],
     equipment: [],
   },
   {
     id: 4,
-    type: 'Byt',
-    address: 'Vrchlického 3025/11, Praha – Michle',
-    layout: '2 + 1',
+    type: 'Flat',
+    address: 'Flat 11, 30 Gloucester Place, London – Marylebone',
+    layout: '2 bed',
     area: 55,
     owner_id: 4,
-    involvement: 'Pronájem a správa',
+    involvement: 'Letting and management',
     complete: true,
     active: true,
     residential: true,
-    unit_number: '3025/11',
+    unit_number: '30/11',
     floor_number: 4,
     floor_count: 8,
     barrier_free: true,
-    heating: 'Dálkové',
+    heating: 'District',
     note: '',
-    cadastral_area: 'Michle',
-    gps_lat: 50.053,
-    gps_lng: 14.46,
-    building_numbers: [{number: '3025', kind: 'Popisné'}],
-    parcels: [{parcel_number: '3010/1', parcel_area: 180, parcel_type: 'Zastavěná plocha'}],
+    cadastral_area: 'Holborn',
+    gps_lat: 51.5194,
+    gps_lng: -0.159,
+    building_numbers: [{number: '30', kind: 'Street'}],
+    parcels: [{parcel_number: '3010/1', parcel_area: 180, parcel_type: 'Built-up area'}],
     equipment: [],
   },
   {
     id: 5,
-    type: 'Pozemek',
-    address: 'Čechova 2125/27, Praha – Východ',
+    type: 'Land',
+    address: '21 Station Road, Epping',
     layout: '—',
     area: 640,
     owner_id: 5,
-    involvement: 'Správa',
+    involvement: 'Management',
     complete: true,
     active: false,
     residential: false,
-    unit_number: '2125/27',
+    unit_number: '21',
     floor_number: 0,
     floor_count: 0,
     barrier_free: false,
-    heating: 'Žádné',
-    note: 'Neaktivní.',
-    cadastral_area: 'Dolní Počernice',
-    gps_lat: 50.087,
-    gps_lng: 14.59,
+    heating: 'None',
+    note: 'Inactive.',
+    cadastral_area: 'Epping',
+    gps_lat: 51.6994,
+    gps_lng: 0.112,
     building_numbers: [],
-    parcels: [{parcel_number: '2125/27', parcel_area: 640, parcel_type: 'Orná půda'}],
+    parcels: [{parcel_number: '2125/27', parcel_area: 640, parcel_type: 'Arable land'}],
     equipment: [],
   },
   {
     id: 6,
-    type: 'Byt',
-    address: 'Blatenská 719/28, Praha – Lobzy',
-    layout: '1 + 1',
+    type: 'Flat',
+    address: 'Flat 28, 71 Victoria Road, Bristol – Redland',
+    layout: '1 bed',
     area: 38,
     owner_id: 6,
-    involvement: 'Pronájem a správa',
+    involvement: 'Letting and management',
     complete: true,
     active: true,
     residential: true,
-    unit_number: '719/28',
+    unit_number: '71/28',
     floor_number: 1,
     floor_count: 4,
     barrier_free: false,
-    heating: 'Lokální',
+    heating: 'Local',
     note: '',
-    cadastral_area: 'Lobzy',
-    gps_lat: 49.748,
-    gps_lng: 13.42,
+    cadastral_area: 'Redland',
+    gps_lat: 51.47,
+    gps_lng: -2.605,
     building_numbers: [
-      {number: '719', kind: 'Popisné'},
-      {number: '28', kind: 'Orientační'},
+      {number: '71', kind: 'Street'},
+      {number: '28', kind: 'Unit'},
     ],
-    parcels: [{parcel_number: '820/4', parcel_area: 120, parcel_type: 'Zastavěná plocha'}],
+    parcels: [{parcel_number: '820/4', parcel_area: 120, parcel_type: 'Built-up area'}],
     equipment: [],
   },
   {
     id: 7,
-    type: 'Apartmán',
-    address: 'Smetanova 210/7, Praha – Smíchov',
-    layout: '3 + kk',
+    type: 'Apartment',
+    address: 'Flat 7, 21 Albert Embankment, London – Lambeth',
+    layout: '2 bed',
     area: 76,
     owner_id: 4,
-    involvement: 'Pronájem a správa',
+    involvement: 'Letting and management',
     complete: false,
     active: true,
     residential: true,
-    unit_number: '210/7',
+    unit_number: '21/7',
     floor_number: 5,
     floor_count: 6,
     barrier_free: true,
-    heating: 'Dálkové',
+    heating: 'District',
     note: '',
-    cadastral_area: 'Smíchov',
-    gps_lat: 50.07,
-    gps_lng: 14.403,
+    cadastral_area: 'Lambeth',
+    gps_lat: 51.493,
+    gps_lng: -0.122,
     building_numbers: [
-      {number: '210', kind: 'Popisné'},
-      {number: '7', kind: 'Orientační'},
+      {number: '21', kind: 'Street'},
+      {number: '7', kind: 'Unit'},
     ],
-    parcels: [{parcel_number: '3300/2', parcel_area: 200, parcel_type: 'Zastavěná plocha'}],
+    parcels: [{parcel_number: '3300/2', parcel_area: 200, parcel_type: 'Built-up area'}],
     equipment: [],
   },
   {
     id: 8,
-    type: 'Byt',
-    address: 'Janská 5680/2, Praha – Sever',
-    layout: '2 + kk',
+    type: 'Flat',
+    address: 'Flat 2, 56 High Street, Oxford – Central',
+    layout: '1 bed',
     area: 46,
     owner_id: 5,
-    involvement: 'Pronájem a správa',
+    involvement: 'Letting and management',
     complete: true,
     active: true,
     residential: true,
-    unit_number: '5680/2',
+    unit_number: '56/2',
     floor_number: 2,
     floor_count: 7,
     barrier_free: false,
-    heating: 'Dálkové',
+    heating: 'District',
     note: '',
-    cadastral_area: 'Sever',
-    gps_lat: 50.66,
-    gps_lng: 14.04,
+    cadastral_area: 'Central',
+    gps_lat: 51.752,
+    gps_lng: -1.2577,
     building_numbers: [
-      {number: '5680', kind: 'Popisné'},
-      {number: '2', kind: 'Orientační'},
+      {number: '56', kind: 'Street'},
+      {number: '2', kind: 'Unit'},
     ],
-    parcels: [{parcel_number: '900/1', parcel_area: 160, parcel_type: 'Zastavěná plocha'}],
+    parcels: [{parcel_number: '900/1', parcel_area: 160, parcel_type: 'Built-up area'}],
     equipment: [],
   },
 ];
 
 // Enums for the property building-number / parcel array item fields.
-export const BUILDING_NUMBER_KINDS = ['Popisné', 'Orientační', 'Evidenční'];
-export const PARCEL_TYPES = ['Zastavěná plocha', 'Zahrada', 'Ostatní plocha', 'Orná půda'];
-// HAB-837 coverage: `equipment`'s enum. 'Jiné' is excluded from the fixed checklist via the box's
+export const BUILDING_NUMBER_KINDS = ['Street', 'Unit', 'Registration'];
+export const PARCEL_TYPES = ['Built-up area', 'Garden', 'Other area', 'Arable land'];
+// HAB-837 coverage: `equipment`'s enum. 'Other' is excluded from the fixed checklist via the box's
 // `array.listed.otherValues`, so it only exercises the free "other row" path.
-export const EQUIPMENT_TYPES = ['Alarm', 'Klimatizace', 'Bazén', 'Výtah', 'Jiné'];
+export const EQUIPMENT_TYPES = ['Alarm', 'Air conditioning', 'Pool', 'Lift', 'Other'];
 
 // ----------------------------------------------------------------------------
 // Photos domain — images shown in the property gallery box (related by property_id).
@@ -429,29 +429,20 @@ const photoImage = (label: string, color: string): {url: string; filename: strin
 };
 
 export const PHOTOS: Photo[] = [
-  {id: 1, property_id: 1, image: photoImage('Obývací pokoj', '#2f6f6f'), caption: 'Obývací pokoj'},
-  {id: 2, property_id: 1, image: photoImage('Kuchyně', '#3f7fae'), caption: 'Kuchyně'},
-  {id: 3, property_id: 1, image: photoImage('Ložnice', '#8a5fae'), caption: 'Ložnice'},
-  {id: 4, property_id: 2, image: photoImage('Fasáda', '#ae6f3f'), caption: 'Fasáda'},
-  {id: 5, property_id: 2, image: photoImage('Zahrada', '#4f9f5f'), caption: 'Zahrada'},
-  {id: 6, property_id: 3, image: photoImage('Pokoj', '#6f6f8a'), caption: 'Pohled do pokoje'},
-  {id: 7, property_id: 4, image: photoImage('Balkon', '#9f7f4f'), caption: 'Balkon'},
+  {id: 1, property_id: 1, image: photoImage('Living room', '#2f6f6f'), caption: 'Living room'},
+  {id: 2, property_id: 1, image: photoImage('Kitchen', '#3f7fae'), caption: 'Kitchen'},
+  {id: 3, property_id: 1, image: photoImage('Bedroom', '#8a5fae'), caption: 'Bedroom'},
+  {id: 4, property_id: 2, image: photoImage('Facade', '#ae6f3f'), caption: 'Facade'},
+  {id: 5, property_id: 2, image: photoImage('Garden', '#4f9f5f'), caption: 'Garden'},
+  {id: 6, property_id: 3, image: photoImage('Room', '#6f6f8a'), caption: 'View into the room'},
+  {id: 7, property_id: 4, image: photoImage('Balcony', '#9f7f4f'), caption: 'Balcony'},
 ];
 
-export const PROPERTY_TYPES = ['Byt', 'Dům', 'Apartmán', 'Pozemek'];
-export const INVOLVEMENTS = ['Pronájem a správa', 'Správa', 'Pronájem'];
-export const HEATING_OPTIONS = ['Dálkové', 'Ústřední', 'Lokální', 'Žádné'];
-export const PROPERTY_LAYOUTS = [
-  '1 + kk',
-  '1 + 1',
-  '2 + kk',
-  '2 + 1',
-  '3 + kk',
-  '3 + 1',
-  '5 + 1',
-  '—',
-];
-export const REPORT_REASONS = ['Poškození', 'Stížnost', 'Údržba', 'Ostatní'];
+export const PROPERTY_TYPES = ['Flat', 'House', 'Apartment', 'Land'];
+export const INVOLVEMENTS = ['Letting and management', 'Management', 'Letting'];
+export const HEATING_OPTIONS = ['District', 'Central', 'Local', 'None'];
+export const PROPERTY_LAYOUTS = ['Studio', '1 bed', '2 bed', '3 bed', '4 bed', '—'];
+export const REPORT_REASONS = ['Damage', 'Complaint', 'Maintenance', 'Other'];
 
 // ----------------------------------------------------------------------------
 // Documents domain — each document belongs to a property.
@@ -470,18 +461,18 @@ export type Document = {
 };
 
 export const DOCUMENT_CATEGORIES = [
-  'Nájemní smlouva',
-  'Faktura',
-  'Předávací protokol',
-  'Revizní zpráva',
-  'Ostatní',
+  'Lease agreement',
+  'Invoice',
+  'Handover report',
+  'Inspection report',
+  'Other',
 ];
 
 export const DOCUMENTS: Document[] = [
   {
     id: 1,
-    title: 'Nájemní smlouva – Kyjovská 578/13',
-    category: 'Nájemní smlouva',
+    title: 'Lease agreement – 57 Kingsway, Flat 13',
+    category: 'Lease agreement',
     property_id: 1,
     issued_on: '2024-01-15',
     valid_until: '2026-01-14',
@@ -491,8 +482,8 @@ export const DOCUMENTS: Document[] = [
   },
   {
     id: 2,
-    title: 'Faktura za správu 01/2025',
-    category: 'Faktura',
+    title: 'Management invoice 01/2025',
+    category: 'Invoice',
     property_id: 1,
     issued_on: '2025-01-31',
     valid_until: '2025-02-14',
@@ -502,19 +493,19 @@ export const DOCUMENTS: Document[] = [
   },
   {
     id: 3,
-    title: 'Předávací protokol – Karla Čapka 841',
-    category: 'Předávací protokol',
+    title: 'Handover report – 84 Church Lane',
+    category: 'Handover report',
     property_id: 2,
     issued_on: '2023-09-01',
     valid_until: '',
     amount: 0,
     signed: true,
-    note: 'Předáno vlastníkovi.',
+    note: 'Handed over to the owner.',
   },
   {
     id: 4,
-    title: 'Revizní zpráva elektro',
-    category: 'Revizní zpráva',
+    title: 'Electrical inspection report',
+    category: 'Inspection report',
     property_id: 4,
     issued_on: '2024-06-10',
     valid_until: '2028-06-09',
@@ -524,8 +515,8 @@ export const DOCUMENTS: Document[] = [
   },
   {
     id: 5,
-    title: 'Nájemní smlouva – Blatenská 719/28',
-    category: 'Nájemní smlouva',
+    title: 'Lease agreement – 71 Victoria Road, Flat 28',
+    category: 'Lease agreement',
     property_id: 6,
     issued_on: '2024-03-01',
     valid_until: '2025-02-28',
@@ -535,19 +526,19 @@ export const DOCUMENTS: Document[] = [
   },
   {
     id: 6,
-    title: 'Faktura za opravu',
-    category: 'Faktura',
+    title: 'Repair invoice',
+    category: 'Invoice',
     property_id: 3,
     issued_on: '2025-02-20',
     valid_until: '2025-03-06',
     amount: 8400,
     signed: false,
-    note: 'Čeká na schválení.',
+    note: 'Awaiting approval.',
   },
   {
     id: 7,
-    title: 'Revizní zpráva plyn',
-    category: 'Revizní zpráva',
+    title: 'Gas inspection report',
+    category: 'Inspection report',
     property_id: 7,
     issued_on: '2024-11-05',
     valid_until: '2027-11-04',
@@ -557,8 +548,8 @@ export const DOCUMENTS: Document[] = [
   },
   {
     id: 8,
-    title: 'Nájemní smlouva – Janská 5680/2',
-    category: 'Nájemní smlouva',
+    title: 'Lease agreement – 56 High Street, Flat 2',
+    category: 'Lease agreement',
     property_id: 8,
     issued_on: '2024-07-01',
     valid_until: '2026-06-30',
@@ -586,9 +577,9 @@ export type Payment = {
   note: string;
 };
 
-export const PAYMENT_DIRECTIONS = ['Příjem', 'Výdaj'];
-export const PAYMENT_STATUSES = ['Uhrazeno', 'Čeká na úhradu', 'Po splatnosti', 'Stornováno'];
-export const PAYMENT_METHODS = ['Bankovní převod', 'Hotově', 'Kartou', 'Inkaso'];
+export const PAYMENT_DIRECTIONS = ['Income', 'Expense'];
+export const PAYMENT_STATUSES = ['Paid', 'Pending', 'Overdue', 'Cancelled'];
+export const PAYMENT_METHODS = ['Bank transfer', 'Cash', 'Card', 'Direct debit'];
 
 export const PAYMENTS: Payment[] = [
   {
@@ -597,9 +588,9 @@ export const PAYMENTS: Payment[] = [
     owner_id: 1,
     variable_symbol: '2025001',
     amount: 15000,
-    direction: 'Příjem',
-    status: 'Uhrazeno',
-    method: 'Bankovní převod',
+    direction: 'Income',
+    status: 'Paid',
+    method: 'Bank transfer',
     due_date: '2025-01-10',
     paid_on: '2025-01-08',
     note: '',
@@ -610,9 +601,9 @@ export const PAYMENTS: Payment[] = [
     owner_id: 2,
     variable_symbol: '2025002',
     amount: 22000,
-    direction: 'Příjem',
-    status: 'Uhrazeno',
-    method: 'Bankovní převod',
+    direction: 'Income',
+    status: 'Paid',
+    method: 'Bank transfer',
     due_date: '2025-01-10',
     paid_on: '2025-01-09',
     note: '',
@@ -623,12 +614,12 @@ export const PAYMENTS: Payment[] = [
     owner_id: 3,
     variable_symbol: '2025003',
     amount: 11500,
-    direction: 'Příjem',
-    status: 'Po splatnosti',
-    method: 'Bankovní převod',
+    direction: 'Income',
+    status: 'Overdue',
+    method: 'Bank transfer',
     due_date: '2025-01-10',
     paid_on: '',
-    note: 'Odeslána upomínka.',
+    note: 'Reminder sent.',
   },
   {
     id: 4,
@@ -636,9 +627,9 @@ export const PAYMENTS: Payment[] = [
     owner_id: 4,
     variable_symbol: '2025004',
     amount: 18000,
-    direction: 'Příjem',
-    status: 'Čeká na úhradu',
-    method: 'Inkaso',
+    direction: 'Income',
+    status: 'Pending',
+    method: 'Direct debit',
     due_date: '2025-02-10',
     paid_on: '',
     note: '',
@@ -649,12 +640,12 @@ export const PAYMENTS: Payment[] = [
     owner_id: 1,
     variable_symbol: '2025005',
     amount: 2500,
-    direction: 'Výdaj',
-    status: 'Uhrazeno',
-    method: 'Kartou',
+    direction: 'Expense',
+    status: 'Paid',
+    method: 'Card',
     due_date: '2025-02-01',
     paid_on: '2025-02-01',
-    note: 'Servis výtahu.',
+    note: 'Lift servicing.',
   },
   {
     id: 6,
@@ -662,9 +653,9 @@ export const PAYMENTS: Payment[] = [
     owner_id: 6,
     variable_symbol: '2025006',
     amount: 12000,
-    direction: 'Příjem',
-    status: 'Uhrazeno',
-    method: 'Bankovní převod',
+    direction: 'Income',
+    status: 'Paid',
+    method: 'Bank transfer',
     due_date: '2025-01-15',
     paid_on: '2025-01-14',
     note: '',
@@ -675,12 +666,12 @@ export const PAYMENTS: Payment[] = [
     owner_id: 5,
     variable_symbol: '2025007',
     amount: 8400,
-    direction: 'Výdaj',
-    status: 'Stornováno',
-    method: 'Bankovní převod',
+    direction: 'Expense',
+    status: 'Cancelled',
+    method: 'Bank transfer',
     due_date: '2025-02-05',
     paid_on: '',
-    note: 'Chybná faktura.',
+    note: 'Incorrect invoice.',
   },
   {
     id: 8,
@@ -688,9 +679,9 @@ export const PAYMENTS: Payment[] = [
     owner_id: 4,
     variable_symbol: '2025008',
     amount: 21000,
-    direction: 'Příjem',
-    status: 'Čeká na úhradu',
-    method: 'Bankovní převod',
+    direction: 'Income',
+    status: 'Pending',
+    method: 'Bank transfer',
     due_date: '2025-03-10',
     paid_on: '',
     note: '',
@@ -713,14 +704,14 @@ const withColors = (
 
 // Choices enums for payment status / direction, coloured so the datagrid shows meaningful chips.
 const PAYMENT_STATUS_ENUM: EnumType = withColors(PAYMENT_STATUSES, {
-  Uhrazeno: 'success',
-  'Čeká na úhradu': 'warning',
-  'Po splatnosti': 'error',
-  Stornováno: 'secondary',
+  Paid: 'success',
+  Pending: 'warning',
+  Overdue: 'error',
+  Cancelled: 'secondary',
 });
 const PAYMENT_DIRECTION_ENUM: EnumType = withColors(PAYMENT_DIRECTIONS, {
-  Příjem: 'success',
-  Výdaj: 'error',
+  Income: 'success',
+  Expense: 'error',
 });
 
 // A field descriptor references a field by name; its label/format come from the method field schema.
@@ -798,7 +789,7 @@ const RECORD_ACTIONS: ResourceActionSchema[] = [
     // Row-action button on the list *and* a global toolbar action on the record detail.
     showInList: true,
     showInDetail: true,
-    label: 'Upravit',
+    label: 'Edit',
     icon: 'Edit',
     view: redirectView('edit'),
   },
@@ -809,13 +800,13 @@ const RECORD_ACTIONS: ResourceActionSchema[] = [
     // Row-action button on the list *and* a global toolbar action on the record detail.
     showInList: true,
     showInDetail: true,
-    label: 'Smazat',
+    label: 'Delete',
     icon: 'Delete',
     color: 'error',
     resource: {endpoint: {method: 'delete'}, data: {}},
     confirmDialog: {
-      title: 'Smazat záznam',
-      message: 'Opravdu chcete tento záznam smazat? Tuto akci nelze vrátit.',
+      title: 'Delete record',
+      message: 'Are you sure you want to delete this record? This action cannot be undone.',
     },
   },
 ];
@@ -842,7 +833,7 @@ const PROPERTY_PREVIEW_ACTION: ResourceActionSchema = {
   isDetail: true,
   showInList: false,
   showInDetail: false,
-  label: 'Náhled',
+  label: 'Preview',
   icon: 'Visibility',
   view: sidepanelView('preview'),
 };
@@ -856,7 +847,7 @@ const PROPERTY_REPORT_ACTION: ResourceActionSchema = {
   isDetail: true,
   showInList: false,
   showInDetail: true,
-  label: 'Nahlásit závadu',
+  label: 'Report an issue',
   icon: 'ReportProblem',
   view: dialogView('report', 'sm'),
 };
@@ -882,7 +873,7 @@ const PROPERTY_BASE_ACTIONS: GlobalResourceActionSchema[] = toBaseActions(PROPER
 const CREATE_ACTIONS: ActionDescriptor[] = [
   {
     name: 'create',
-    label: 'Vytvořit',
+    label: 'Create',
     icon: 'Add',
     action: {type: 'view', isDetail: false, view: redirectView('create')},
   },
@@ -902,14 +893,14 @@ const OWNER_CREATE_ACTIONS: ActionDescriptor[] = [
   },
 ];
 
-// The property detail's Vlastníci list box offers Create *and* a "link existing owner" action — the
+// The property detail's Owners list box offers Create *and* a "link existing owner" action — the
 // latter opens a small dialog (`link_owner` action view) with an owner autocomplete
 // (SchemaReferenceInput) to pair an already-existing owner to the property.
 const OWNER_LIST_BOX_ACTIONS: ActionDescriptor[] = [
   ...OWNER_CREATE_ACTIONS,
   {
     name: 'link_owner',
-    label: 'Spárovat existujícího vlastníka',
+    label: 'Link an existing owner',
     icon: 'Link',
     action: {type: 'view', isDetail: false, view: dialogView('link_owner', 'sm')},
   },
@@ -928,7 +919,7 @@ const PROPERTY_FIELDS: FieldSchema[] = [
     name: 'address',
     type: 'string',
     format: 'text',
-    label: 'Adresa',
+    label: 'Address',
     required: true,
     sortable: true,
   },
@@ -936,7 +927,7 @@ const PROPERTY_FIELDS: FieldSchema[] = [
     name: 'type',
     type: 'string',
     format: 'choices',
-    label: 'Typ',
+    label: 'Type',
     enum: asEnum(PROPERTY_TYPES),
     sortable: true,
   },
@@ -944,80 +935,80 @@ const PROPERTY_FIELDS: FieldSchema[] = [
     name: 'layout',
     type: 'string',
     format: 'choices',
-    label: 'Dispozice',
+    label: 'Layout',
     enum: asEnum(PROPERTY_LAYOUTS),
   },
-  {name: 'area', type: 'integer', label: 'Plocha (m²)', sortable: true},
+  {name: 'area', type: 'integer', label: 'Area (m²)', sortable: true},
   {
     name: 'owner_id',
     type: 'integer',
     format: 'relation',
     reference: referenceTo(OWNERS_RESOURCE),
-    label: 'Vlastník',
+    label: 'Owner',
   },
   {
     name: 'involvement',
     type: 'string',
     format: 'choices',
-    label: 'Forma správy',
+    label: 'Service type',
     enum: asEnum(INVOLVEMENTS),
   },
   {
     name: 'heating',
     type: 'string',
     format: 'choices',
-    label: 'Vytápění',
+    label: 'Heating',
     enum: asEnum(HEATING_OPTIONS),
   },
-  {name: 'unit_number', type: 'string', format: 'text', label: 'Číslo jednotky'},
-  {name: 'floor_number', type: 'integer', label: 'Podlaží'},
-  {name: 'floor_count', type: 'integer', label: 'Počet podlaží'},
-  {name: 'residential', type: 'boolean', label: 'K bydlení'},
-  {name: 'barrier_free', type: 'boolean', label: 'Bezbariérové'},
-  {name: 'complete', type: 'boolean', label: 'Profil kompletní'},
-  {name: 'active', type: 'boolean', label: 'Aktivní'},
-  {name: 'note', type: 'string', format: 'text', label: 'Poznámka'},
-  {name: 'bank_account', type: 'string', format: 'text', label: 'Bankovní účet'},
+  {name: 'unit_number', type: 'string', format: 'text', label: 'Unit number'},
+  {name: 'floor_number', type: 'integer', label: 'Floor'},
+  {name: 'floor_count', type: 'integer', label: 'Floor count'},
+  {name: 'residential', type: 'boolean', label: 'Residential'},
+  {name: 'barrier_free', type: 'boolean', label: 'Step-free access'},
+  {name: 'complete', type: 'boolean', label: 'Profile complete'},
+  {name: 'active', type: 'boolean', label: 'Active'},
+  {name: 'note', type: 'string', format: 'text', label: 'Note'},
+  {name: 'bank_account', type: 'string', format: 'text', label: 'Bank account'},
   // location:
-  {name: 'cadastral_area', type: 'string', format: 'text', label: 'Katastrální území'},
+  {name: 'cadastral_area', type: 'string', format: 'text', label: 'Land registry district'},
   {
     name: 'gps_lat',
     type: 'number',
     format: 'decimal',
-    label: 'GPS šířka',
+    label: 'GPS latitude',
     options: {number: {maximumFractionDigits: 5}},
   },
   {
     name: 'gps_lng',
     type: 'number',
     format: 'decimal',
-    label: 'GPS délka',
+    label: 'GPS longitude',
     options: {number: {maximumFractionDigits: 5}},
   },
-  // nested object field (its sub-fields back the `object` detail box — Kontakt tab):
+  // nested object field (its sub-fields back the `object` detail box — Contact tab):
   {
     name: 'contact',
     type: 'object',
-    label: 'Kontaktní údaje',
+    label: 'Contact details',
     properties: [
-      {name: 'email', type: 'string', format: 'email', label: 'E-mail'},
-      {name: 'phone', type: 'string', format: 'phone', label: 'Telefon'},
+      {name: 'email', type: 'string', format: 'email', label: 'Email'},
+      {name: 'phone', type: 'string', format: 'phone', label: 'Phone'},
     ],
   },
   // array fields (each item is an object with its own sub-fields):
   {
     name: 'building_numbers',
     type: 'array',
-    label: 'Další čísla budovy',
+    label: 'Additional building numbers',
     items: {
       type: 'object',
       properties: [
-        {name: 'number', type: 'string', format: 'text', label: 'Číslo'},
+        {name: 'number', type: 'string', format: 'text', label: 'Number'},
         {
           name: 'kind',
           type: 'string',
           format: 'choices',
-          label: 'Typ čísla',
+          label: 'Number type',
           enum: asEnum(BUILDING_NUMBER_KINDS),
         },
       ],
@@ -1026,28 +1017,28 @@ const PROPERTY_FIELDS: FieldSchema[] = [
   {
     name: 'parcels',
     type: 'array',
-    label: 'Parcely',
+    label: 'Parcels',
     items: {
       type: 'object',
       properties: [
-        {name: 'parcel_number', type: 'string', format: 'text', label: 'Číslo parcely'},
-        {name: 'parcel_area', type: 'integer', label: 'Výměra (m²)'},
+        {name: 'parcel_number', type: 'string', format: 'text', label: 'Parcel number'},
+        {name: 'parcel_area', type: 'integer', label: 'Plot area (m²)'},
         {
           name: 'parcel_type',
           type: 'string',
           format: 'choices',
-          label: 'Druh pozemku',
+          label: 'Land type',
           enum: asEnum(PARCEL_TYPES),
         },
       ],
     },
   },
   // HAB-837 coverage: backs the `SchemaChoicesArrayBox` (checklist of `equipment_type` enum values,
-  // each togglable via a checkbox — plus free "other" rows for 'Jiné', see the box definition).
+  // each togglable via a checkbox — plus free "other" rows for 'Other', see the box definition).
   {
     name: 'equipment',
     type: 'array',
-    label: 'Vybavení',
+    label: 'Equipment',
     items: {
       type: 'object',
       properties: [
@@ -1055,10 +1046,10 @@ const PROPERTY_FIELDS: FieldSchema[] = [
           name: 'equipment_type',
           type: 'string',
           format: 'choices',
-          label: 'Vybavení',
+          label: 'Equipment',
           enum: asEnum(EQUIPMENT_TYPES),
         },
-        {name: 'note', type: 'string', format: 'text', label: 'Poznámka'},
+        {name: 'note', type: 'string', format: 'text', label: 'Note'},
       ],
     },
   },
@@ -1067,16 +1058,16 @@ const PROPERTY_FIELDS: FieldSchema[] = [
     name: 'reason',
     type: 'string',
     format: 'choices',
-    label: 'Důvod',
+    label: 'Reason',
     enum: asEnum(REPORT_REASONS),
     required: true,
   },
 ];
 
 const PROPERTY_FILTERS: FilterSchema[] = [
-  {name: 'q', type: 'string', format: 'search', label: 'Hledat'},
-  {name: 'type', type: 'string', format: 'choices', label: 'Typ', enum: asEnum(PROPERTY_TYPES)},
-  {name: 'active', type: 'boolean', label: 'Aktivní'},
+  {name: 'q', type: 'string', format: 'search', label: 'Search'},
+  {name: 'type', type: 'string', format: 'choices', label: 'Type', enum: asEnum(PROPERTY_TYPES)},
+  {name: 'active', type: 'boolean', label: 'Active'},
 ];
 
 const PROPERTY_LIST_COLUMNS: FieldDescriptor[] = [
@@ -1101,18 +1092,18 @@ const HALF: GridItemBoxParameters = {xs: 12, sm: 12, md: 6, lg: 6, xl: 6};
 const FULL: GridItemBoxParameters = {xs: 12, sm: 12, md: 12, lg: 12, xl: 12};
 
 // Shared detail layout, wrapped in a tab box (show renders read-only, edit renders inputs — the view
-// type decides). Tab 1 "Adresa a parcely" is a grid box whose cells carry their own column width in
+// type decides). Tab 1 "Address and parcels" is a grid box whose cells carry their own column width in
 // `gridItem` (6/12 → two-per-row, 12/12 → full row). The width is a placement rather than a box type
-// (HAB-963), so a cell is simply the box that draws the card: Fotografie is the gallery box itself,
-// Další čísla budovy / Parcely / Vybavení are array boxes, Lokace / Poznámka are card boxes holding
+// (HAB-963), so a cell is simply the box that draws the card: Photos is the gallery box itself,
+// Additional building numbers / Parcels / Equipment are array boxes, Location / Note are card boxes holding
 // fields. Each card is then the direct child of its grid item and stretches to the height of the
 // row — a wrapper around it would be the thing that stretches instead, leaving the card inside at
 // the height of its content.
-// Tab 2 "Vlastníci" is a single list box.
+// Tab 2 "Owners" is a single list box.
 //
-// Tabs 3-5 are HAB-687 box-layout coverage (see the comment inside `boxes`): "Kontakt" (object box),
-// "Rozšířené" (a grid of placed cards — a collapsible card holding fields + a wrapper field and a
-// nested collapsible box) and "Dokumenty" (a nested-fill-height list) — so these box types and the
+// Tabs 3-5 are HAB-687 box-layout coverage (see the comment inside `boxes`): "Contact" (object box),
+// "Advanced" (a grid of placed cards — a collapsible card holding fields + a wrapper field and a
+// nested collapsible box) and "Documents" (a nested-fill-height list) — so these box types and the
 // tricky compositions the redesign touches are visually verifiable in both show and edit views. The
 // `wizard` box lives on the create view (see PROPERTY_CREATE_BOX), where a stepper actually makes
 // sense, not on a detail tab.
@@ -1125,7 +1116,7 @@ const PROPERTY_DETAIL_BOX: BoxSchema = {
     {
       name: 'address',
       type: 'grid',
-      label: 'Adresa a parcely',
+      label: 'Address and parcels',
       card: false,
       readOnly: false,
       boxes: [
@@ -1133,7 +1124,7 @@ const PROPERTY_DETAIL_BOX: BoxSchema = {
         {
           name: 'photos',
           type: 'gallery',
-          label: 'Fotografie',
+          label: 'Photos',
           card: true,
           readOnly: true,
           gridItem: HALF,
@@ -1142,12 +1133,12 @@ const PROPERTY_DETAIL_BOX: BoxSchema = {
             target: 'property_id',
             imageField: 'image',
           },
-          // Header toolbar action → navigates to the "Správa fotografií" subpage
+          // Header toolbar action → navigates to the "Photo management" subpage
           // (`/…/properties/:id/a/manage_photos`), a detail-scoped routed action view.
           toolbarActions: [
             {
               name: 'manage_photos',
-              label: 'Spravovat fotografie',
+              label: 'Manage photos',
               icon: 'PhotoLibrary',
               action: {
                 type: 'view',
@@ -1161,7 +1152,7 @@ const PROPERTY_DETAIL_BOX: BoxSchema = {
         {
           name: 'location',
           type: 'simple',
-          label: 'Lokace',
+          label: 'Location',
           card: true,
           readOnly: false,
           gridItem: HALF,
@@ -1170,7 +1161,7 @@ const PROPERTY_DETAIL_BOX: BoxSchema = {
         {
           name: 'note',
           type: 'simple',
-          label: 'Poznámka',
+          label: 'Note',
           card: true,
           readOnly: false,
           gridItem: HALF,
@@ -1180,7 +1171,7 @@ const PROPERTY_DETAIL_BOX: BoxSchema = {
         {
           name: 'building_numbers',
           type: 'array',
-          label: 'Další čísla budovy',
+          label: 'Additional building numbers',
           card: true,
           readOnly: false,
           gridItem: HALF,
@@ -1193,7 +1184,7 @@ const PROPERTY_DETAIL_BOX: BoxSchema = {
         {
           name: 'parcels',
           type: 'array',
-          label: 'Parcely',
+          label: 'Parcels',
           card: true,
           readOnly: false,
           gridItem: FULL,
@@ -1201,54 +1192,54 @@ const PROPERTY_DETAIL_BOX: BoxSchema = {
           boxes: [fd('parcel_number'), fd('parcel_area'), fd('parcel_type')],
         },
         // Full-width equipment checklist — HAB-837 coverage:
-        // `SchemaChoicesArrayBox` (checkbox-per-enum-value rows, plus a free "Jiné" row via
+        // `SchemaChoicesArrayBox` (checkbox-per-enum-value rows, plus a free "Other" row via
         // `otherValues`), the box type HAB-837 fixed row/checkbox alignment for.
         {
           name: 'equipment',
           type: 'array',
-          label: 'Vybavení',
+          label: 'Equipment',
           card: true,
           readOnly: false,
           gridItem: FULL,
           array: {
             target: 'equipment',
             inline: true,
-            listed: {fieldName: 'equipment_type', otherValues: ['Jiné']},
+            listed: {fieldName: 'equipment_type', otherValues: ['Other']},
           },
           // `note`'s `helpText` is deliberate regression coverage: a React Admin input with
           // visible helper text renders taller than its row siblings, which is what first
           // exposed the checkbox column floating above center instead of centering against the
           // row's real control height (fixed via `FormTableColumn.align: 'center'`).
-          boxes: [fd('equipment_type'), fd('note', {helpText: 'Volitelný doplňující popis'})],
+          boxes: [fd('equipment_type'), fd('note', {helpText: 'Optional extra description'})],
         },
       ],
     },
-    // A card-less wrapper stacking two boxes — exercises a list box *with* a label ("Vlastníci")
-    // alongside a plain simple box ("Bankovní účet"); contrast with the label-less list box on the
-    // Dokumenty tab below.
+    // A card-less wrapper stacking two boxes — exercises a list box *with* a label ("Owners")
+    // alongside a plain simple box ("Bank account"); contrast with the label-less list box on the
+    // Documents tab below.
     {
       name: 'owners_tab',
       type: 'simple',
-      label: 'Vlastníci',
+      label: 'Owners',
       card: false,
       readOnly: true,
       boxes: [
         // HAB-833 coverage: a relation field with `targetSource` (`owner_id__full_name` resolves to
         // the `owner_id` relation with `targetSource: 'full_name'`), rendered directly in a Show/Edit
         // box — i.e. through `SchemaPropertyItem`, *outside* a datagrid — must show a single label
-        // ("Jméno vlastníka"), not the field's own duplicated one.
+        // ("Owner name"), not the field's own duplicated one.
         {
           name: 'owner_name_box',
           type: 'simple',
-          label: 'Vlastník',
+          label: 'Owner',
           card: true,
           readOnly: false,
-          boxes: [fd('owner_id__full_name', {label: 'Jméno vlastníka'})],
+          boxes: [fd('owner_id__full_name', {label: 'Owner name'})],
         },
         {
           name: 'bank_account_box',
           type: 'simple',
-          label: 'Bankovní účet',
+          label: 'Bank account',
           card: true,
           readOnly: false,
           boxes: [fd('bank_account')],
@@ -1256,9 +1247,9 @@ const PROPERTY_DETAIL_BOX: BoxSchema = {
         {
           name: 'owners',
           type: 'list',
-          // A list box *with* a label → renders inside a Panel titled "Vlastníci" (it is nested here,
+          // A list box *with* a label → renders inside a Panel titled "Owners" (it is nested here,
           // not a direct tab child, so its label is not suppressed).
-          label: 'Vlastníci',
+          label: 'Owners',
           card: true,
           readOnly: true,
           // `listActions` set explicitly (Create + "link existing owner") instead of the owner
@@ -1274,7 +1265,7 @@ const PROPERTY_DETAIL_BOX: BoxSchema = {
     {
       name: 'contact_tab',
       type: 'object',
-      label: 'Kontakt',
+      label: 'Contact',
       // Card so the email/phone object renders inside a Panel; the label stays for the tab title but
       // the panel is headerless (the tab renders the box with `label={false}`).
       card: true,
@@ -1289,14 +1280,14 @@ const PROPERTY_DETAIL_BOX: BoxSchema = {
     {
       name: 'advanced',
       type: 'grid',
-      label: 'Rozšířené',
+      label: 'Advanced',
       card: false,
       readOnly: false,
       boxes: [
         {
           name: 'flags',
           type: 'simple',
-          label: 'Příznaky',
+          label: 'Flags',
           card: true,
           readOnly: false,
           collapsible: 'open',
@@ -1306,7 +1297,7 @@ const PROPERTY_DETAIL_BOX: BoxSchema = {
         {
           name: 'technical',
           type: 'simple',
-          label: 'Technické parametry',
+          label: 'Technical parameters',
           card: true,
           readOnly: false,
           gridItem: HALF,
@@ -1314,14 +1305,14 @@ const PROPERTY_DETAIL_BOX: BoxSchema = {
             fd('heating'),
             // wrapper field — groups two inputs under a single label / outlined group.
             fd('gps', {
-              label: 'GPS (šířka / délka)',
+              label: 'GPS (lat / lng)',
               wrapper: {fields: [fd('gps_lat'), fd('gps_lng')]},
             }),
             // nested box among fields → makes `technical` a mixed field+box container.
             {
               name: 'floors',
               type: 'simple',
-              label: 'Podlaží',
+              label: 'Floors',
               card: true,
               readOnly: false,
               collapsible: 'closed',
@@ -1336,7 +1327,7 @@ const PROPERTY_DETAIL_BOX: BoxSchema = {
     {
       name: 'documents_tab',
       type: 'simple',
-      label: 'Dokumenty',
+      label: 'Documents',
       card: false,
       readOnly: true,
       boxes: [
@@ -1344,7 +1335,7 @@ const PROPERTY_DETAIL_BOX: BoxSchema = {
           name: 'documents',
           type: 'list',
           // A list box *without* a label → renders as a headerless Panel (contrast with the labelled
-          // "Vlastníci" list box on the Vlastníci tab).
+          // "Owners" list box on the Owners tab).
           card: true,
           readOnly: true,
           list: {
@@ -1359,7 +1350,7 @@ const PROPERTY_DETAIL_BOX: BoxSchema = {
             listActions: [
               {
                 name: 'bulk_upload',
-                label: 'Hromadný upload dokumentů',
+                label: 'Bulk document upload',
                 icon: 'Description',
                 // A single-column form (dropzone + note), so cap it narrow instead of the `xl` default.
                 action: {type: 'view', isDetail: false, view: dialogView('bulk_upload', 'sm')},
@@ -1374,7 +1365,7 @@ const PROPERTY_DETAIL_BOX: BoxSchema = {
     {
       name: 'gallery_tab',
       type: 'gallery',
-      label: 'Galerie',
+      label: 'Gallery',
       card: true,
       readOnly: true,
       gallery: {
@@ -1387,7 +1378,7 @@ const PROPERTY_DETAIL_BOX: BoxSchema = {
     {
       name: 'nested_gallery_tab',
       type: 'simple',
-      label: 'Vnořená galerie',
+      label: 'Nested gallery',
       card: true,
       readOnly: false,
       boxes: [
@@ -1395,7 +1386,7 @@ const PROPERTY_DETAIL_BOX: BoxSchema = {
         {
           name: 'nested_photos',
           type: 'gallery',
-          label: 'Fotografie',
+          label: 'Photos',
           card: true,
           readOnly: false,
           gallery: {
@@ -1419,15 +1410,15 @@ const PROPERTY_CREATE_BOX: BoxSchema = {
   name: 'create',
   type: 'wizard',
   card: false,
-  label: 'Nová nemovitost',
+  label: 'New property',
   readOnly: false,
   wizard: {showToolbarNavigation: true, validateSteps: false},
-  bottomActions: [{name: 'save', label: 'Uložit', action: {type: 'save', isDetail: false}}],
+  bottomActions: [{name: 'save', label: 'Save', action: {type: 'save', isDetail: false}}],
   boxes: [
     {
       name: 'step_basic',
       type: 'simple',
-      label: 'Základní údaje',
+      label: 'Basic info',
       card: false,
       readOnly: false,
       boxes: [fd('address'), fd('type'), fd('layout'), fd('area')],
@@ -1435,7 +1426,7 @@ const PROPERTY_CREATE_BOX: BoxSchema = {
     {
       name: 'step_management',
       type: 'simple',
-      label: 'Správa a parametry',
+      label: 'Management and parameters',
       card: false,
       readOnly: false,
       boxes: [fd('owner_id'), fd('involvement'), fd('unit_number'), fd('heating')],
@@ -1468,13 +1459,13 @@ const PROPERTY_PREVIEW_BOX: BoxSchema = {
   boxes: [fd('address'), fd('type'), fd('layout'), fd('area'), fd('owner_id'), fd('involvement')],
 };
 
-// "Správa fotografií" subpage body — a plain, read-only photos list (image + caption) scoped to the
-// property (`target: property_id`), with no extra controls. Reached from the Fotografie gallery box's
-// "Spravovat fotografie" toolbar action.
+// "Photo management" subpage body — a plain, read-only photos list (image + caption) scoped to the
+// property (`target: property_id`), with no extra controls. Reached from the Photos gallery box's
+// "Manage photos" toolbar action.
 const PROPERTY_MANAGE_PHOTOS_BOX: BoxSchema = {
   name: 'manage_photos',
   type: 'list',
-  label: 'Správa fotografií',
+  label: 'Photo management',
   card: true,
   readOnly: true,
   list: {reference: referenceTo(PHOTOS_RESOURCE), target: 'property_id'},
@@ -1518,7 +1509,7 @@ const PROPERTY_RESOURCE_SCHEMA: LocalResourceSchema = {
       name: 'show',
       type: 'show',
       isDetail: true,
-      label: 'Nemovitost',
+      label: 'Property',
       endpoint: {method: 'get'},
       detail: {box: PROPERTY_DETAIL_BOX},
       // A backend-supplied trail (overrides the route-derived one) with three crumbs, so the header
@@ -1526,26 +1517,26 @@ const PROPERTY_RESOURCE_SCHEMA: LocalResourceSchema = {
       breadcrumbs: [
         {
           name: 'properties',
-          label: 'Nemovitosti',
+          label: 'Properties',
           priority: 0,
           type: 'link',
           link: {url: `/${PROPERTIES_RESOURCE}`},
         },
         {
           name: 'locality',
-          label: 'Praha – Michle',
+          label: 'London – Holborn',
           priority: 1,
           type: 'link',
           link: {url: `/${PROPERTIES_RESOURCE}`},
         },
-        {name: 'detail', label: 'Kyjovská 578/13', priority: 2, type: 'text'},
+        {name: 'detail', label: 'Flat 13, 57 Kingsway', priority: 2, type: 'text'},
       ],
     },
     {
       name: 'preview',
       type: 'show',
       isDetail: true,
-      label: 'Náhled nemovitosti',
+      label: 'Property preview',
       endpoint: {method: 'get'},
       // Quick-info shown in the docked side panel; the default show toolbar (edit / delete) still
       // renders in the panel header, mirroring the admin-layer preview panel.
@@ -1555,7 +1546,7 @@ const PROPERTY_RESOURCE_SCHEMA: LocalResourceSchema = {
       name: 'edit',
       type: 'edit',
       isDetail: true,
-      label: 'Úprava nemovitosti',
+      label: 'Edit property',
       endpoint: {method: 'put'},
       // No app-bar actions while editing — suppress the auto-generated edit / report / delete toolbar
       // (the detail/show view keeps them). The form's own Save/Cancel live at the bottom.
@@ -1565,7 +1556,7 @@ const PROPERTY_RESOURCE_SCHEMA: LocalResourceSchema = {
       name: 'create',
       type: 'create',
       isDetail: false,
-      label: 'Nová nemovitost',
+      label: 'New property',
       endpoint: {method: 'post'},
       // Empty toolbar actions: a new record has nothing to edit / delete, so suppress the auto-
       // generated detail toolbar actions (they would otherwise show on the create view).
@@ -1576,7 +1567,7 @@ const PROPERTY_RESOURCE_SCHEMA: LocalResourceSchema = {
       name: 'report',
       type: 'action',
       isDetail: true,
-      label: 'Nahlásit závadu',
+      label: 'Report an issue',
       endpoint: {
         method: 'post',
         reference: referenceTo(PROPERTIES_RESOURCE, {actionName: 'report'}),
@@ -1589,7 +1580,7 @@ const PROPERTY_RESOURCE_SCHEMA: LocalResourceSchema = {
         bottomActions: [
           {
             name: 'save',
-            label: 'Odeslat hlášení',
+            label: 'Submit report',
             // Opened as a dialog from the detail toolbar → `prev` closes the dialog and returns to
             // the detail on submit (rather than navigating away to the list).
             action: {type: 'save', isDetail: true, save: {data: {}, afterSave: 'prev'}},
@@ -1597,14 +1588,14 @@ const PROPERTY_RESOURCE_SCHEMA: LocalResourceSchema = {
         ],
       },
     },
-    // "Správa fotografií" — a detail-scoped, routed (`redirect`) subpage reached from the Fotografie
+    // "Photo management" — a detail-scoped, routed (`redirect`) subpage reached from the Photos
     // gallery box toolbar. A read-only `list` box (the property's photos), no controls / bottom
     // actions. Routed at `/…/properties/:id/a/manage_photos`.
     {
       name: 'manage_photos',
       type: 'action',
       isDetail: true,
-      label: 'Správa fotografií',
+      label: 'Photo management',
       endpoint: {
         method: 'get',
         reference: referenceTo(PROPERTIES_RESOURCE, {actionName: 'manage_photos'}),
@@ -1620,32 +1611,32 @@ const PROPERTY_RESOURCE_SCHEMA: LocalResourceSchema = {
 
 const OWNER_FIELDS: FieldSchema[] = [
   {name: 'id', type: 'integer', label: 'ID', readOnly: true, sortable: true},
-  {name: 'full_name', type: 'string', format: 'text', label: 'Jméno', sortable: true},
-  {name: 'first_name', type: 'string', format: 'text', label: 'Křestní jméno'},
-  {name: 'surname', type: 'string', format: 'text', label: 'Příjmení', sortable: true},
-  {name: 'email', type: 'string', format: 'email', label: 'E-mail'},
-  {name: 'phone', type: 'string', format: 'phone', label: 'Telefon'},
+  {name: 'full_name', type: 'string', format: 'text', label: 'Name', sortable: true},
+  {name: 'first_name', type: 'string', format: 'text', label: 'First name'},
+  {name: 'surname', type: 'string', format: 'text', label: 'Surname', sortable: true},
+  {name: 'email', type: 'string', format: 'email', label: 'Email'},
+  {name: 'phone', type: 'string', format: 'phone', label: 'Phone'},
 ];
 
 const OWNER_FILTERS: FilterSchema[] = [
-  {name: 'q', type: 'string', format: 'search', label: 'Hledat'},
+  {name: 'q', type: 'string', format: 'search', label: 'Search'},
 ];
 
 const OWNER_LIST_FILTERS: FilterDescriptor[] = [{name: 'q', isAlwaysOn: true}];
 
-// Half-width "Kontakt" card (e-mail + phone). Shared by every owner box — it sits beside a "Jméno"
+// Half-width "Contact" card (e-mail + phone). Shared by every owner box — it sits beside a "Name"
 // card whose fields differ per view.
 const OWNER_CONTACT_CARD: BoxSchema = {
   name: 'contact',
   type: 'simple',
-  label: 'Kontakt',
+  label: 'Contact',
   card: true,
   readOnly: false,
   gridItem: HALF,
   boxes: [fd('email'), fd('phone')],
 };
 
-// Two half-width cards side by side: "Jméno" beside "Kontakt".
+// Two half-width cards side by side: "Name" beside "Contact".
 // Show reads the combined `full_name`; edit splits it into `first_name` + `surname` so both parts
 // are editable (a combined read-only name can't be edited field by field).
 const OWNER_DETAIL_BOX: BoxSchema = {
@@ -1657,7 +1648,7 @@ const OWNER_DETAIL_BOX: BoxSchema = {
     {
       name: 'name',
       type: 'simple',
-      label: 'Jméno',
+      label: 'Name',
       card: true,
       readOnly: false,
       gridItem: HALF,
@@ -1670,9 +1661,9 @@ const OWNER_DETAIL_BOX: BoxSchema = {
 // A tab box (instead of the read-only detail's side-by-side cards) - shared by both `edit` and
 // `create` below, both opened in a dialog (OWNER_RECORD_ACTIONS / OWNER_CREATE_ACTIONS). Reachable
 // from the owners list, the owner detail toolbar, AND from inside the property detail's own
-// "Vlastníci" tab box (the owners list box there, see PROPERTY_DETAIL_BOX) - so this doubles as
+// "Owners" tab box (the owners list box there, see PROPERTY_DETAIL_BOX) - so this doubles as
 // coverage for a tab box nested inside a dialog opened from a page that itself has a tab box.
-// The "Jméno" card is the only thing the two views differ in, hence `nameBoxes`.
+// The "Name" card is the only thing the two views differ in, hence `nameBoxes`.
 const ownerFormBox = (nameBoxes: FieldDescriptor[]): BoxSchema => ({
   name: 'owner',
   type: 'tab',
@@ -1682,14 +1673,14 @@ const ownerFormBox = (nameBoxes: FieldDescriptor[]): BoxSchema => ({
     {
       name: 'name',
       type: 'simple',
-      label: 'Jméno',
+      label: 'Name',
       readOnly: false,
       boxes: nameBoxes,
     },
     {
       name: 'contact',
       type: 'simple',
-      label: 'Kontakt',
+      label: 'Contact',
       readOnly: false,
       boxes: [fd('email'), fd('phone')],
     },
@@ -1701,7 +1692,7 @@ const ownerFormBox = (nameBoxes: FieldDescriptor[]): BoxSchema => ({
 // among editable ones in an edit form.
 const OWNER_EDIT_BOX: BoxSchema = ownerFormBox([fd('id'), fd('first_name'), fd('surname')]);
 
-// Create has no id yet, so its "Jméno" card starts straight at the editable name fields.
+// Create has no id yet, so its "Name" card starts straight at the editable name fields.
 const OWNER_CREATE_BOX: BoxSchema = ownerFormBox([fd('first_name'), fd('surname')]);
 
 // "Link existing owner" action form — a single owner-picker autocomplete over the owners resource
@@ -1713,7 +1704,7 @@ const OWNER_LINK_FIELDS: FieldSchema[] = [
     type: 'integer',
     format: 'relation',
     reference: referenceTo(OWNERS_RESOURCE),
-    label: 'Vlastník',
+    label: 'Owner',
     required: true,
   },
 ];
@@ -1759,7 +1750,7 @@ const OWNER_RESOURCE_SCHEMA: LocalResourceSchema = {
       name: 'show',
       type: 'show',
       isDetail: true,
-      label: 'Vlastník',
+      label: 'Owner',
       endpoint: {method: 'get'},
       detail: {box: OWNER_DETAIL_BOX},
     },
@@ -1767,7 +1758,7 @@ const OWNER_RESOURCE_SCHEMA: LocalResourceSchema = {
       name: 'edit',
       type: 'edit',
       isDetail: true,
-      label: 'Úprava vlastníka',
+      label: 'Edit owner',
       endpoint: {method: 'put'},
       // No toolbar actions while editing — suppress the auto-generated delete (the owner detail keeps
       // it). The dialog's own footer Save/Cancel handle submitting.
@@ -1777,22 +1768,22 @@ const OWNER_RESOURCE_SCHEMA: LocalResourceSchema = {
       name: 'create',
       type: 'create',
       isDetail: false,
-      label: 'Nový vlastník',
+      label: 'New owner',
       endpoint: {method: 'post'},
       detail: {
         // Empty toolbar actions — nothing to edit / delete on a not-yet-created owner.
         toolbarActions: [],
-        // Same split as edit: "Jméno" (křestní jméno + příjmení) beside "Kontakt", minus the id.
+        // Same split as edit: "Name" (first name + surname) beside "Contact", minus the id.
         box: OWNER_CREATE_BOX,
       },
     },
-    // A list-level `action` view opened in a dialog from the property detail's Vlastníci list box.
+    // A list-level `action` view opened in a dialog from the property detail's Owners list box.
     // Its form is a single owner autocomplete; the bottom Save "links" the chosen existing owner.
     {
       name: 'link_owner',
       type: 'action',
       isDetail: false,
-      label: 'Spárovat existujícího vlastníka',
+      label: 'Link an existing owner',
       endpoint: {
         method: 'patch',
         reference: referenceTo(OWNERS_RESOURCE, {actionName: 'link_owner'}),
@@ -1805,7 +1796,7 @@ const OWNER_RESOURCE_SCHEMA: LocalResourceSchema = {
         bottomActions: [
           {
             name: 'save',
-            label: 'Spárovat',
+            label: 'Link',
             action: {type: 'save', isDetail: false, save: {data: {}, afterSave: 'prev'}},
           },
         ],
@@ -1820,15 +1811,15 @@ const OWNER_RESOURCE_SCHEMA: LocalResourceSchema = {
 
 const PHOTO_FIELDS: FieldSchema[] = [
   {name: 'id', type: 'integer', label: 'ID', readOnly: true, sortable: true},
-  {name: 'image', type: 'object', format: 'base64-image', label: 'Fotografie'},
+  {name: 'image', type: 'object', format: 'base64-image', label: 'Photos'},
   {
     name: 'property_id',
     type: 'integer',
     format: 'relation',
     reference: referenceTo(PROPERTIES_RESOURCE),
-    label: 'Nemovitost',
+    label: 'Property',
   },
-  {name: 'caption', type: 'string', format: 'text', label: 'Popisek'},
+  {name: 'caption', type: 'string', format: 'text', label: 'Caption'},
 ];
 
 const PHOTO_ENDPOINT: EndpointsSchema = {
@@ -1862,12 +1853,12 @@ const PHOTO_RESOURCE_SCHEMA: LocalResourceSchema = {
 
 const DOCUMENT_FIELDS: FieldSchema[] = [
   {name: 'id', type: 'integer', label: 'ID', readOnly: true, sortable: true},
-  {name: 'title', type: 'string', format: 'text', label: 'Název', required: true, sortable: true},
+  {name: 'title', type: 'string', format: 'text', label: 'Title', required: true, sortable: true},
   {
     name: 'category',
     type: 'string',
     format: 'choices',
-    label: 'Kategorie',
+    label: 'Category',
     enum: asEnum(DOCUMENT_CATEGORIES),
     required: true,
     sortable: true,
@@ -1877,32 +1868,32 @@ const DOCUMENT_FIELDS: FieldSchema[] = [
     type: 'integer',
     format: 'relation',
     reference: referenceTo(PROPERTIES_RESOURCE),
-    label: 'Nemovitost',
+    label: 'Property',
   },
-  {name: 'issued_on', type: 'string', format: 'date', label: 'Vystaveno', sortable: true},
-  {name: 'valid_until', type: 'string', format: 'date', label: 'Platnost do'},
+  {name: 'issued_on', type: 'string', format: 'date', label: 'Issued on', sortable: true},
+  {name: 'valid_until', type: 'string', format: 'date', label: 'Valid until'},
   {
     name: 'amount',
     type: 'number',
     format: 'decimal',
-    label: 'Částka',
+    label: 'Amount',
     sortable: true,
-    options: {number: {style: 'currency', currency: 'CZK', maximumFractionDigits: 0}},
+    options: {number: {style: 'currency', currency: 'USD', maximumFractionDigits: 0}},
   },
-  {name: 'signed', type: 'boolean', label: 'Podepsáno'},
-  {name: 'note', type: 'string', format: 'text', label: 'Poznámka'},
+  {name: 'signed', type: 'boolean', label: 'Signed'},
+  {name: 'note', type: 'string', format: 'text', label: 'Note'},
 ];
 
 const DOCUMENT_FILTERS: FilterSchema[] = [
-  {name: 'q', type: 'string', format: 'search', label: 'Hledat'},
+  {name: 'q', type: 'string', format: 'search', label: 'Search'},
   {
     name: 'category',
     type: 'string',
     format: 'choices',
-    label: 'Kategorie',
+    label: 'Category',
     enum: asEnum(DOCUMENT_CATEGORIES),
   },
-  {name: 'signed', type: 'boolean', label: 'Podepsáno'},
+  {name: 'signed', type: 'boolean', label: 'Signed'},
 ];
 
 const DOCUMENT_LIST_COLUMNS: FieldDescriptor[] = [
@@ -1920,19 +1911,19 @@ const DOCUMENT_LIST_FILTERS: FilterDescriptor[] = [
   {name: 'signed'},
 ];
 
-// Bulk-upload action form (opened in a dialog from the property detail's Dokumenty list toolbar):
+// Bulk-upload action form (opened in a dialog from the property detail's Documents list toolbar):
 // a multi-file upload input (`files`) + an optional note. These back the `bulk_upload` action's
 // `post` method schema, so they live on the documents `post` endpoint below.
 const DOCUMENT_BULK_UPLOAD_FIELDS: FieldSchema[] = [
   {
     name: 'files',
     type: 'array',
-    label: 'Soubory k uploadu',
+    label: 'Files to upload',
     required: true,
     // An array of `base64-file` items renders the multi-file `UploadInput` (see defaultInputProvider).
     items: {type: 'object', format: 'base64-file'},
   },
-  {name: 'note', type: 'string', format: 'text', label: 'Poznámka'},
+  {name: 'note', type: 'string', format: 'text', label: 'Note'},
 ];
 
 // Card-less form box for the dialog — the dialog supplies the surface and the title, so the box just
@@ -1971,13 +1962,13 @@ const DOCUMENT_RESOURCE_SCHEMA: LocalResourceSchema = {
         defaultSorting: {fieldName: 'issued_on', direction: 'desc'},
       },
     },
-    // A list-level `action` view (not tied to a record) opened in a dialog from the Dokumenty list
+    // A list-level `action` view (not tied to a record) opened in a dialog from the Documents list
     // toolbar. Its form is DOCUMENT_BULK_UPLOAD_BOX; the bottom Save submits the upload.
     {
       name: 'bulk_upload',
       type: 'action',
       isDetail: false,
-      label: 'Hromadný upload dokumentů',
+      label: 'Bulk document upload',
       endpoint: {
         method: 'post',
         reference: referenceTo(DOCUMENTS_RESOURCE, {actionName: 'bulk_upload'}),
@@ -1990,7 +1981,7 @@ const DOCUMENT_RESOURCE_SCHEMA: LocalResourceSchema = {
             // `afterSave: 'prev'` closes the dialog and returns to the page it opened from (the
             // documents list, which `refreshSchema` reloads) — `'list'` would instead swap the view
             // in place, showing the list inside the dialog.
-            label: 'Nahrát',
+            label: 'Upload',
             action: {type: 'save', isDetail: false, save: {data: {}, afterSave: 'prev'}},
           },
         ],
@@ -2010,42 +2001,42 @@ const PAYMENT_FIELDS: FieldSchema[] = [
     type: 'integer',
     format: 'relation',
     reference: referenceTo(PROPERTIES_RESOURCE),
-    label: 'Nemovitost',
+    label: 'Property',
   },
   {
     name: 'owner_id',
     type: 'integer',
     format: 'relation',
     reference: referenceTo(OWNERS_RESOURCE),
-    label: 'Vlastník',
+    label: 'Owner',
   },
   {
     name: 'variable_symbol',
     type: 'string',
     format: 'text',
-    label: 'Variabilní symbol',
+    label: 'Payment reference',
     sortable: true,
   },
   {
     name: 'amount',
     type: 'number',
     format: 'decimal',
-    label: 'Částka',
+    label: 'Amount',
     sortable: true,
-    options: {number: {style: 'currency', currency: 'CZK', maximumFractionDigits: 0}},
+    options: {number: {style: 'currency', currency: 'USD', maximumFractionDigits: 0}},
   },
   {
     name: 'direction',
     type: 'string',
     format: 'choices',
-    label: 'Směr',
+    label: 'Direction',
     enum: PAYMENT_DIRECTION_ENUM,
   },
   {
     name: 'status',
     type: 'string',
     format: 'choices',
-    label: 'Stav',
+    label: 'Status',
     enum: PAYMENT_STATUS_ENUM,
     sortable: true,
   },
@@ -2053,28 +2044,28 @@ const PAYMENT_FIELDS: FieldSchema[] = [
     name: 'method',
     type: 'string',
     format: 'choices',
-    label: 'Způsob úhrady',
+    label: 'Payment method',
     enum: asEnum(PAYMENT_METHODS),
   },
-  {name: 'due_date', type: 'string', format: 'date', label: 'Splatnost', sortable: true},
-  {name: 'paid_on', type: 'string', format: 'date', label: 'Uhrazeno dne'},
-  {name: 'note', type: 'string', format: 'text', label: 'Poznámka'},
+  {name: 'due_date', type: 'string', format: 'date', label: 'Due date', sortable: true},
+  {name: 'paid_on', type: 'string', format: 'date', label: 'Paid on'},
+  {name: 'note', type: 'string', format: 'text', label: 'Note'},
 ];
 
 const PAYMENT_FILTERS: FilterSchema[] = [
-  {name: 'q', type: 'string', format: 'search', label: 'Hledat'},
+  {name: 'q', type: 'string', format: 'search', label: 'Search'},
   {
     name: 'status',
     type: 'string',
     format: 'choices',
-    label: 'Stav',
+    label: 'Status',
     enum: PAYMENT_STATUS_ENUM,
   },
   {
     name: 'direction',
     type: 'string',
     format: 'choices',
-    label: 'Směr',
+    label: 'Direction',
     enum: PAYMENT_DIRECTION_ENUM,
   },
 ];
@@ -2095,28 +2086,28 @@ const PAYMENT_MARK_PAID_ACTION: ResourceActionSchema = {
   isDetail: true,
   showInList: false,
   showInDetail: false,
-  label: 'Uhradit',
+  label: 'Mark as paid',
   icon: 'CheckCircle',
   color: 'success',
   // `path` is what reaches the data provider's `callAction` (the mock keys its handler off it).
   resource: {endpoint: {method: 'patch', path: 'mark_paid'}, data: {}},
   confirmDialog: {
-    title: 'Uhradit platbu',
-    message: 'Opravdu chcete tuto platbu označit jako uhrazenou?',
+    title: 'Mark payment as paid',
+    message: 'Are you sure you want to mark this payment as paid?',
   },
 };
 
 // Hides the `mark_paid` action on payments that are settled or cancelled — nothing left to pay in
-// either state. String literals may contain any characters, the accented `"Stornováno"` included.
-const PAYMENT_MARK_PAID_SHOW_QUERY = 'record.status != "Uhrazeno" && record.status != "Stornováno"';
+// either state.
+const PAYMENT_MARK_PAID_SHOW_QUERY = 'record.status != "Paid" && record.status != "Cancelled"';
 
 // The field action itself — a field descriptor carrying an `action` instead of a value, so
 // `SchemaFieldOrInput` routes it to `SchemaActionField` and the slot renders a button. This is the
 // list column's version, with its own label for the column header; the detail card below builds a
 // label-less descriptor of its own (the button already carries the action's label, and the row
-// would otherwise print "Uhradit" twice), sharing only the `showQuery`.
+// would otherwise print "Mark as paid" twice), sharing only the `showQuery`.
 const PAYMENT_MARK_PAID_FIELD: FieldDescriptor = fd('mark_paid', {
-  label: 'Uhradit',
+  label: 'Mark as paid',
   action: {name: 'mark_paid'},
   options: {dynamicRender: {showQuery: PAYMENT_MARK_PAID_SHOW_QUERY}},
 });
@@ -2140,8 +2131,8 @@ const PAYMENT_RECORD_ACTIONS: ResourceActionSchema[] = [
   PAYMENT_MARK_PAID_ACTION,
 ];
 
-// Payment detail (show) layout — two half-width cards, mirroring the owner detail's grid shape. "Úhrada" carries the same `mark_paid` field action as the list column, and
-// that is the point of the pairing: one descriptor, two renderings. Outside a collection nothing
+// Payment detail (show) layout — two half-width cards, mirroring the owner detail's grid shape. "Settlement" carries the same `mark_paid` field
+// action as the list column, and that is the point of the pairing: one descriptor, two renderings. Outside a collection nothing
 // sets `isInCollection`, so `SchemaActionField` leaves `showLabel` undefined and the button keeps
 // its label instead of collapsing to the bare icon it becomes in a datagrid cell.
 const PAYMENT_DETAIL_BOX: BoxSchema = {
@@ -2153,7 +2144,7 @@ const PAYMENT_DETAIL_BOX: BoxSchema = {
     {
       name: 'summary',
       type: 'simple',
-      label: 'Platba',
+      label: 'Payment',
       card: true,
       readOnly: false,
       gridItem: HALF,
@@ -2168,7 +2159,7 @@ const PAYMENT_DETAIL_BOX: BoxSchema = {
     {
       name: 'settlement',
       type: 'simple',
-      label: 'Úhrada',
+      label: 'Settlement',
       card: true,
       readOnly: false,
       gridItem: HALF,
@@ -2186,7 +2177,7 @@ const PAYMENT_DETAIL_BOX: BoxSchema = {
     {
       name: 'note_item',
       type: 'simple',
-      label: 'Poznámka',
+      label: 'Note',
       card: true,
       readOnly: false,
       gridItem: FULL,
@@ -2241,7 +2232,7 @@ const PAYMENT_RESOURCE_SCHEMA: LocalResourceSchema = {
       name: 'show',
       type: 'show',
       isDetail: true,
-      label: 'Platba',
+      label: 'Payment',
       endpoint: {method: 'get'},
       // No `toolbarActions` override needed: neither payment action sets `showInDetail`, so the
       // header toolbar stays empty and the `mark_paid` field button is the detail's only trigger.
@@ -2271,7 +2262,7 @@ const PROPERTY_BASE_VIEWS: GlobalViewSchema[] = [
     mode: 'dialog',
     endpoint: {method: 'post', reference: referenceTo(PROPERTIES_RESOURCE, {actionName: 'report'})},
   },
-  // "Správa fotografií" subpage — a routed (`redirect`) detail action view, so its toolbar button
+  // "Photo management" subpage — a routed (`redirect`) detail action view, so its toolbar button
   // navigates to `/…/properties/:id/a/manage_photos` instead of opening an overlay.
   {
     name: 'manage_photos',
@@ -2343,42 +2334,42 @@ const SERVICE_SCHEMA: ServiceSchema = [
   {
     name: 'properties',
     pkFieldName: 'id',
-    label: 'Nemovitosti',
+    label: 'Properties',
     url: PROPERTIES_URL,
     // Dashboard-eligible + aggregatable: backs table / simple-aggregate widgets and (via the
     // aggregate endpoint) the aggregate / bar / pie / line widgets in the dashboard harness.
-    menu: listMenu('properties', 'Nemovitosti', 'Home', 20),
+    menu: listMenu('properties', 'Properties', 'Home', 20),
     views: PROPERTY_BASE_VIEWS,
     actions: PROPERTY_BASE_ACTIONS,
   },
   {
     name: 'owners',
     pkFieldName: 'id',
-    label: 'Vlastníci',
+    label: 'Owners',
     url: OWNERS_URL,
     // Dashboard-eligible but NOT aggregatable → offered for table / simple-aggregate widgets only
     // (exercises the wizard's per-widget-type resource gating in `resourceSupportsDataSource`).
-    menu: listMenu('owners', 'Vlastníci', 'Groups', 30),
+    menu: listMenu('owners', 'Owners', 'Groups', 30),
     views: OWNER_BASE_VIEWS,
     actions: BASE_ACTIONS,
   },
   {
     name: 'documents',
     pkFieldName: 'id',
-    label: 'Dokumenty',
+    label: 'Documents',
     url: DOCUMENTS_URL,
-    menu: listMenu('documents', 'Dokumenty', 'Description', 40),
+    menu: listMenu('documents', 'Documents', 'Description', 40),
     views: DOCUMENT_BASE_VIEWS,
     actions: [],
   },
   {
     name: 'payments',
     pkFieldName: 'id',
-    label: 'Platby',
+    label: 'Payments',
     url: PAYMENTS_URL,
     // The dashboard's main data source — rich enough (amount / status / direction / due_date) to
     // drive every chart widget type.
-    menu: listMenu('payments', 'Platby', 'CreditCard', 50),
+    menu: listMenu('payments', 'Payments', 'CreditCard', 50),
     views: PAYMENT_BASE_VIEWS,
     actions: toBaseActions(PAYMENT_RECORD_ACTIONS),
   },
@@ -2386,7 +2377,7 @@ const SERVICE_SCHEMA: ServiceSchema = [
     // No `menu` → not shown in the left nav; only referenced by the property gallery box.
     name: 'photos',
     pkFieldName: 'id',
-    label: 'Fotografie',
+    label: 'Photos',
     url: PHOTOS_URL,
     views: PHOTO_BASE_VIEWS,
     actions: [],
@@ -2394,157 +2385,171 @@ const SERVICE_SCHEMA: ServiceSchema = [
 ];
 
 // ----------------------------------------------------------------------------
-// English localization — the schemas are authored in Czech; when a schema is requested for the `en`
+// Czech localization — the schemas are authored in English; when a schema is requested for the `cs`
 // locale, `localizeSchema` returns a deep copy with every human-readable string (`label`, plus the
-// confirm-dialog `title` / `message`) translated through `LABELS_EN`. Enum *values* stay Czech (they
+// confirm-dialog `title` / `message`) translated through `LABELS_CS`. Enum *values* stay English (they
 // match the fixture data); only their `label`s are translated, so choices/relations keep resolving
-// while displaying English text. Any string missing from the dictionary falls back to the original.
+// while displaying Czech text. Any string missing from the dictionary falls back to the original.
 // ----------------------------------------------------------------------------
 
-const LABELS_EN: Record<string, string> = {
+const LABELS_CS: Record<string, string> = {
   // Menu / resources
-  Nemovitosti: 'Properties',
-  Vlastníci: 'Owners',
-  Dokumenty: 'Documents',
-  Platby: 'Payments',
-  Fotografie: 'Photos',
-  Galerie: 'Gallery',
-  'Vnořená galerie': 'Nested gallery',
+  Properties: 'Nemovitosti',
+  Owners: 'Vlastníci',
+  Documents: 'Dokumenty',
+  Payments: 'Platby',
+  Photos: 'Fotografie',
+  Gallery: 'Galerie',
+  'Nested gallery': 'Vnořená galerie',
   // View / box titles
-  Nemovitost: 'Property',
-  'Úprava nemovitosti': 'Edit property',
-  'Nová nemovitost': 'New property',
-  'Nahlásit závadu': 'Report an issue',
-  Vlastník: 'Owner',
-  'Úprava vlastníka': 'Edit owner',
-  'Nový vlastník': 'New owner',
-  'Adresa a parcely': 'Address and parcels',
-  Lokace: 'Location',
-  // HAB-687 coverage tabs / boxes
-  Kontakt: 'Contact',
-  'Kontaktní údaje': 'Contact details',
-  Rozšířené: 'Advanced',
-  Příznaky: 'Flags',
-  'Technické parametry': 'Technical parameters',
-  'GPS (šířka / délka)': 'GPS (lat / lng)',
-  'Dokumenty k nemovitosti': 'Property documents',
-  // create wizard steps
-  'Základní údaje': 'Basic info',
-  'Správa a parametry': 'Management and parameters',
-  // Actions & confirm dialog
+  Property: 'Nemovitost',
+  'Property preview': 'Náhled nemovitosti',
+  'Edit property': 'Úprava nemovitosti',
+  'New property': 'Nová nemovitost',
+  'Report an issue': 'Nahlásit závadu',
+  Owner: 'Vlastník',
+  'Edit owner': 'Úprava vlastníka',
+  'New owner': 'Nový vlastník',
+  'Address and parcels': 'Adresa a parcely',
+  Location: 'Lokace',
+  Contact: 'Kontakt',
+  'Contact details': 'Kontaktní údaje',
+  Advanced: 'Rozšířené',
+  Flags: 'Příznaky',
+  'Technical parameters': 'Technické parametry',
+  'GPS (lat / lng)': 'GPS (šířka / délka)',
+  Floors: 'Podlaží',
+  Name: 'Jméno',
+  // Create wizard steps
+  'Basic info': 'Základní údaje',
+  'Management and parameters': 'Správa a parametry',
+  // Actions & confirm dialogs
   Detail: 'Detail',
-  Upravit: 'Edit',
-  Smazat: 'Delete',
-  Vytvořit: 'Create',
-  'Spárovat existujícího vlastníka': 'Link an existing owner',
-  Spárovat: 'Link',
-  'Spravovat fotografie': 'Manage photos',
-  'Správa fotografií': 'Photo management',
-  'Odeslat hlášení': 'Submit report',
-  'Smazat záznam': 'Delete record',
-  'Opravdu chcete tento záznam smazat? Tuto akci nelze vrátit.':
-    'Are you sure you want to delete this record? This action cannot be undone.',
-  Uhradit: 'Pay',
-  Platba: 'Payment',
-  Úhrada: 'Settlement',
-  'Uhradit platbu': 'Pay the payment',
-  'Opravdu chcete tuto platbu označit jako uhrazenou?':
-    'Are you sure you want to mark this payment as paid?',
+  Preview: 'Náhled',
+  Edit: 'Upravit',
+  Delete: 'Smazat',
+  Create: 'Vytvořit',
+  Save: 'Uložit',
+  'Link an existing owner': 'Spárovat existujícího vlastníka',
+  Link: 'Spárovat',
+  'Manage photos': 'Spravovat fotografie',
+  'Photo management': 'Správa fotografií',
+  'Submit report': 'Odeslat hlášení',
+  'Delete record': 'Smazat záznam',
+  'Are you sure you want to delete this record? This action cannot be undone.':
+    'Opravdu chcete tento záznam smazat? Tuto akci nelze vrátit.',
+  'Mark as paid': 'Uhradit',
+  Payment: 'Platba',
+  Settlement: 'Úhrada',
+  'Mark payment as paid': 'Uhradit platbu',
+  'Are you sure you want to mark this payment as paid?':
+    'Opravdu chcete tuto platbu označit jako uhrazenou?',
   // Property fields
-  Adresa: 'Address',
-  Typ: 'Type',
-  Dispozice: 'Layout',
-  'Plocha (m²)': 'Area (m²)',
-  'Forma správy': 'Management',
-  Vytápění: 'Heating',
-  'Číslo jednotky': 'Unit number',
-  Podlaží: 'Floor',
-  'Počet podlaží': 'Floor count',
-  'K bydlení': 'Residential',
-  Bezbariérové: 'Barrier-free',
-  'Profil kompletní': 'Profile complete',
-  Aktivní: 'Active',
-  Poznámka: 'Note',
-  'Katastrální území': 'Cadastral area',
-  'GPS šířka': 'GPS latitude',
-  'GPS délka': 'GPS longitude',
-  'Další čísla budovy': 'Additional building numbers',
-  Číslo: 'Number',
-  'Typ čísla': 'Number type',
-  Parcely: 'Parcels',
-  'Číslo parcely': 'Parcel number',
-  'Výměra (m²)': 'Area (m²)',
-  'Druh pozemku': 'Land type',
-  Důvod: 'Reason',
-  Hledat: 'Search',
+  Address: 'Adresa',
+  Type: 'Typ',
+  Layout: 'Dispozice',
+  'Area (m²)': 'Plocha (m²)',
+  'Service type': 'Forma správy',
+  Heating: 'Vytápění',
+  'Unit number': 'Číslo jednotky',
+  Floor: 'Podlaží',
+  'Floor count': 'Počet podlaží',
+  Residential: 'K bydlení',
+  'Step-free access': 'Bezbariérové',
+  'Profile complete': 'Profil kompletní',
+  Active: 'Aktivní',
+  Note: 'Poznámka',
+  'Bank account': 'Bankovní účet',
+  'Owner name': 'Jméno vlastníka',
+  'Land registry district': 'Katastrální území',
+  'GPS latitude': 'GPS šířka',
+  'GPS longitude': 'GPS délka',
+  'Additional building numbers': 'Další čísla budovy',
+  Number: 'Číslo',
+  'Number type': 'Typ čísla',
+  Parcels: 'Parcely',
+  'Parcel number': 'Číslo parcely',
+  'Plot area (m²)': 'Výměra (m²)',
+  'Land type': 'Druh pozemku',
+  Equipment: 'Vybavení',
+  Reason: 'Důvod',
+  Search: 'Hledat',
   // Owner fields
-  Jméno: 'Name',
-  'Křestní jméno': 'First name',
-  Příjmení: 'Surname',
-  'E-mail': 'Email',
-  Telefon: 'Phone',
+  'First name': 'Křestní jméno',
+  Surname: 'Příjmení',
+  Email: 'E-mail',
+  Phone: 'Telefon',
   // Photo fields
-  Popisek: 'Caption',
+  Caption: 'Popisek',
   // Document fields
-  Název: 'Title',
-  Kategorie: 'Category',
-  Vystaveno: 'Issued on',
-  'Platnost do': 'Valid until',
-  Částka: 'Amount',
-  Podepsáno: 'Signed',
+  Title: 'Název',
+  Category: 'Kategorie',
+  'Issued on': 'Vystaveno',
+  'Valid until': 'Platnost do',
+  Amount: 'Částka',
+  Signed: 'Podepsáno',
   // Bulk-upload action
-  'Hromadný upload dokumentů': 'Bulk document upload',
-  'Soubory k uploadu': 'Files to upload',
-  Nahrát: 'Upload',
+  'Bulk document upload': 'Hromadný upload dokumentů',
+  'Files to upload': 'Soubory k uploadu',
+  Upload: 'Nahrát',
   // Document categories
-  'Nájemní smlouva': 'Lease agreement',
-  Faktura: 'Invoice',
-  'Předávací protokol': 'Handover protocol',
-  'Revizní zpráva': 'Inspection report',
-  Ostatní: 'Other',
+  'Lease agreement': 'Nájemní smlouva',
+  Invoice: 'Faktura',
+  'Handover report': 'Předávací protokol',
+  'Inspection report': 'Revizní zpráva',
+  Other: 'Ostatní',
   // Payment fields
-  'Variabilní symbol': 'Variable symbol',
-  Směr: 'Direction',
-  Stav: 'Status',
-  'Způsob úhrady': 'Payment method',
-  Splatnost: 'Due date',
-  'Uhrazeno dne': 'Paid on',
+  'Payment reference': 'Variabilní symbol',
+  Direction: 'Směr',
+  Status: 'Stav',
+  'Payment method': 'Způsob úhrady',
+  'Due date': 'Splatnost',
+  'Paid on': 'Uhrazeno dne',
   // Payment enums
-  Příjem: 'Income',
-  Výdaj: 'Expense',
-  Uhrazeno: 'Paid',
-  'Čeká na úhradu': 'Pending',
-  'Po splatnosti': 'Overdue',
-  Stornováno: 'Cancelled',
-  'Bankovní převod': 'Bank transfer',
-  Hotově: 'Cash',
-  Kartou: 'Card',
-  Inkaso: 'Direct debit',
-  // Property enums (types / involvement / heating / building kinds / parcel types / reasons)
-  Byt: 'Flat',
-  Dům: 'House',
-  Apartmán: 'Apartment',
-  Pozemek: 'Land',
-  'Pronájem a správa': 'Rental and management',
-  Správa: 'Management',
-  Pronájem: 'Rental',
-  Dálkové: 'District',
-  Ústřední: 'Central',
-  Lokální: 'Local',
-  Žádné: 'None',
-  Popisné: 'Descriptive',
-  Orientační: 'Orientation',
-  Evidenční: 'Registration',
-  'Zastavěná plocha': 'Built-up area',
-  Zahrada: 'Garden',
-  'Ostatní plocha': 'Other area',
-  'Orná půda': 'Arable land',
-  Poškození: 'Damage',
-  Stížnost: 'Complaint',
-  Údržba: 'Maintenance',
+  Income: 'Příjem',
+  Expense: 'Výdaj',
+  Paid: 'Uhrazeno',
+  Pending: 'Čeká na úhradu',
+  Overdue: 'Po splatnosti',
+  Cancelled: 'Stornováno',
+  'Bank transfer': 'Bankovní převod',
+  Cash: 'Hotově',
+  Card: 'Kartou',
+  'Direct debit': 'Inkaso',
+  // Property enums (types / layouts / involvement / heating / building kinds / parcel types /
+  // equipment / reasons)
+  Flat: 'Byt',
+  House: 'Dům',
+  Apartment: 'Apartmán',
+  Land: 'Pozemek',
+  Studio: '1 + kk',
+  '1 bed': '1 + 1',
+  '2 bed': '2 + 1',
+  '3 bed': '3 + 1',
+  '4 bed': '4 + 1',
+  'Letting and management': 'Pronájem a správa',
+  Management: 'Správa',
+  Letting: 'Pronájem',
+  District: 'Dálkové',
+  Central: 'Ústřední',
+  Local: 'Lokální',
+  None: 'Žádné',
+  Street: 'Popisné',
+  Unit: 'Orientační',
+  Registration: 'Evidenční',
+  'Built-up area': 'Zastavěná plocha',
+  Garden: 'Zahrada',
+  'Other area': 'Ostatní plocha',
+  'Arable land': 'Orná půda',
+  'Air conditioning': 'Klimatizace',
+  Pool: 'Bazén',
+  Lift: 'Výtah',
+  Damage: 'Poškození',
+  Complaint: 'Stížnost',
+  Maintenance: 'Údržba',
 };
 
-// Keys whose string values are human-readable and should be translated for `en`.
+// Keys whose string values are human-readable and should be translated for `cs`.
 const TRANSLATABLE_KEYS = new Set(['label', 'title', 'message']);
 
 const localizeValue = (value: unknown): unknown => {
@@ -2553,7 +2558,7 @@ const localizeValue = (value: unknown): unknown => {
     return Object.fromEntries(
       Object.entries(value).map(([key, val]) =>
         TRANSLATABLE_KEYS.has(key) && typeof val === 'string'
-          ? [key, LABELS_EN[val] ?? val]
+          ? [key, LABELS_CS[val] ?? val]
           : [key, localizeValue(val)]
       )
     );
@@ -2561,14 +2566,14 @@ const localizeValue = (value: unknown): unknown => {
   return value;
 };
 
-// Deep-clone + translate for `en`; return the original (Czech) schema unchanged for every other
-// locale. `en-US`, `en-GB`, … all match.
+// Deep-clone + translate for `cs`; return the original (English) schema unchanged for every other
+// locale. `cs` and `cs-CZ` both match.
 const localizeSchema = <T>(schema: T, locale?: string): T =>
-  locale?.toLowerCase().startsWith('en') ? (localizeValue(schema) as T) : schema;
+  locale?.toLowerCase().startsWith('cs') ? (localizeValue(schema) as T) : schema;
 
 // ----------------------------------------------------------------------------
 // Mock SchemaProvider — resolves the hand-authored schemas above by url, localized to the requested
-// `meta.locale` (Czech by default, English for `en`).
+// `meta.locale` (English by default, Czech for `cs`).
 // ----------------------------------------------------------------------------
 
 // A backend fills every action slot its author left unset with a `DefaultActions` entry; the mock
@@ -2649,7 +2654,7 @@ const REPR: Record<string, (record: Record<string, unknown>) => string> = {
   [PROPERTIES_RESOURCE]: (record) => String(record.address ?? ''),
   [OWNERS_RESOURCE]: (record) => String(record.full_name ?? ''),
   [DOCUMENTS_RESOURCE]: (record) => String(record.title ?? ''),
-  [PAYMENTS_RESOURCE]: (record) => `Platba ${record.variable_symbol ?? ''}`.trim(),
+  [PAYMENTS_RESOURCE]: (record) => `Payment ${record.variable_symbol ?? ''}`.trim(),
   [PHOTOS_RESOURCE]: (record) => String(record.caption ?? ''),
 };
 
@@ -2663,7 +2668,7 @@ const RECORD_ACTIONS_BY_RESOURCE: Record<string, ResourceActionSchema[]> = {
 };
 
 // The per-record `meta.schema.actions` are what the row-action buttons and the detail toolbar read
-// (Detail / Upravit / Smazat / Nahlásit závadu, incl. the delete confirm dialog). They come from the
+// (Detail / Edit / Delete / Report an issue, incl. the delete confirm dialog). They come from the
 // *data* endpoint, so — mirroring a real backend — they are localized to the request's `locale`
 // (threaded in as `params.meta.locale` by the data views, see HAB-782), not the store. This is why a
 // language switch, which changes each data query's key and refetches, flips the action labels too.
@@ -2693,14 +2698,14 @@ export const createMockDataProviderFactory =
     const base: DataProvider = fakeDataProvider(
       {
         // Inject the nested `contact` object here so each property carries the object the `object`
-        // detail box (Kontakt tab) reads, without hand-writing it on all eight fixtures above.
+        // detail box (Contact tab) reads, without hand-writing it on all eight fixtures above.
         [PROPERTIES_RESOURCE]: PROPERTIES.map((property) => ({
           ...property,
           contact: {
-            email: `sprava+${property.id}@example.com`,
-            phone: `+420 700 000 0${property.id}`,
+            email: `management+${property.id}@example.com`,
+            phone: `+44 20 7946 100${property.id}`,
           },
-          bank_account: `${123456789 + property.id}/0800`,
+          bank_account: `20-00-00 ${12345678 + property.id}`,
         })),
         [OWNERS_RESOURCE]: OWNERS.map((owner) => ({...owner})),
         [DOCUMENTS_RESOURCE]: DOCUMENTS.map((document) => ({...document})),
@@ -2748,7 +2753,7 @@ export const createMockDataProviderFactory =
       // The `delete` row action and the payment list's `mark_paid` field action are `resource`
       // actions; execute both against the fakerest store so the row really disappears / really
       // settles after confirming. `useCallAction` refreshes the list on success, so `mark_paid`
-      // closes its own loop: the status chip flips to Uhrazeno and the button's `showQuery` then
+      // closes its own loop: the status chip flips to Paid and the button's `showQuery` then
       // hides it. Everything else is a stubbed success (the other habarico action extensions are
       // unused by these stories).
       callAction: async (resource, method, path, params) => {
@@ -2758,12 +2763,12 @@ export const createMockDataProviderFactory =
         if (path === 'mark_paid' && params?.id != null) {
           await base.update(resource, {
             id: params.id,
-            data: {status: 'Uhrazeno', paid_on: new Date().toISOString().slice(0, 10)},
+            data: {status: 'Paid', paid_on: new Date().toISOString().slice(0, 10)},
             previousData: {id: params.id},
           });
-          return {data: {meta: {state: 'success', message: 'Platba byla označena jako uhrazená'}}};
+          return {data: {meta: {state: 'success', message: 'Payment marked as paid'}}};
         }
-        return {data: {meta: {state: 'success', message: 'Hotovo'}}};
+        return {data: {meta: {state: 'success', message: 'Done'}}};
       },
       // Backend export stub — a tiny CSV blob so the ExportButton flow (blob download) works in stories
       export: (resource, params) =>
@@ -2780,7 +2785,7 @@ export const createMockDataProviderFactory =
 // view directly (no login screen); the extra service operations are stubbed.
 // ----------------------------------------------------------------------------
 
-const IDENTITY = {id: 1, fullName: 'Martina Nováková', firstName: 'Martina', lastName: 'Nováková'};
+const IDENTITY = {id: 1, fullName: 'Martha Newton', firstName: 'Martha', lastName: 'Newton'};
 
 export const mockAuthProvider: ServiceAuthProvider = {
   login: () => Promise.resolve(),

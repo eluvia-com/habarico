@@ -6,6 +6,7 @@ import {Icon, IconType} from '../../atoms/Icon';
 import {ButtonDefinition, ButtonsStack} from '../ButtonsStack';
 import {Panel} from '../Panel';
 import {PanelContent} from '../PanelContent';
+import {PanelFooter} from '../PanelFooter';
 import {PanelHeader} from './PanelHeader';
 
 const ICON_OPTIONS = [IconType.House, IconType.Key, IconType.Warning, IconType.CreditCard] as const;
@@ -37,6 +38,7 @@ type PlaygroundArgs = {
   iconColor: (typeof COLOR_TYPES)[number];
   iconBadge: boolean;
   help: string;
+  step: number;
   showStatus: boolean;
   actions: boolean;
   collapsible: boolean;
@@ -56,8 +58,10 @@ const meta: Meta<PlaygroundArgs> = {
           'default), a label, an optional help tooltip, an optional status indicator (a soft ' +
           'tinted chip with a colored icon and the status text in a tooltip) and a right-aligned ' +
           'actions slot. When the surrounding `Panel` is `collapsible` it also renders the collapse ' +
-          'toggle, and it can show an optional drag handle. Must be rendered inside a `Panel`. ' +
-          'Built on MUI `CardHeader`.',
+          'toggle, and a click anywhere on the header outside its buttons and links toggles the ' +
+          'panel as well; `labels` names the toggle. `step` numbers the panel as a step of a ' +
+          'guided workflow. It can show an optional drag handle, in which case only the chevron ' +
+          'toggles. Must be rendered inside a `Panel`. Built on MUI `CardHeader`.',
       },
     },
     controls: {
@@ -67,6 +71,7 @@ const meta: Meta<PlaygroundArgs> = {
         'iconColor',
         'iconBadge',
         'help',
+        'step',
         'showStatus',
         'actions',
         'collapsible',
@@ -80,6 +85,7 @@ const meta: Meta<PlaygroundArgs> = {
     iconColor: {control: 'select', options: COLOR_TYPES},
     iconBadge: {control: 'boolean'},
     help: {control: 'text'},
+    step: {control: {type: 'number', min: 0, max: 9}, description: 'Step number; 0 for none.'},
     showStatus: {control: 'boolean'},
     actions: {control: 'boolean'},
     collapsible: {control: 'boolean'},
@@ -91,6 +97,7 @@ const meta: Meta<PlaygroundArgs> = {
     iconColor: 'primary',
     iconBadge: true,
     help: 'Basic properties of the record.',
+    step: 0,
     showStatus: true,
     actions: true,
     collapsible: false,
@@ -115,6 +122,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     iconColor,
     iconBadge,
     help,
+    step,
     showStatus,
     actions,
     collapsible,
@@ -128,6 +136,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
           iconColor={iconColor}
           iconBadge={iconBadge}
           help={help || undefined}
+          step={step || undefined}
           status={
             showStatus ? {label: 'Active', color: 'success', icon: IconType.LockPerson} : undefined
           }
@@ -297,4 +306,40 @@ export const Statuses: Story = {
       )}
     />
   ),
+};
+
+/**
+ * Numbered steps of a guided workflow: `step` before the label, the step's actions in a
+ * `PanelFooter`. A collapsible step opens and closes on a click anywhere on its header.
+ */
+export const Steps: Story = {
+  render: () => (
+    <Box sx={{maxWidth: 460, display: 'flex', flexDirection: 'column', gap: 2}}>
+      <Panel collapsible defaultCollapsed>
+        <PanelHeader label={'Choose the property'} step={1} />
+        <PanelContent>
+          <SampleBody />
+        </PanelContent>
+      </Panel>
+      <Panel>
+        <PanelHeader
+          label={'Check the inputs'}
+          step={2}
+          help={'Values imported from the ledger.'}
+        />
+        <PanelContent>
+          <SampleBody />
+        </PanelContent>
+        <PanelFooter
+          left={
+            <Typography variant={'body2'} color={'text.secondary'}>
+              2 of 5 inputs need a review before the valuation can be calculated.
+            </Typography>
+          }
+          right={<Button variant={'contained'}>Calculate</Button>}
+        />
+      </Panel>
+    </Box>
+  ),
+  parameters: {controls: {include: []}, docs: {canvas: {sourceState: 'none'}}},
 };

@@ -6,11 +6,11 @@ import {
   useListContext,
   useNotify,
 } from 'react-admin';
-import {DraggableImagePanel} from '@admin/components/common/DraggableImagePanel';
 import {FieldProps} from '@admin/components/fields/types';
 import {Icon, IconType} from '@design/atoms/Icon';
 import {ValueLocationContextProvider} from '@design/contexts/ValueLocationContext';
 import {useDialog} from '@design/hooks/useDialog';
+import {DraggableImagePanel} from '@design/molecules/DraggableImagePanel';
 import {Box, Grid} from '@mui/material';
 import {SchemaButtons} from '@schema/components/buttons/SchemaButtons';
 import {SchemaFieldContent} from '@schema/components/fields/SchemaFieldContent';
@@ -197,7 +197,7 @@ export const SchemaImages = ({
                     actions={buttons}
                     hoverable={true}
                     onClick={() => openDialog(file.url)}
-                    onDropRow={handleDropRow}
+                    onDropItem={(dropIndex) => handleDropRow(record, dropIndex)}
                     draggable={enableDnd && !isUpdating}
                     itemClassName="SchemaImages-item"
                     sx={{

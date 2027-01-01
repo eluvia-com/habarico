@@ -67,7 +67,6 @@ export {ErrorPage} from './common/ErrorPage';
 export {FormStatusLabel, type FormStatusLabelProps} from './common/FormStatusLabel';
 export {NextButton, type NextButtonProps} from './common/NextButton';
 export {PrevButton, type PrevButtonProps} from './common/PrevButton';
-export {DraggableImagePanel} from './common/DraggableImagePanel';
 
 // Datagrid
 export {AdminDatagrid, type AdminDatagridProps} from './datagrid/AdminDatagrid';

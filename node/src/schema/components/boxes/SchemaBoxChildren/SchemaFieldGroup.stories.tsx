@@ -43,7 +43,7 @@ type StoryArgs = {
 const FieldGroupStory = ({readOnly, showArea}: StoryArgs) => (
   <SchemaStoryProviders
     key={`${readOnly}-${showArea}`}
-    record={{id: 1, address: 'Jihlavská 521/62', show_area: showArea, area: 50}}
+    record={{id: 1, address: '221 Baker Street', show_area: showArea, area: 50}}
     methodSchema={METHOD_SCHEMA}
     viewSchema={viewSchema(readOnly)}
     form
