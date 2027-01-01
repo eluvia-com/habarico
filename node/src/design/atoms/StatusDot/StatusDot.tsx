@@ -1,4 +1,5 @@
 import React from 'react';
+import {Icon, IconType} from '@design/atoms/Icon';
 import type {ColorType} from '@design/theme/core';
 import {Box, Tooltip, Typography} from '@mui/material';
 
@@ -14,14 +15,23 @@ export type StatusDotProps = {
   title?: string;
   /** Muted secondary text after the label. */
   caption?: React.ReactNode;
-  /** Dot diameter: `small` 8px, `medium` 10px. */
-  size?: 'small' | 'medium';
+  /** Dot diameter: `small` 8px, `medium` 10px, `large` 14px. */
+  size?: 'small' | 'medium' | 'large';
+  /** Glyph drawn inside the dot, e.g. `IconType.Check`; legible from `large` up. */
+  icon?: IconType | string;
 };
 
-const DIAMETER = {small: 8, medium: 10} as const;
+const DIAMETER = {small: 8, medium: 10, large: 14} as const;
 
 /** A coloured semaphore dot with an optional label and a muted caption. */
-export const StatusDot = ({color, label, title, caption, size = 'medium'}: StatusDotProps) => {
+export const StatusDot = ({
+  color,
+  label,
+  title,
+  caption,
+  size = 'medium',
+  icon,
+}: StatusDotProps) => {
   const hasLabel = label != null && label !== '';
   const dot = (
     <Box
@@ -33,10 +43,16 @@ export const StatusDot = ({color, label, title, caption, size = 'medium'}: Statu
         height: DIAMETER[size],
         borderRadius: '50%',
         flexShrink: 0,
-        display: 'inline-block',
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
         bgcolor: color === 'default' ? 'text.disabled' : `${color}.main`,
+        color: color === 'default' ? 'background.paper' : `${color}.contrastText`,
       }}
-    />
+    >
+      {/* An even inset on whole pixels keeps the glyph centred at any device pixel ratio. */}
+      {icon && <Icon icon={icon} size={DIAMETER[size] - 4} sx={{display: 'block'}} />}
+    </Box>
   );
 
   if (!hasLabel) return title ? <Tooltip title={title}>{dot}</Tooltip> : dot;

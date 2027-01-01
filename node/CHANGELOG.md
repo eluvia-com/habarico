@@ -4,6 +4,12 @@
 
 ### Added
 
+- `ObjectHero` has a `variant`: `band` (the default) sits on the page background, `card` is a
+  paper surface with a compact heading. Both take label–value `facts`, a headline `value`,
+  `actions` and grouped `details` that expand under a chevron toggle (`detailsOpen`,
+  `onDetailsOpenChange`, `labels`). A metric takes an optional `caption` and `tone`. (HAB-1109)
+- `KpiTile` takes `sx`. `StatusDot` takes a `large` size (14px) and an `icon` drawn inside the dot.
+  (HAB-1109)
 - `createBrandThemes({shared, light, dark})` builds the light and the dark theme of a brand from
   one configuration; a per-mode value replaces the shared one, grouped options merge key by key.
   (PSNI-453)
@@ -39,6 +45,9 @@
 ### Changed
 
 - The Storybook stories and their demo data are in English. (HAB-1108)
+- `ObjectHero` draws its metrics as `KpiTile`s (label above the figure) and every status as a
+  large `StatusDot`: a status `icon` is a glyph inside the dot, the same size as a plain dot.
+  (HAB-1109)
 - The global search opens as a floating panel like the settings panel: 8px from the viewport
   edges, rounded corners, the `subtle` background gradient; the results scroll inside it and
   each result type is a `Section` column with a `SectionHeader`, laid out by `PanelGrid` with

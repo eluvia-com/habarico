@@ -29,4 +29,15 @@ describe('StatusDot', () => {
     rerender(<StatusDot color={'default'} title={'None'} />);
     expect(screen.getByRole('img')).toHaveStyle({backgroundColor: theme.palette.text.disabled});
   });
+
+  it('draws an icon inside a dot of the same size', () => {
+    const theme = createLightTheme();
+    render(<StatusDot color={'success'} size={'large'} icon={'CheckCircle'} title={'Complete'} />, {
+      wrapper,
+    });
+    const dot = screen.getByRole('img', {name: 'Complete'});
+    expect(dot).toHaveStyle({width: '14px', height: '14px'});
+    expect(dot).toHaveStyle({backgroundColor: theme.palette.success.main});
+    expect(dot.querySelector('svg')).toBeInTheDocument();
+  });
 });
