@@ -58,21 +58,21 @@ type Story = StoryObj<typeof PortalBreadcrumbsOutlet>;
 
 const _shortItems: LayoutBreadcrumb[] = [
   {title: 'Properties', path: '/properties'},
-  {title: 'Byt č. 521/8, 2 + 1, Jihlavská 521/62, 140 00 Praha – Michle'},
+  {title: 'Flat 4B, 2 bed + study, 62 Maple Street, Springfield, IL 62704'},
 ];
 
 const _items: LayoutBreadcrumb[] = [
   {title: 'Dashboard', path: '/'},
   {title: 'Properties', path: '/properties'},
-  {title: 'Byt č. 521/8, 2 + 1, Jihlavská 521/62, 140 00 Praha – Michle'},
+  {title: 'Flat 4B, 2 bed + study, 62 Maple Street, Springfield, IL 62704'},
 ];
 
 const _deepItems: LayoutBreadcrumb[] = [
   {title: 'Dashboard', path: '/'},
   {title: 'Properties', path: '/properties'},
-  {title: 'Jihlavská 521/62', path: '/properties/1'},
+  {title: '62 Maple Street', path: '/properties/1'},
   {title: 'Units', path: '/properties/1/units'},
-  {title: 'Byt č. 521/8'},
+  {title: 'Flat 4B'},
 ];
 
 /** A trail of `PortalBreadcrumbItem`s portalled into a `PortalBreadcrumbsOutlet`. */

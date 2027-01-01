@@ -55,21 +55,19 @@ const _searchResults: LayoutSearchResult[] = [
     objects: [
       {
         href: '/properties/1',
-        title: 'Jihlavská 521/62, Prague – Michle',
-        description: 'Flat · 2+1 · 50 m²',
+        title: '62 Maple Street, Springfield',
+        description: 'Flat · 2 bed + study · 50 m²',
       },
       {
         href: '/properties/2',
-        title: 'Baarova 2670/13, Prague – Michle',
-        description: 'Flat · 2+kk · 48 m²',
+        title: '13 Baker Street, Springfield',
+        description: 'Flat · 2 bed · 48 m²',
       },
     ],
   },
   {
     meta: {label: 'Clients', icon: <Icon size={20} icon={IconType.Groups} />},
-    objects: [
-      {href: '/clients/1', title: 'Mgr. Ing. Petr Kašák', description: 'Client no. 100712'},
-    ],
+    objects: [{href: '/clients/1', title: 'Dr. Peter Harris', description: 'Client no. 100712'}],
   },
 ];
 
@@ -83,8 +81,8 @@ const SearchDemo = ({onClose}: SearchContentComponentProps) => (
 
 const _currentUser = {
   id: 1,
-  fullName: 'Martina Nováková',
-  email: 'martina.novakova@example.com',
+  fullName: 'Emily Carter',
+  email: 'emily.carter@example.com',
   avatar: 'https://i.pravatar.cc/300?img=5',
 };
 

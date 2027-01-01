@@ -4,7 +4,7 @@ import {DialogTitle, Stack, SxProps, Theme, Typography, useTheme} from '@mui/mat
 export type CustomDialogTitleProps = {
   /** Primary title, rendered as a bold `h6`. */
   title: React.ReactNode;
-  /** Optional muted subtitle under the title (`body2`, `text.secondary`), e.g. "pro nemovitost …". */
+  /** Optional muted subtitle under the title (`body2`, `text.secondary`), e.g. "for property …". */
   subtitle?: React.ReactNode;
   /**
    * Optional right-aligned actions slot pinned to the first line, e.g. an "Editovat" button plus a

@@ -13,7 +13,8 @@ export type PanelFooterProps = {
 /**
  * Panel footer — an action bar separated from the body by a dashed divider, with a `left` and a
  * `right` slot (`space-between`; a right-only footer collapses to the right, like `DialogActions`).
- * Built on MUI `CardActions`. Rendered as the last slot inside a `Panel`.
+ * The left slot gives way to the right one: long text there wraps instead of pushing the actions
+ * out. Built on MUI `CardActions`. Rendered as the last slot inside a `Panel`.
  */
 export const PanelFooter = ({left, right, sx}: PanelFooterProps) => (
   <CardActions
@@ -26,7 +27,9 @@ export const PanelFooter = ({left, right, sx}: PanelFooterProps) => (
       ...sx,
     }}
   >
-    <Box sx={{display: 'flex', gap: 1}}>{left}</Box>
-    <Box sx={{display: 'flex', gap: 1}}>{right}</Box>
+    <Box sx={{display: 'flex', alignItems: 'center', gap: 1, flex: '1 1 auto', minWidth: 0}}>
+      {left}
+    </Box>
+    <Box sx={{display: 'flex', gap: 1, flexShrink: 0}}>{right}</Box>
   </CardActions>
 );

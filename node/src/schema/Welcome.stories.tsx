@@ -217,8 +217,8 @@ export const Overview: Story = {
               </Bullet>
               <Bullet>
                 <strong>Report an issue</strong> — a custom <code>action</code> view reached from
-                the <strong>PropertyDetail</strong> toolbar (the button between <em>Upravit</em> and{' '}
-                <em>Smazat</em>), opened in a dialog over the detail.
+                the <strong>PropertyDetail</strong> toolbar (the button between <em>Edit</em> and{' '}
+                <em>Delete</em>), opened in a dialog over the detail.
               </Bullet>
             </Stack>
             <Typography variant={'caption'} color={'text.secondary'}>

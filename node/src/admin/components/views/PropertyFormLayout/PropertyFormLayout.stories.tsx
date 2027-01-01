@@ -12,13 +12,13 @@ import {PropertyFormLayout, PropertyFormLayoutProps} from './PropertyFormLayout'
 const asChoices = (values: string[]) => values.map((value) => ({value, label: value}));
 
 const PROPERTY_TYPES = asChoices(['Apartment', 'Building', 'Land']);
-const PROPERTY_LAYOUTS = asChoices(['1 + kk', '1 + 1', '2 + kk', '2 + 1', '3 + 1']);
+const PROPERTY_LAYOUTS = asChoices(['Studio', '1 bedroom', '2 bedrooms', '3 bedrooms']);
 
 const RECORD = {
-  address: 'Jihlavská 521/62',
-  unit_number: '521Z2',
+  address: '521 Jefferson Avenue',
+  unit_number: '2B',
   type: 'Apartment',
-  layout: '2 + 1',
+  layout: '1 bedroom',
   area: 50,
   floor_number: 2,
   floor_count: 6,

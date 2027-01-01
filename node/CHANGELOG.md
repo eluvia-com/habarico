@@ -24,9 +24,21 @@
 - `HeaderActionsPortal` and `RegisterForm` are exported. (PSNI-453)
 - The custom shadow `nestedCard` outlines a `nested` `Panel`, plain and emphasized; `none` by
   default. (PSNI-456)
+- `StatusDot`: a semaphore dot in a semantic colour or neutral grey, with an optional label and
+  muted caption; without a label it is an image named by `title`. (HAB-1108)
+- `KpiTile`: a statistic tile with a label, a large figure and a caption coloured by `tone`;
+  with `onSelect` it is a tab. `KpiTileGroup` lays tiles on a grid and, with `onSelect`, makes
+  them a tab list driven by the arrow keys, Home and End. (HAB-1108)
+- `SegmentedProgress`: a stacked bar of how a whole splits into states, with a `StatusDot`
+  legend. (HAB-1108)
+- `ControlBar`: a control strip on the page background with a bold label, the controls and a
+  trailing `aside`. (HAB-1108)
+- `PanelHeader` takes `step`, the number of a workflow step shown before the label, and
+  `labels`, the accessible names of the collapse toggle. (HAB-1108)
 
 ### Changed
 
+- The Storybook stories and their demo data are in English. (HAB-1108)
 - The global search opens as a floating panel like the settings panel: 8px from the viewport
   edges, rounded corners, the `subtle` background gradient; the results scroll inside it and
   each result type is a `Section` column with a `SectionHeader`, laid out by `PanelGrid` with
@@ -36,12 +48,20 @@
   popovers, side panels) is cooler than the magenta it was: violet in the light theme, a fainter
   blue in the dark one. (PSNI-453)
 - The glow behind the active menu item is fainter in the dark theme. (PSNI-453)
+- **BREAKING:** `DraggableImagePanel` is a design-layer component and needs no React Admin record:
+  `onDropItem(index)` replaces `onDropRow(record, index)`, so the caller maps the slot to its
+  record. It shows a drag handle in its actions while `draggable` and highlights the panel being
+  dragged, in `SchemaImages` too. (HAB-1108)
+- In a collapsible `Panel`, a click anywhere on the `PanelHeader` outside its buttons and links
+  toggles the panel, except on a header with `dragHandle`. (HAB-1108)
 
 ### Fixed
 
 - A neutral `soft` chip was hard to read in dark mode; its text is now grey 400 there. (PSNI-453)
 - `<Chip variant="soft">` and `variant="text"` failed to typecheck in an application: the type
   declarations of the package lacked the two variants the theme adds. (PSNI-453)
+- Long text in the left slot of a `PanelFooter` pushed the actions out of the panel; it wraps
+  instead. (HAB-1108)
 
 ## [7.4.0] — 2026-12-05
 

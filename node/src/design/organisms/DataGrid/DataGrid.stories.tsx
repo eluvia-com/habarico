@@ -34,7 +34,7 @@ const OWNERS: Owner[] = [
     id: 1,
     clientNumber: '100712',
     clientType: 'Individual',
-    name: 'Mgr. Ing. Petr Kašák',
+    name: 'Dr. Peter Harris',
     complete: true,
     lead: true,
     inSjm: false,
@@ -44,8 +44,8 @@ const OWNERS: Owner[] = [
     id: 2,
     clientNumber: '100713',
     clientType: 'Individual',
-    name: 'Jana Nováková',
-    coOwner: 'Ing. Pavel Novák',
+    name: 'Jane Newman',
+    coOwner: 'Paul Newman',
     complete: true,
     lead: false,
     inSjm: true,
@@ -55,7 +55,7 @@ const OWNERS: Owner[] = [
     id: 3,
     clientNumber: '100714',
     clientType: 'Company',
-    name: 'Acme s.r.o.',
+    name: 'Acme Ltd.',
     complete: false,
     lead: false,
     inSjm: false,
@@ -65,7 +65,7 @@ const OWNERS: Owner[] = [
     id: 4,
     clientNumber: '100715',
     clientType: 'Individual',
-    name: 'Ing. Karel Dvořák',
+    name: 'Charles Ford',
     complete: true,
     lead: false,
     inSjm: false,
@@ -238,7 +238,7 @@ export const RowSelection: Story = {
 
 /**
  * Per-row semantic tinting — return a `color-*` class from `getRowClassName` (here from a row's
- * `status`) to tint the row, as in the "List správ" screen. The pinned actions column is excluded.
+ * `status`) to tint the row, as in a list of management contracts. The pinned actions column is excluded.
  * The hover/selected highlight is disabled (`disableRowHighlight`) so it doesn't fight the row tints.
  */
 export const RowTinting: Story = {
@@ -265,7 +265,7 @@ export const RowTinting: Story = {
 
 /**
  * Inside a `Panel` with a composed toolbar — the toolbar lives in the `PanelHeader` actions slot
- * yet drives the grid via the shared `DataGridProvider` (the "Vlastníci" panel). `PanelContent`
+ * yet drives the grid via the shared `DataGridProvider` (an "Owners" panel). `PanelContent`
  * is full-bleed so the grid meets the panel edges.
  */
 export const InPanel: Story = {

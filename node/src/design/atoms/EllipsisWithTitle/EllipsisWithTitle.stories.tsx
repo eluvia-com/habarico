@@ -4,8 +4,8 @@ import {Meta, StoryObj} from '@storybook/react-vite';
 import {padDecorator} from '../../_storyKit';
 import {EllipsisWithTitle} from './EllipsisWithTitle';
 
-const LONG_TEXT = 'Byt č. 521/8, 2 + 1, Jihlavská 521/62, 140 00 Praha – Michle';
-const SHORT_TEXT = 'Nemovitosti';
+const LONG_TEXT = 'Flat 4B, 2 bed + study, 62 Maple Street, Springfield, IL 62704';
+const SHORT_TEXT = 'Properties';
 
 const meta: Meta<typeof EllipsisWithTitle> = {
   title: 'design/atoms/EllipsisWithTitle',

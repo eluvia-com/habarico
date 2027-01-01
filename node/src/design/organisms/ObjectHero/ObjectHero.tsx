@@ -7,13 +7,13 @@ import {Box, Chip, Skeleton, Stack, SxProps, Theme, Typography, useTheme} from '
 export type ObjectHeroMetric = {
   /** Prominent figure, e.g. `1` or `'3'`. */
   value: React.ReactNode;
-  /** Muted caption under the value, e.g. "Smlouva o správě". */
+  /** Muted caption under the value, e.g. "Management contract". */
   label: React.ReactNode;
 };
 
 /** A trailing status line: an indicator (dot, or icon) plus text. */
 export type ObjectHeroStatus = {
-  /** Status text, e.g. "Aktivní nemovitost". */
+  /** Status text, e.g. "Active property". */
   label: React.ReactNode;
   /**
    * Semantic color. When set, both the indicator and the text are tinted with
@@ -28,13 +28,13 @@ export type ObjectHeroStatus = {
 };
 
 export type ObjectHeroProps = {
-  /** Primary heading, e.g. "Jihlavská 521/62, Praha – Michle". */
+  /** Primary heading, e.g. "62 Maple Street, Springfield". */
   title: React.ReactNode;
-  /** Object type/category rendered inside a small grey pill Chip, e.g. "Nemovitost". */
+  /** Object type/category rendered inside a small grey pill Chip, e.g. "Property". */
   category?: React.ReactNode;
   /**
    * Attribute list rendered as the muted subtitle, joined by a middot (·), e.g.
-   * `['Jednotka 521/62', 'byt', '2+1', '50 m²', 'Petr Kašák']`. Empty/omitted → no subtitle.
+   * `['Unit 4B', 'flat', '2 bed + study', '50 m²', 'Peter Harris']`. Empty/omitted → no subtitle.
    */
   attributes?: React.ReactNode[];
   /** URL of the object's photo, shown as an 80px circular avatar. */

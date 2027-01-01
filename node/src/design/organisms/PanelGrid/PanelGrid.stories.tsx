@@ -114,7 +114,7 @@ const PropertyCell = ({
     <PanelHeader label={title} />
     <PanelContent>
       <PropertyList labelWidth={labelWidth}>
-        <PropertyItem label={'City'}>Prague</PropertyItem>
+        <PropertyItem label={'City'}>Springfield</PropertyItem>
         <PropertyItem label={'ZIP code'}>110 00</PropertyItem>
       </PropertyList>
     </PanelContent>

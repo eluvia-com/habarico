@@ -22,7 +22,7 @@ message data, and navigation hooks that are pure routing logic.
 
 | Directory / file | Contents                                                                                                                                                                                        |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `utils/`         | Pure, non-visual helpers: `globMatch`, `template`, `navigation` (incl. `LinkTarget`), `form`, `file`, `image`, `upload`, plus the `locale/` message dictionaries and `localflavor/` formatters. |
+| `utils/`         | Pure, non-visual helpers: `globMatch`, `template`, `navigation` (incl. `LinkTarget`), `form`, `file`, `image`, `upload`, `dragEvents` (one pointer position for mouse and touch drags), plus the `locale/` message dictionaries and `localflavor/` formatters. |
 | `hooks/`         | Non-visual hooks (react-router / plain logic only, no MUI): `usePathname`, `useRouter`, `useTabsLocation`, `useFileModifier`.                                                                   |
 | `index.ts`       | The layer barrel (`@foundation`) — re-exports only the genuinely public members.                                                                                                                |
 

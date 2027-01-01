@@ -18,7 +18,7 @@ import {
 import {Icon, IconType} from '../../atoms/Icon';
 import {DragHandle} from '../DragHandle';
 import {usePanelContext} from '../Panel/PanelContext';
-import {PANEL_DRAG_HANDLE_CLASS} from './constants';
+import {HELP_CLASS, PANEL_DRAG_HANDLE_CLASS} from './constants';
 
 // Every header element sits in a line box of this height. With a single-line label the
 // row is one line box tall (so the content is vertically centred); when the label wraps,
@@ -97,11 +97,19 @@ const PanelHeaderStatus = ({label, color, icon}: PanelStatus) => (
 
 // The collapse toggle rendered when the owning `Panel` is `collapsible`. Extracted so its
 // collapsed-state branching stays out of `PanelHeader`'s body.
-const CollapseToggle = ({collapsed, toggle}: {collapsed: boolean; toggle: () => void}) => (
+const CollapseToggle = ({
+  collapsed,
+  toggle,
+  labels,
+}: {
+  collapsed: boolean;
+  toggle: () => void;
+  labels: PanelHeaderLabels;
+}) => (
   <IconButton
     onClick={toggle}
     size={'small'}
-    aria-label={collapsed ? 'Expand panel' : 'Collapse panel'}
+    aria-label={collapsed ? labels.expand : labels.collapse}
   >
     <Icon
       icon={IconType.ChevronRight}
@@ -114,6 +122,19 @@ const CollapseToggle = ({collapsed, toggle}: {collapsed: boolean; toggle: () => 
     />
   </IconButton>
 );
+
+/** Accessible names of the collapse toggle. */
+export type PanelHeaderLabels = {
+  /** Name of the toggle while the panel is expanded. */
+  collapse: string;
+  /** Name of the toggle while the panel is collapsed. */
+  expand: string;
+};
+
+const DEFAULT_LABELS: PanelHeaderLabels = {collapse: 'Collapse panel', expand: 'Expand panel'};
+
+// Elements inside the header that keep their own click instead of toggling the panel.
+const OWN_CLICK_SELECTOR = `button, a, input, select, textarea, label, [role="button"], .${HELP_CLASS}`;
 
 /**
  * A status indicator shown next to the label: a soft tinted chip holding a colored icon, with the
@@ -147,6 +168,11 @@ export type PanelHeaderProps = {
    * its `label` is revealed in a tooltip to save space.
    */
   status?: PanelStatus;
+  /**
+   * Number of the step in a guided workflow, shown in the primary colour before the label; number
+   * the steps by what is visible.
+   */
+  step?: number;
   /** Optional actions rendered on the right (e.g. buttons / an overflow menu). */
   actions?: React.ReactNode;
   /** When `true`, renders a drag affordance at the far left (presentational; wired by a dashboard). */
@@ -157,14 +183,18 @@ export type PanelHeaderProps = {
    * and defaults to `false`. Works in both `root` and `nested` panels and with any header content.
    */
   loading?: boolean;
+  /** Accessible names of the collapse toggle; English fallbacks are used for anything omitted. */
+  labels?: Partial<PanelHeaderLabels>;
   /** Extra styles merged onto the header row. */
   sx?: SxProps<Theme>;
 };
 
 /**
  * Panel header — a leading (optional) icon, the label, an optional help tooltip and a
- * right-aligned actions slot. When the surrounding `Panel` is `collapsible` it also
- * renders the collapse toggle. Must be rendered inside a `Panel`. Built on MUI `CardHeader`.
+ * right-aligned actions slot. When the surrounding `Panel` is `collapsible` it also renders the
+ * collapse toggle, and a click anywhere on the header outside its buttons and links toggles the
+ * panel too (not on a `dragHandle` header, which belongs to the drag). Must be rendered inside a
+ * `Panel`. Built on MUI `CardHeader`.
  *
  * Layout: every element occupies at least a {@link LINE_BOX}px line box and the row is
  * top-aligned, so the header keeps that as its minimum height regardless of icon / actions
@@ -184,17 +214,29 @@ export const PanelHeader = ({
   status,
   actions,
   dragHandle,
+  step,
   loading = false,
+  labels,
   sx,
 }: PanelHeaderProps) => {
   const {collapsible, collapsed, toggle, emphasized} = usePanelContext();
+  const toggleOnClick = collapsible && !dragHandle;
+
+  // Clicks bubble here from portals too (an actions menu and its backdrop), so only a target inside
+  // the header's own DOM counts.
+  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
+    const target = event.target as HTMLElement;
+    if (!event.currentTarget.contains(target)) return;
+    if (target.closest(OWN_CLICK_SELECTOR)) return;
+    toggle();
+  };
 
   const leadingIcon = icon ? (
     <PanelHeaderIcon icon={icon} iconColor={iconColor} iconBadge={iconBadge} />
   ) : null;
 
   const collapseToggle = collapsible ? (
-    <CollapseToggle collapsed={collapsed} toggle={toggle} />
+    <CollapseToggle collapsed={collapsed} toggle={toggle} labels={{...DEFAULT_LABELS, ...labels}} />
   ) : null;
 
   // A badged leading icon (which fills the line box) or a drag handle tightens the left gutter
@@ -210,6 +252,7 @@ export const PanelHeader = ({
       <CardHeader
         disableTypography
         className={dragHandle ? PANEL_DRAG_HANDLE_CLASS : undefined}
+        onClick={toggleOnClick ? handleClick : undefined}
         title={
           <Stack direction={'row'} spacing={1} alignItems={'flex-start'} sx={{minWidth: 0}}>
             {dragHandle && <DragHandle sx={lineBoxSx} />}
@@ -219,11 +262,20 @@ export const PanelHeader = ({
               fontWeight={'fontWeightBold'}
               sx={{minWidth: 0, lineHeight: `${LINE_BOX}px`}}
             >
+              {step != null && (
+                <Box component={'span'} sx={{color: 'primary.main', mr: 1}}>
+                  {step}.
+                </Box>
+              )}
               {label}
             </Typography>
             {help && (
               <Tooltip title={help} arrow>
-                <Box component={'span'} sx={{...lineBoxSx, cursor: 'help', color: 'text.disabled'}}>
+                <Box
+                  component={'span'}
+                  className={HELP_CLASS}
+                  sx={{...lineBoxSx, cursor: 'help', color: 'text.disabled'}}
+                >
                   <Icon icon={IconType.Help} width={18} />
                 </Box>
               </Tooltip>
@@ -247,6 +299,7 @@ export const PanelHeader = ({
           pb: 1,
           pl: compactLeft ? 1 : 2,
           pr: compactRight ? 1 : 2,
+          ...(toggleOnClick && {cursor: 'pointer', userSelect: 'none'}),
           // Emphasized panels tint their header to set it apart from the body (the surface outline
           // is drawn by `Panel`). Flows in from `PanelContext`, so the prop is set once on `Panel`.
           ...(emphasized && {backgroundColor: 'action.hover'}),

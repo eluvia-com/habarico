@@ -11,8 +11,8 @@ const SAMPLE_IMAGE = 'https://picsum.photos/seed/habarico/200/200';
 const FULL_ARGS = {
   image: SAMPLE_IMAGE,
   category: 'Property',
-  title: 'Jihlavská 521/62, Prague – Michle',
-  attributes: ['Unit 521/62', 'flat', '2+1', '50 m²', 'Petr Kašák'],
+  title: '62 Maple Street, Springfield',
+  attributes: ['Unit 4B', 'flat', '2 bed + study', '50 m²', 'Peter Harris'],
   metrics: [
     {value: 1, label: 'Management contract'},
     {value: 3, label: 'Lease agreements'},
@@ -89,8 +89,8 @@ export const Statuses: Story = {
         <ObjectHero
           image={SAMPLE_IMAGE}
           category={'Property'}
-          title={'Jihlavská 521/62, Prague – Michle'}
-          attributes={['flat', '2+1', '50 m²']}
+          title={'62 Maple Street, Springfield'}
+          attributes={['flat', '2 bed + study', '50 m²']}
           statuses={[
             {label: 'Active property'},
             {label: 'Profile complete', color: 'success', icon: IconType.CheckCircle},
@@ -119,13 +119,13 @@ export const Metrics: Story = {
     <Showcase>
       <Section title={'Single'}>
         <ObjectHero
-          title={'Jihlavská 521/62'}
+          title={'62 Maple Street'}
           metrics={[{value: 1, label: 'Management contract'}]}
         />
       </Section>
       <Section title={'Several'}>
         <ObjectHero
-          title={'Jihlavská 521/62'}
+          title={'62 Maple Street'}
           metrics={[
             {value: 1, label: 'Management contract'},
             {value: 3, label: 'Lease agreements'},
@@ -146,7 +146,7 @@ export const Minimal: Story = {
     attributes: undefined,
     metrics: undefined,
     statuses: undefined,
-    title: 'Jihlavská 521/62, Prague – Michle',
+    title: '62 Maple Street, Springfield',
   },
 };
 

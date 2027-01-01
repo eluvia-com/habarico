@@ -93,7 +93,7 @@ export const ValueTypes: Story = {
   parameters: {docs: {canvas: {sourceState: 'none'}}},
   render: () => (
     <Stack spacing={2} sx={{maxWidth: 420}}>
-      <PropertyItem label={'Layout'}>2 + 1</PropertyItem>
+      <PropertyItem label={'Layout'}>2 bed + study</PropertyItem>
       <PropertyItem label={'Status'}>
         <Typography variant={'body2'} sx={{color: 'success.main'}}>
           Active

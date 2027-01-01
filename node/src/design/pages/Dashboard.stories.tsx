@@ -15,23 +15,23 @@ type EndingContract = {endDate: string; property: string; tenant: string};
 const ENDING_CONTRACTS: EndingContract[] = [
   {
     endDate: '31 Jul 2026',
-    property: 'Flat 2670/8, Baarova 2670/13, Prague – Michle',
-    tenant: 'Marek Horák',
+    property: 'Flat 8, 13 Baker Street, Springfield',
+    tenant: 'Mark Holt',
   },
-  {endDate: '31 Jul 2026', property: 'House, Karla Čapka 841, Nýrsko', tenant: 'Jan Bláha'},
+  {endDate: '31 Jul 2026', property: 'House, 841 Elm Road, Riverside', tenant: 'John Blake'},
   {
     endDate: '31 Jul 2026',
-    property: 'Flat 3025/9, Vrchlického 3025/11, Prague – Michle',
-    tenant: 'Jan Kolář',
+    property: 'Flat 9, 11 Cedar Lane, Springfield',
+    tenant: 'Jacob Cole',
   },
   {
     endDate: '31 Jul 2026',
-    property: 'Flat 2670/3, Baarova 2670/13, Prague – Michle',
+    property: 'Flat 3, 13 Baker Street, Springfield',
     tenant: 'Serhii Kovalenko',
   },
   {
     endDate: '31 Jul 2026',
-    property: 'Flat 719/2, Blatenská 719/28, Prague – Lobzy',
+    property: 'Flat 2, 28 Willow Court, Springfield',
     tenant: 'Yuliia Ivanova',
   },
 ];
@@ -60,22 +60,22 @@ const OVERDUE_CONTRACTS: OverdueContract[] = [
   {
     startDate: '1 Jan 2011',
     endDate: '31 Dec 2024',
-    property: 'Flat 4, Staniční 795/33, Prague – Doubravka',
+    property: 'Flat 4, 33 Station Road, Springfield',
   },
   {
     startDate: '1 Feb 2015',
     endDate: '30 Sep 2024',
-    property: 'Flat 897/21, Lábkova 897/9, Prague – Skvrňany',
+    property: 'Flat 21, 9 Ash Street, Springfield',
   },
   {
     startDate: '20 Mar 2015',
     endDate: '30 Sep 2026',
-    property: 'Flat 1447/2, Rychtaříkova 1447/52, Prague – Východ',
+    property: 'Flat 2, 52 Mill Lane, East Springfield',
   },
   {
     startDate: '10 Jul 2015',
     endDate: '30 Jun 2026',
-    property: 'Flat 2669/21, Heyrovského 2669/3, Prague – Jižní',
+    property: 'Flat 21, 3 Harbor View, South Springfield',
   },
 ];
 
@@ -96,11 +96,11 @@ const OrdersByClientChart = () => {
       series={[
         {
           data: [
-            {id: 'renata', value: 18, label: 'Renata Šťastná', color: theme.palette.info.main},
+            {id: 'renata', value: 18, label: 'Renata Stone', color: theme.palette.info.main},
             {
               id: 'sparktech',
               value: 82,
-              label: 'SparkTECH s.r.o.',
+              label: 'SparkTECH Ltd.',
               color: theme.palette.warning.main,
             },
           ],

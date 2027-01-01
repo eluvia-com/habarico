@@ -14,21 +14,21 @@ import {PropertyList} from './PropertyList';
 const BASIC_PROPERTIES: {label: string; value: React.ReactNode; help?: string}[] = [
   {label: 'Residential unit', value: 'Yes'},
   {label: 'Unit number', value: '521Z2'},
-  {label: 'Layout', value: '2 + 1'},
+  {label: 'Layout', value: '2 bed + study'},
   {label: 'Area', value: '50 m²', help: 'Floor area excluding balconies and terraces.'},
   {label: 'Floor number', value: '2'},
   {label: 'Number of floors', value: '6'},
 ];
 
 const LOCATION_PROPERTIES: {label: string; value: React.ReactNode}[] = [
-  {label: 'Region', value: 'Prague'},
-  {label: 'Municipality', value: 'Michle'},
-  {label: 'District', value: 'Michle'},
-  {label: 'ZIP code', value: '140 00'},
-  {label: 'Street', value: 'Jihlavská'},
-  {label: 'Number type', value: 'building no.'},
-  {label: 'Number', value: '521'},
-  {label: 'Orientation number', value: '62'},
+  {label: 'State', value: 'Illinois'},
+  {label: 'County', value: 'Sangamon'},
+  {label: 'City', value: 'Springfield'},
+  {label: 'ZIP code', value: '62704'},
+  {label: 'Street', value: 'Maple Street'},
+  {label: 'Number type', value: 'street number'},
+  {label: 'Number', value: '62'},
+  {label: 'Unit', value: '4B'},
 ];
 
 const ReadItems = ({items}: {items: {label: string; value: React.ReactNode; help?: string}[]}) => (
@@ -43,7 +43,7 @@ const ReadItems = ({items}: {items: {label: string; value: React.ReactNode; help
 
 /* -- edit-mode inputs: the same items rendered with bare controls in the value slot -- */
 
-const LAYOUTS = ['1 + kk', '1 + 1', '2 + kk', '2 + 1', '3 + 1'];
+const LAYOUTS = ['Studio', '1 bed', '2 bed', '2 bed + study', '3 bed + study'];
 
 const EditItems = () => (
   <>
@@ -64,7 +64,7 @@ const EditItems = () => (
     <PropertyItem label={'Layout'}>
       <Autocomplete
         options={LAYOUTS}
-        defaultValue={'2 + 1'}
+        defaultValue={'2 bed + study'}
         size={'small'}
         renderInput={(params) => <TextField {...params} />}
       />
@@ -135,7 +135,7 @@ const buildPlaygroundSource = ({columns, columnGap, density, rowGap}: Playground
   return `<PropertyList ${props.join(' ')}>
   <PropertyItem label="Residential unit">Yes</PropertyItem>
   <PropertyItem label="Unit number">521Z2</PropertyItem>
-  <PropertyItem label="Layout">2 + 1</PropertyItem>
+  <PropertyItem label="Layout">2 bed + study</PropertyItem>
   <PropertyItem label="Area" help="Floor area excluding balconies and terraces.">50 m²</PropertyItem>
   …
 </PropertyList>`;
@@ -248,7 +248,7 @@ export const Nested: Story = {
   render: () => (
     <Box sx={{maxWidth: 460}}>
       <PropertyList columns={1}>
-        <PropertyItem label={'Address'}>Jihlavská 521/62, 140 00 Prague - Michle</PropertyItem>
+        <PropertyItem label={'Address'}>62 Maple Street, Springfield, IL 62704</PropertyItem>
         <PropertyItem label={'Note'}>Corner unit, entrance from the courtyard.</PropertyItem>
         <PropertyList columns={2} label={'Address breakdown'}>
           <ReadItems items={LOCATION_PROPERTIES} />
@@ -267,7 +267,7 @@ export const NestedSpanning: Story = {
   render: () => (
     <PropertyList columns={2} rowGap={3}>
       <PropertyItem label={'Address'} span={'full'}>
-        Jihlavská 521/62, 140 00 Prague - Michle
+        62 Maple Street, Springfield, IL 62704
       </PropertyItem>
       <PropertyList columns={2} span={'full'} label={'Address breakdown'}>
         <ReadItems items={LOCATION_PROPERTIES} />

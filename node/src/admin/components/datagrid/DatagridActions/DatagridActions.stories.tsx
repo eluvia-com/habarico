@@ -38,12 +38,12 @@ type Owner = RaRecord & {
 };
 
 const OWNERS: Owner[] = [
-  {id: 1, clientNumber: '100712', clientType: 'Individual', name: 'Mgr. Ing. Petr Kašák', properties: 3, active: true}, // prettier-ignore
+  {id: 1, clientNumber: '100712', clientType: 'Individual', name: 'Prof. Peter Kessler, PhD', properties: 3, active: true}, // prettier-ignore
   {
     id: 2,
     clientNumber: '100713',
     clientType: 'Individual',
-    name: 'Jana Nováková',
+    name: 'Jane Newman',
     properties: 1,
     active: true,
   },
@@ -51,7 +51,7 @@ const OWNERS: Owner[] = [
     id: 3,
     clientNumber: '100714',
     clientType: 'Company',
-    name: 'Acme s.r.o.',
+    name: 'Acme Ltd.',
     properties: 8,
     active: false,
   },
@@ -59,11 +59,11 @@ const OWNERS: Owner[] = [
     id: 4,
     clientNumber: '100715',
     clientType: 'Individual',
-    name: 'Ing. Karel Dvořák',
+    name: 'Dr. Charles Dawson',
     properties: 2,
     active: true,
   },
-  {id: 5, clientNumber: '100716', clientType: 'Company', name: 'Wenceslas Holding a.s.', properties: 21, active: true}, // prettier-ignore
+  {id: 5, clientNumber: '100716', clientType: 'Company', name: 'Wenceslas Holdings Inc.', properties: 21, active: true}, // prettier-ignore
   {
     id: 6,
     clientNumber: '100717',
