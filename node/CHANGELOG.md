@@ -4,6 +4,16 @@
 
 ### Added
 
+- `TimeSeriesChart`: a line chart over a time axis on the MUI X `LineChart`, for statistics
+  panels. Series are solid or `dashed` in a palette colour or `grey`, `annotations` draw event
+  diamonds and rings around compared values, `current` marks the open period and `legend` draws a
+  key; values and dates follow `locale` unless `valueFormatter` and `xFormatter` are given, and
+  `yDomain` fixes the scale. It is the first library component on `@mui/x-charts`, an existing
+  peer dependency. (HAB-1111)
+- `MonthCalendar`: a month view of whole weeks with each day's entries over their date range,
+  today marked, weekends shaded, locale weekday headings, a day's surplus in a "+N" popover,
+  `onDayClick` on a day's date and free space, `onItemClick` and `href` on entries, `weekStartsOn`
+  and `labels`. `monthDates(month, weekStartsOn)` lists the dates it shows. (HAB-1111)
 - `DataGrid` reorders its rows with `onRowOrderChange(id, index)`: a leading column of drag
   handles, moved by the pointer (the rows move live, the dragged one highlighted) or a step at a
   time by the arrow keys; `labels.dragHandle` names them. It turns column sorting and
