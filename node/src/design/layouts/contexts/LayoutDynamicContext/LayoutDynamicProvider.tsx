@@ -1,5 +1,6 @@
 import React, {PropsWithChildren, useMemo, useState} from 'react';
-import {LayoutBreadcrumb, LayoutNotification, LayoutUser} from '../../types';
+import type {MessageSummary} from '../../../organisms/MessageListItem/types';
+import {LayoutBreadcrumb, LayoutUser} from '../../types';
 import {LayoutDynamicContext} from './LayoutDynamicContext';
 
 export type LayoutDynamicProviderConfig = {
@@ -17,7 +18,7 @@ export type LayoutDynamicProviderProps = PropsWithChildren<LayoutDynamicProvider
  */
 export const LayoutDynamicProvider = ({children, currentUser}: LayoutDynamicProviderProps) => {
   const [breadcrumbs, setBreadcrumbs] = useState<LayoutBreadcrumb[]>([]);
-  const [notifications, setNotifications] = useState<LayoutNotification[] | null>(null);
+  const [notifications, setNotifications] = useState<MessageSummary[] | null>(null);
   const [actionsContainer, setActionsContainer] = useState<HTMLDivElement>();
   const [titleContainer, setTitleContainer] = useState<HTMLDivElement>();
   const [breadcrumbsContainer, setBreadcrumbsContainer] = useState<HTMLOListElement>();

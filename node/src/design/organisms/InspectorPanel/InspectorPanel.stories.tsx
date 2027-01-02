@@ -24,6 +24,8 @@ const meta: Meta<typeof InspectorPanel> = {
       description: {
         component:
           'A dismissible panel anchored to the right edge, floating over a frosted backdrop. ' +
+          'It is a modal dialog named by its `title`: Escape, the backdrop and the close button ' +
+          'call `onClose`, and the focus stays inside while it is open. ' +
           'Its body is a scrollable column of grouped `InspectorSection`s (each an optional label ' +
           'plus `InspectorField`s), with an optional footer reset action. Presentational only — all ' +
           'state comes via props. The examples below use advanced list filters; the settings use of ' +

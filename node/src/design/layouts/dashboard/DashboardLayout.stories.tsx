@@ -10,13 +10,19 @@ import {
   _availableLanguages,
   _marketing,
   _menuItems,
+  _notifications,
   _status,
   _workspaces,
 } from '../_mock';
 import {LayoutMockProvider} from '../contexts/LayoutMockProvider';
 import {HeaderActionsPortal} from '../shared/HeaderActions';
+import {NotificationsPanel} from '../shared/NotificationsPanel';
 import {SearchContent} from '../shared/Search';
-import {LayoutSearchResult, SearchContentComponentProps} from '../types';
+import {
+  LayoutSearchResult,
+  NotificationsComponentProps,
+  SearchContentComponentProps,
+} from '../types';
 import {DashboardContent} from './DashboardContent';
 import {DashboardLayout} from './DashboardLayout';
 
@@ -177,4 +183,44 @@ export const Playground: Story = {
       </DashboardLayout>
     </LayoutMockProvider>
   ),
+};
+
+// The application's own inbox: it holds the messages, so it renders the panel itself and hands the
+// layout only the panel and the unread count.
+const INBOX = _notifications.map((message) => ({...message, unread: true}));
+
+const InboxPanel = ({open, onClose}: NotificationsComponentProps) => (
+  <NotificationsPanel
+    open={open}
+    onClose={onClose}
+    items={INBOX}
+    onItemClick={onClose}
+    labels={{title: 'Inbox', unread: (count) => `${count} unread messages`}}
+  />
+);
+
+const CustomNotificationsDemo = () => (
+  <LayoutMockProvider>
+    <DashboardLayout
+      logo={{Component: HabaricoLogo}}
+      menu={{items: _menuItems}}
+      account={{menuItems: _accountMenuItems}}
+      notifications={{Component: InboxPanel, count: INBOX.length, tooltip: 'Inbox'}}
+      breadcrumbs
+      settings
+    >
+      <DashboardContent maxWidth={false}>
+        <PlaceholderContent />
+      </DashboardContent>
+    </DashboardLayout>
+  </LayoutMockProvider>
+);
+
+/**
+ * `notifications` with a `Component` and a `count`: the bell opens the application's own panel and
+ * shows its count, whatever the layout context holds.
+ */
+export const CustomNotifications: Story = {
+  parameters: {controls: {include: []}, docs: {canvas: {sourceState: 'none'}}},
+  render: () => <CustomNotificationsDemo />,
 };

@@ -1,5 +1,6 @@
 import {FC, ReactNode} from 'react';
 import {BoxProps} from '@mui/material';
+import type {MessageSummary} from '../organisms/MessageListItem/types';
 
 // ----------------------------------------------------------------------------
 // Different labels used mainly in the settings panel
@@ -42,10 +43,14 @@ export type StatusLabels = {
 
 export type NotificationsLabels = {
   title: string;
-  unread: string; // rendered as the subtitle, e.g. "3 unread"
-  new: string;
-  beforeThat: string;
+  /** The subtitle while any item is unread, given their count, e.g. "3 unread". */
+  unread: (count: number) => string;
+  /** Shown instead of the list when there are no items. */
+  empty: string;
+  /** The note under the list when it holds more items than it shows, given the rest's count. */
+  more: (hidden: number) => string;
   viewAll: string;
+  close: string;
 };
 
 // ----------------------------------------------------------------------------
@@ -99,6 +104,13 @@ export type SettingsComponentProps = {
 
 export type SettingsComponentType = FC<SettingsComponentProps>;
 
+export type NotificationsComponentProps = {
+  open: boolean;
+  onClose: () => void;
+};
+
+export type NotificationsComponentType = FC<NotificationsComponentProps>;
+
 // ----------------------------------------------------------------------------
 // Feature slots — presence enables the feature; the object carries its config.
 // ----------------------------------------------------------------------------
@@ -127,7 +139,20 @@ export type ArrangementSlot =
 export type TableSlot = true | {labels?: Partial<TableLabels>};
 
 export type NotificationsSlot =
-  true | {tooltip?: string; labels?: Partial<NotificationsLabels>; onViewAll?: () => void};
+  | true
+  | {
+      /** The panel the bell opens, in place of the built-in `NotificationsPanel`. */
+      Component?: NotificationsComponentType;
+      /** The bell's badge; defaults to the unread notifications of the layout context. */
+      count?: number;
+      tooltip?: string;
+      /** Labels of the built-in panel. */
+      labels?: Partial<NotificationsLabels>;
+      /** A click on a notification of the built-in panel, which closes first. */
+      onItemClick?: (item: MessageSummary) => void;
+      /** The built-in panel's "view all" action, which closes it first. */
+      onViewAll?: () => void;
+    };
 
 export type SearchSlot = true | {Component?: SearchComponentType; tooltip?: string};
 
@@ -167,16 +192,6 @@ export type LayoutWorkspace = {
   title: string;
   logo: string; // URL of the logo image
   info?: ReactNode;
-};
-
-export type LayoutNotification = {
-  id: Identity;
-  type: string;
-  title: string;
-  isUnread: boolean;
-  description: string;
-  avatar?: string; // URL of the avatar image
-  postedAt?: string;
 };
 
 export type LayoutLanguage = {

@@ -49,7 +49,7 @@ the appearance controls with their defaults.
 | `appearance` | `AppearanceSlot` | `true` or `{labels?, tooltip?, header?}` — light/dark and contrast controls |
 | `arrangement` | `ArrangementSlot` | `true` or `{labels?, tooltip?, header?}` — the page-width control |
 | `table` | `TableSlot` | `true` or `{labels?}` — the table-density section of the settings panel |
-| `notifications` | `NotificationsSlot` | `true` or `{tooltip?, labels?, onViewAll?}` — the notifications panel |
+| `notifications` | `NotificationsSlot` | `true` or `{Component?, count?, tooltip?, labels?, onItemClick?, onViewAll?}` — the notifications bell and panel, see [below](#notifications) |
 | `search` | `SearchSlot` | `true` or `{Component?, tooltip?}` — the global search bar |
 | `breadcrumbs` | `BreadcrumbsSlot` | `true` or `{Component?, icon?}` — the header breadcrumb trail |
 | `settings` | `SettingsSlot` | `true` or `{Component?, labels?, tooltip?}` — the settings drawer |
@@ -73,6 +73,45 @@ single line however long either of them is:
 
 The schema-driven page toolbar follows this on its own. Below the `sm` breakpoint the trail has a
 row of its own and nothing is compacted.
+
+## Notifications
+
+The `notifications` slot puts a bell with a badge in the header. By default it opens the built-in
+`NotificationsPanel` over the notifications of the layout context, which a view sets with
+`setNotifications` from `useLayoutDynamicContext()`. Each is a `MessageSummary` —
+`{id, sender, subject, preview, time, timeTitle?, unread?, meta?}` — and the badge counts the
+unread ones. The bell stays hidden until they are set.
+
+- `onItemClick(item)` and `onViewAll()` close the panel and then run, typically to navigate.
+- `labels` translates the panel: `title`, `unread(count)`, `empty`, `more(hidden)`, `viewAll`,
+  `close`.
+
+An application that keeps its notifications elsewhere passes its own panel as `Component`, which
+gets `{open, onClose}`, and the badge as `count`. The bell then always shows. The panel can be the
+exported `NotificationsPanel` over the application's own items:
+
+```tsx
+import {DashboardLayout, NotificationsPanel, type NotificationsComponentProps} from 'habarico';
+
+const InboxPanel = ({open, onClose}: NotificationsComponentProps) => {
+  const {unread, open: openMessage} = useInbox(); // the application's own store
+  return (
+    <NotificationsPanel
+      open={open}
+      onClose={onClose}
+      items={unread}
+      onItemClick={(message) => {
+        onClose();
+        openMessage(message.id);
+      }}
+    />
+  );
+};
+
+<DashboardLayout notifications={{Component: InboxPanel, count: unreadCount, tooltip: 'Inbox'}}>
+  {children}
+</DashboardLayout>;
+```
 
 ## The two contexts behind it
 

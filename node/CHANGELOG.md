@@ -4,6 +4,14 @@
 
 ### Added
 
+- `MessageList`: a list of messages as e-mail clients show it, with a selection checkbox per item
+  (`selected`, `onSelectionChange`), `actions` that replace an item's time on hover and focus,
+  `onOpen` on a click or Enter, `density`, a paging footer and `labels`. Its entry
+  `MessageListItem` has a `wide` and a `narrow` `variant`; an unread message is bold with an
+  accent stripe, which `accentUnread` turns off. Both take a `MessageSummary`. (HAB-1112)
+- `NotificationsPanel` and `DEFAULT_NOTIFICATIONS_LABELS` are exported, so an application can
+  show the panel over its own notifications. (HAB-1112)
+- `InspectorPanel` takes `closeLabel`, the accessible name of its close button. (HAB-1112)
 - `TimeSeriesChart`: a line chart over a time axis on the MUI X `LineChart`, for statistics
   panels. Series are solid or `dashed` in a palette colour or `grey`, `annotations` draw event
   diamonds and rings around compared values, `current` marks the open period and `legend` draws a
@@ -71,6 +79,22 @@
 
 ### Changed
 
+- **BREAKING:** `NotificationsPanel` takes its `items` and `onItemClick` and draws them as
+  `MessageListItem`s in the narrow variant, unread ones marked as in a message list; it shows the
+  first `maxItems` (10) with a note on the rest instead of the "new" and "before that" sections,
+  and its "view all" action only with `onViewAll`. The notifications of `LayoutDynamicContext`
+  are `MessageSummary` objects (`sender`, `subject`, `preview`, `time`, `unread`) and
+  `LayoutNotification` is removed. In `NotificationsLabels`, `unread` and the new `more` are
+  functions of a count, `empty` and `close` are added, `new` and `beforeThat` are removed.
+  `NotificationItem` is removed. (HAB-1112)
+- **BREAKING:** the `notifications` slot of `DashboardLayout` takes `Component`, the panel the bell
+  opens (`NotificationsComponentProps`: `open`, `onClose`), and `count`, the bell's badge;
+  `onItemClick` and `onViewAll` close the built-in panel before they run. The bell opens the panel
+  with no notifications too, which then says so. (HAB-1112)
+- `InspectorPanel` is a modal dialog named by its title: its content is no longer inside the
+  `aria-hidden` backdrop, it closes on Escape and keeps the focus while open, and the page behind
+  it is hidden from assistive technology. This holds for the settings and notifications panels of
+  `DashboardLayout`. (HAB-1112)
 - `DataGrid` frames the cells of MUI X `editable` columns as editable cells. (HAB-1110)
 - **BREAKING:** `DataGridToolbar` renders `medium` icon buttons by default, like the admin list
   toolbar; pass `size="small"` for the previous look. (HAB-1110)
@@ -96,6 +120,8 @@
 
 ### Fixed
 
+- The subtitle of `InspectorPanel` had the divider colour and was hard to read; it is secondary
+  text. (HAB-1112)
 - A neutral `soft` chip was hard to read in dark mode; its text is now grey 400 there. (PSNI-453)
 - `<Chip variant="soft">` and `variant="text"` failed to typecheck in an application: the type
   declarations of the package lacked the two variants the theme adds. (PSNI-453)

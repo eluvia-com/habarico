@@ -1,4 +1,5 @@
-import {LayoutBreadcrumb, LayoutNotification, LayoutUser} from '../../types';
+import type {MessageSummary} from '../../../organisms/MessageListItem/types';
+import {LayoutBreadcrumb, LayoutUser} from '../../types';
 
 export type LayoutDynamicContextState = {
   // Dynamic external state (changes at runtime independent of the layout's own props). `breadcrumbs`
@@ -7,8 +8,8 @@ export type LayoutDynamicContextState = {
   breadcrumbs: LayoutBreadcrumb[];
   setBreadcrumbs: (breadcrumbs: LayoutBreadcrumb[]) => void;
   currentUser: LayoutUser | null;
-  notifications: LayoutNotification[] | null;
-  setNotifications: (notifications: LayoutNotification[] | null) => void;
+  notifications: MessageSummary[] | null;
+  setNotifications: (notifications: MessageSummary[] | null) => void;
 
   // Portal target for the current view's global actions, rendered in the header between the
   // breadcrumbs and the search toggle (see `HeaderActions`).

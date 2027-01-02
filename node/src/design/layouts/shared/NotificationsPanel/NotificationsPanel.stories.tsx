@@ -1,13 +1,12 @@
-import React, {useEffect, useState} from 'react';
+import React, {useState} from 'react';
 import {Meta, StoryObj} from '@storybook/react-vite';
 import {padDecorator} from '../../../_storyKit';
+import type {MessageSummary} from '../../../organisms/MessageListItem/types';
 import {_notifications} from '../../_mock';
-import {LayoutDynamicProvider, useLayoutDynamicContext} from '../../contexts/LayoutDynamicContext';
-import {LayoutNotification, NotificationsLabels} from '../../types';
 import {NotificationsPanel} from './NotificationsPanel';
 import {NotificationsToggle} from './NotificationsToggle';
 
-const meta: Meta<typeof NotificationsPanel> = {
+const meta = {
   title: 'design/layouts/shared/NotificationsPanel',
   component: NotificationsPanel,
   tags: ['autodocs'],
@@ -16,60 +15,63 @@ const meta: Meta<typeof NotificationsPanel> = {
     docs: {
       description: {
         component:
-          'The header notifications bell (`NotificationsToggle`) and its inspector ' +
-          '(`NotificationsPanel`). Built on `InspectorPanel` (the same shell as the settings panel, ' +
-          'for a unified UX): two sections — recent ("new") and older ("before that") — and a footer ' +
-          '"view all" action. The bell and the panel are separate — the layout owns the open state ' +
-          '(like the settings toggle) and places the panel under its `LayoutSection`. Notifications ' +
-          "are read from the layout's dynamic context, so both are presentational. Labels default to " +
-          'English and are overridden with translated strings in the app. Click the bell to open.',
+          'The header notifications bell (`NotificationsToggle`) and its panel ' +
+          '(`NotificationsPanel`), built on `InspectorPanel` like the settings panel. The panel ' +
+          'lists the given `items` as `MessageListItem`s in the narrow variant, unread ones bold ' +
+          'with an accent stripe, and calls `onItemClick` on a click or Enter; it stays open ' +
+          'unless the handler closes it. Past `maxItems` a note counts the rest, and `onViewAll` ' +
+          'adds a footer action. `DashboardLayout` mounts both through its `notifications` slot; ' +
+          'an application that brings its own data renders this panel from the slot’s ' +
+          '`Component`. Click the bell, then a notification to mark it read.',
+      },
+      source: {
+        code: `<NotificationsPanel
+  open={open}
+  onClose={() => setOpen(false)}
+  items={items}
+  onItemClick={(item) => markRead(item)}
+  onViewAll={() => navigate('/messages')}
+  maxItems={3}
+/>`,
       },
     },
-    // Every real prop (`open`/`onClose`/`labels`/`onViewAll`) is either driven by the click
-    // interaction below or a nested labels object not worth flattening into Controls — without
-    // this Storybook auto-infers a full argTypes table the story never wires up. Note: `render`
-    // below still declares an unused `_args` parameter — Storybook derives `__isArgsStory` from
-    // `render.length > 0`, so a zero-arg `render: () => (...)` silently disables this filter (and
-    // "Show code"'s dynamic JSX serialization, falling back to printing the story object's literal
-    // source) regardless of what's set here.
     controls: {include: []},
   },
+  args: {open: false, onClose: () => undefined, items: _notifications},
   decorators: [padDecorator],
-};
+} satisfies Meta<typeof NotificationsPanel>;
 
 export default meta;
 
-type Story = StoryObj<typeof NotificationsPanel>;
+type Story = StoryObj<typeof meta>;
 
-// Compose the bell + controlled panel the way the layout does, wiring the notifications into
-// the dynamic context (the real data source) so they can be shown in isolation.
-type DemoProps = {
-  notifications: LayoutNotification[];
-  labels?: Partial<NotificationsLabels>;
-  tooltip?: string;
-};
-
-const DemoContent = ({notifications, labels, tooltip}: DemoProps) => {
+const Demo = ({maxItems}: {maxItems?: number}) => {
   const [open, setOpen] = useState(false);
-  const {setNotifications} = useLayoutDynamicContext();
-  useEffect(() => {
-    setNotifications(notifications);
-  }, [notifications, setNotifications]);
+  const [items, setItems] = useState<MessageSummary[]>(_notifications);
+  const unread = items.filter((item) => item.unread).length;
   return (
     <>
-      <NotificationsToggle open={open} onClick={() => setOpen(true)} tooltip={tooltip} />
-      <NotificationsPanel open={open} onClose={() => setOpen(false)} labels={labels} />
+      <NotificationsToggle
+        count={unread}
+        open={open}
+        onClick={() => setOpen(true)}
+        tooltip={'Notifications'}
+      />
+      <NotificationsPanel
+        open={open}
+        onClose={() => setOpen(false)}
+        items={items}
+        maxItems={maxItems}
+        onItemClick={(clicked) =>
+          setItems((all) => all.map((m) => (m.id === clicked.id ? {...m, unread: false} : m)))
+        }
+        onViewAll={() => setOpen(false)}
+      />
     </>
   );
 };
 
-const Demo = (props: DemoProps) => (
-  <LayoutDynamicProvider currentUser={null}>
-    <DemoContent {...props} />
-  </LayoutDynamicProvider>
-);
-
-/** Default demo — a mix of read and unread notifications; the badge counts the unread. */
+/** Read and unread notifications; the badge counts the unread, a click marks one read. */
 export const Default: Story = {
-  render: (_args) => <Demo notifications={_notifications} tooltip={'Notifications'} />,
+  render: (_args) => <Demo maxItems={3} />,
 };

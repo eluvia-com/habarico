@@ -1,43 +1,31 @@
 import React from 'react';
-import {Button, Stack} from '@mui/material';
+import {Box, Button, Typography} from '@mui/material';
 import {IconType} from '../../../atoms/Icon';
-import {InspectorPanel, InspectorSection} from '../../../organisms/InspectorPanel';
-import {useLayoutDynamicContext} from '../../contexts/LayoutDynamicContext';
-import {NotificationsLabels} from '../../types';
-import {NotificationItem} from './NotificationItem';
+import {InspectorPanel} from '../../../organisms/InspectorPanel';
+import {MessageListItem} from '../../../organisms/MessageListItem/MessageListItem';
+import type {MessageSummary} from '../../../organisms/MessageListItem/types';
+import {DEFAULT_NOTIFICATIONS_LABELS} from './constants';
 import {NotificationsPanelProps} from './types';
 
-// English fallbacks; the admin layer overrides these with translated strings.
-const DEFAULT_NOTIFICATIONS_LABELS: NotificationsLabels = {
-  title: 'Notifications',
-  unread: 'unread',
-  new: 'New',
-  beforeThat: 'Before that',
-  viewAll: 'View all',
-};
-
-// How many of the most recent notifications each section previews; the rest live behind
-// the footer "view all" action.
-const NEW_COUNT = 2;
-const RECENT_COUNT = 5;
-
 /**
- * The notifications inspector — built on `InspectorPanel` (the same shell as the settings
- * panel, for a unified UX) with two sections, recent ("new") and older ("before that"),
- * and a footer "view all" action. Controlled via `open` / `onClose`; the toggle bell
- * (`NotificationsToggle`) and the open state live in the layout. Notifications are read
- * from the layout's dynamic context, so it stays presentational.
+ * The notifications inspector, built on `InspectorPanel` like the settings panel: the
+ * notifications as `MessageListItem`s in the narrow variant, unread ones marked as in a message
+ * list, each clickable, a note on the ones beyond `maxItems` and an optional "view all" action.
+ * Controlled via `open` / `onClose`; the bell (`NotificationsToggle`) and the open state live in
+ * the layout.
  */
-export const NotificationsPanel = ({open, onClose, labels, onViewAll}: NotificationsPanelProps) => {
-  const {notifications} = useLayoutDynamicContext();
-
+export const NotificationsPanel = <T extends MessageSummary>({
+  open,
+  onClose,
+  items,
+  onItemClick,
+  onViewAll,
+  maxItems = 10,
+  labels,
+}: NotificationsPanelProps<T>) => {
   const l = {...DEFAULT_NOTIFICATIONS_LABELS, ...labels};
-
-  const items = notifications ?? [];
-  const totalUnread = items.filter((item) => item.isUnread).length;
-
-  const newItems = items.slice(0, NEW_COUNT);
-  const olderItems = items.slice(NEW_COUNT, RECENT_COUNT);
+  const totalUnread = items.filter((item) => item.unread).length;
+  const hidden = items.length - maxItems;
 
   return (
     <InspectorPanel
@@ -45,36 +33,43 @@ export const NotificationsPanel = ({open, onClose, labels, onViewAll}: Notificat
       onClose={onClose}
       icon={IconType.Notifications}
       title={l.title}
-      subtitle={totalUnread > 0 ? `${totalUnread} ${l.unread}` : undefined}
+      subtitle={totalUnread > 0 ? l.unread(totalUnread) : undefined}
+      closeLabel={l.close}
+      width={420}
       footer={
-        <Button
-          fullWidth
-          variant="text"
-          color="inherit"
-          onClick={onViewAll}
-          sx={{color: 'text.secondary'}}
-        >
-          {l.viewAll}
-        </Button>
+        onViewAll ? (
+          <Button
+            fullWidth
+            variant="text"
+            color="inherit"
+            onClick={onViewAll}
+            sx={{color: 'text.secondary'}}
+          >
+            {l.viewAll}
+          </Button>
+        ) : undefined
       }
     >
-      {newItems.length > 0 && (
-        <InspectorSection label={l.new}>
-          <Stack spacing={0.5}>
-            {newItems.map((notification) => (
-              <NotificationItem key={notification.id} notification={notification} />
+      {items.length === 0 ? (
+        <Typography variant="body2" sx={{color: 'text.secondary', textAlign: 'center', py: 1}}>
+          {l.empty}
+        </Typography>
+      ) : (
+        <Box>
+          <Box component="ul" sx={{listStyle: 'none', m: 0, p: 0}}>
+            {items.slice(0, maxItems).map((item) => (
+              <MessageListItem key={item.id} item={item} variant="narrow" onOpen={onItemClick} />
             ))}
-          </Stack>
-        </InspectorSection>
-      )}
-      {olderItems.length > 0 && (
-        <InspectorSection label={l.beforeThat}>
-          <Stack spacing={0.5}>
-            {olderItems.map((notification) => (
-              <NotificationItem key={notification.id} notification={notification} />
-            ))}
-          </Stack>
-        </InspectorSection>
+          </Box>
+          {hidden > 0 && (
+            <Typography
+              variant="body2"
+              sx={{color: 'text.secondary', px: 2, pt: 1, borderTop: 1, borderColor: 'divider'}}
+            >
+              {l.more(hidden)}
+            </Typography>
+          )}
+        </Box>
       )}
     </InspectorPanel>
   );

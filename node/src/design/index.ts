@@ -73,6 +73,8 @@ export * from './organisms/DataTable';
 export * from './organisms/FormTable';
 export * from './organisms/Gallery';
 export * from './organisms/InspectorPanel';
+export * from './organisms/MessageList';
+export * from './organisms/MessageListItem';
 export * from './organisms/MonthCalendar';
 export * from './organisms/ObjectHero';
 export * from './organisms/PanelGrid';
@@ -119,6 +121,11 @@ export {
 } from './layouts/shared/PortalBreadcrumbs';
 // Portals a custom screen's actions into the header slot of `DashboardLayout`.
 export {HeaderActionsPortal} from './layouts/shared/HeaderActions';
+export {
+  NotificationsPanel,
+  DEFAULT_NOTIFICATIONS_LABELS,
+  type NotificationsPanelProps,
+} from './layouts/shared/NotificationsPanel';
 // The search overlay's presentational pieces. Schema-agnostic — they take results as a prop — so
 // anything can fill them. Exported so a project building its own global search renders the same
 // overlay the shell opens.

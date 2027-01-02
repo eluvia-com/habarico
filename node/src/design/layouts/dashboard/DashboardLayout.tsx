@@ -79,7 +79,7 @@ export function DashboardLayout({
   status,
 }: DashboardLayoutProps) {
   const theme = useTheme();
-  const {currentUser} = useLayoutDynamicContext();
+  const {currentUser, notifications: notificationItems} = useLayoutDynamicContext();
 
   const [navOpen, setNavOpen] = useState<boolean>(false);
   // Close the mobile nav drawer whenever the route changes — whatever triggered it: the logo, a
@@ -129,6 +129,16 @@ export function DashboardLayout({
   const SearchComponent = searchConfig?.Component;
   const SettingsComponent = settingsConfig?.Component ?? SettingsPanel;
   const BreadcrumbsComponent = breadcrumbsConfig?.Component ?? DataBreadcrumbs;
+  const NotificationsComponent = notificationsConfig?.Component;
+  // The bell shows with its own panel or count; the built-in panel waits for the context's items.
+  const showNotifications =
+    !!notifications &&
+    (!!NotificationsComponent ||
+      notificationsConfig?.count !== undefined ||
+      notificationItems !== null);
+  const notificationsCount =
+    notificationsConfig?.count ?? (notificationItems ?? []).filter((item) => item.unread).length;
+  const closeNotifications = () => setNotificationsOpen(false);
 
   const searchShortcutLabel = useMemo(() => getSearchShortcutLabel(), []);
 
@@ -221,8 +231,9 @@ export function DashboardLayout({
                     </Box>
                   )}
                   {language && <LanguagePopover availableLanguages={language.availableLanguages} />}
-                  {notifications && (
+                  {showNotifications && (
                     <NotificationsToggle
+                      count={notificationsCount}
                       open={notificationsOpen}
                       onClick={() => setNotificationsOpen(true)}
                       tooltip={notificationsConfig?.tooltip}
@@ -301,14 +312,31 @@ export function DashboardLayout({
           <SearchComponent open={searchOpen} onClose={() => setSearchOpen(false)} />
         </SearchOverlay>
       )}
-      {notifications && (
-        <NotificationsPanel
-          open={notificationsOpen}
-          onClose={() => setNotificationsOpen(false)}
-          labels={notificationsConfig?.labels}
-          onViewAll={notificationsConfig?.onViewAll}
-        />
-      )}
+      {showNotifications &&
+        (NotificationsComponent ? (
+          <NotificationsComponent open={notificationsOpen} onClose={closeNotifications} />
+        ) : (
+          <NotificationsPanel
+            open={notificationsOpen}
+            onClose={closeNotifications}
+            items={notificationItems ?? []}
+            labels={notificationsConfig?.labels}
+            onItemClick={
+              notificationsConfig?.onItemClick &&
+              ((item) => {
+                closeNotifications();
+                notificationsConfig.onItemClick?.(item);
+              })
+            }
+            onViewAll={
+              notificationsConfig?.onViewAll &&
+              (() => {
+                closeNotifications();
+                notificationsConfig.onViewAll?.();
+              })
+            }
+          />
+        ))}
       {settings && (
         <SettingsComponent
           open={settingsOpen}
