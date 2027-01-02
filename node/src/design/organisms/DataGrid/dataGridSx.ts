@@ -2,6 +2,7 @@ import type {CSSObject, Theme} from '@mui/material';
 import {DENSITY_TABLE_PADDING_Y} from '../../constants';
 import {pinnedColumnShadowSx, rowActionsGroupSx} from '../../utils/tableActions';
 import {ACTIONS_FIELD, ROW_ACTIONS_CLASS, SPACER_FIELD} from './constants';
+import {editableCellsSx} from './editing';
 import {actionsHighlightSx, rowHighlightResetSx, rowHighlightSx} from './highlight';
 import {stripedActionsSx, stripedRowSx} from './striping';
 import {rowTintSx} from './tinting';
@@ -161,6 +162,8 @@ export const dataGridSx = (
   ...(rowHighlight ? rowHighlightSx(theme) : rowHighlightResetSx(theme)),
 
   ...rowTintSx(theme),
+
+  ...editableCellsSx(theme),
 
   // Row actions: idle at 30%, full opacity once the row is hovered or selected (shared with DataTable).
   ...rowActionsGroupSx(

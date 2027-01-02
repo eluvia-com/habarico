@@ -3,8 +3,10 @@ import {Button, IconButton, InputBase} from '@mui/material';
 import {Meta, StoryObj} from '@storybook/react-vite';
 import {padDecorator} from '../../_storyKit';
 import {Icon, IconType} from '../../atoms/Icon';
+import {DENSITY_TABLE_PADDING_Y} from '../../constants';
 import {Panel} from '../../molecules/Panel';
 import {PanelContent} from '../../molecules/PanelContent';
+import {editableCellFitSx} from '../../utils/editableCell';
 import {type PeriodRow, PeriodTable} from './PeriodTable';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -59,6 +61,9 @@ const EditableDemo = () => {
           highlightColumn={keyOf(11)}
           locale={'en-US'}
           isCellEditable={(row, column) => row.kind === 'item' && column >= keyOf(11)}
+          isCellChanged={(row, column) =>
+            row.values?.[column] !== ROWS.find((r) => r.id === row.id)?.values?.[column]
+          }
           onCellClick={(row, column) =>
             setRows((current) =>
               current.map((r) =>
@@ -128,7 +133,10 @@ export const Playground: Story = {
   ),
 };
 
-/** Editable forecast cells: click one to add 100 (a real app anchors an editor to it). */
+/**
+ * Editable forecast cells in the shared `EditableCell` frame: click one to add 100 (a real app
+ * anchors an editor to it); `isCellChanged` marks the values that differ from the loaded ones.
+ */
 export const EditableCells: Story = {
   parameters: {controls: {include: []}, docs: {canvas: {sourceState: 'none'}}},
   render: () => <EditableDemo />,
@@ -147,6 +155,9 @@ type RowNameProps = {
 };
 
 /** A row's name edited in place: reads as text, framed on hover and focus. */
+/** Density of the custom rows demo, shared by the table and its name fields. */
+const CUSTOM_ROWS_DENSITY = 'standard';
+
 const RowName = ({name, autoFocus, onCommit}: RowNameProps) => {
   const [draft, setDraft] = useState(name);
   const [savedName, setSavedName] = useState(name);
@@ -170,6 +181,9 @@ const RowName = ({name, autoFocus, onCommit}: RowNameProps) => {
         width: '100%',
         font: 'inherit',
         px: 0.5,
+        // As tall as the editable cells beside it, fitted into the cell padding of the table's density.
+        ...editableCellFitSx(theme.spacing(DENSITY_TABLE_PADDING_Y[CUSTOM_ROWS_DENSITY])),
+        '& input': {p: 0},
         borderRadius: `${theme.radius.sm}px`,
         border: '1px solid transparent',
         '&:hover': {borderColor: theme.palette.divider},
@@ -233,6 +247,7 @@ const CustomRowsDemo = () => {
       labelEnd: (
         <IconButton
           size={'small'}
+          sx={{p: 0.25}}
           aria-label={`Delete ${item.name || 'new item'}`}
           onClick={() => remove(item.id)}
         >
@@ -244,7 +259,12 @@ const CustomRowsDemo = () => {
       id: 'add-row',
       kind: 'custom',
       render: () => (
-        <Button size={'small'} startIcon={<Icon icon={IconType.Add} size={16} />} onClick={add}>
+        <Button
+          size={'small'}
+          startIcon={<Icon icon={IconType.Add} size={16} />}
+          onClick={add}
+          sx={{py: 0}}
+        >
           New row
         </Button>
       ),
@@ -256,6 +276,7 @@ const CustomRowsDemo = () => {
     <Panel>
       <PanelContent paddingSize={'none'}>
         <PeriodTable
+          density={CUSTOM_ROWS_DENSITY}
           columns={SIX_MONTHS}
           rows={rows}
           labelHeader={'Item'}

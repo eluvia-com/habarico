@@ -11,5 +11,5 @@ export {
   type DataGridApiRef,
   type DataGridContextValue,
 } from './DataGridContext';
-export {ACTIONS_FIELD, ROW_ACTIONS_CLASS} from './constants';
+export {ACTIONS_FIELD, CHANGED_CELL_CLASS, ROW_ACTIONS_CLASS} from './constants';
 export {rowColorClass} from './tinting';

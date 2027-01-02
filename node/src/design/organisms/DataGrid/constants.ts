@@ -23,3 +23,6 @@ export const DRAG_HANDLE_ATTR = 'data-drag-handle';
 
 /** Class on the row being dragged. */
 export const DRAGGED_ROW_CLASS = 'dg-row-dragged';
+
+/** Class a column's `cellClassName` returns for an edited value that is not yet saved. */
+export const CHANGED_CELL_CLASS = 'dg-cell-changed';

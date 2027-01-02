@@ -12,6 +12,7 @@ import {PanelHeader} from '../../molecules/PanelHeader';
 import {DataGrid} from './DataGrid';
 import {DataGridProvider} from './DataGridProvider';
 import {DataGridToolbar} from './DataGridToolbar';
+import {CHANGED_CELL_CLASS} from './constants';
 import {rowColorClass} from './tinting';
 
 /* -- sample "owners" data -- */
@@ -316,6 +317,57 @@ export const InPanel: Story = {
       </Panel>
     </DataGridProvider>
   ),
+};
+
+type Rate = {id: number; supplier: string; jan: number; feb: number; mar: number};
+
+const RATES: Rate[] = [
+  {id: 1, supplier: 'Northwind Energy', jan: 312, feb: 318, mar: 320},
+  {id: 2, supplier: 'Riverside Heat', jan: 298, feb: 298, mar: 305},
+  {id: 3, supplier: 'Maple Utilities', jan: 325, feb: 331, mar: 331},
+];
+
+const MONTH_FIELDS = ['jan', 'feb', 'mar'] as const;
+
+const EditingDemo = () => {
+  const [rows, setRows] = useState(RATES);
+  const changed = (row: Rate, field: (typeof MONTH_FIELDS)[number]) =>
+    row[field] !== RATES.find((rate) => rate.id === row.id)?.[field];
+  const columns: GridColDef<Rate>[] = [
+    {field: 'supplier', headerName: 'Supplier', width: 200},
+    ...MONTH_FIELDS.map<GridColDef<Rate>>((field) => ({
+      field,
+      headerName: field[0].toUpperCase() + field.slice(1),
+      type: 'number',
+      width: 110,
+      editable: true,
+      sortable: false,
+      cellClassName: ({row}) => (changed(row, field) ? CHANGED_CELL_CLASS : ''),
+    })),
+  ];
+  return (
+    <DataGrid<Rate>
+      columns={columns}
+      rows={rows}
+      hideFooter
+      getRowHeight={() => 'auto'}
+      processRowUpdate={(next) => {
+        setRows((current) => current.map((row) => (row.id === next.id ? next : row)));
+        return next;
+      }}
+    />
+  );
+};
+
+/**
+ * Editable cells — columns with MUI X `editable: true` get the shared editable-cell frame: dashed
+ * at rest, solid while edited. Double-click a rate or start typing on a focused one, then press
+ * Enter; `processRowUpdate` saves it. A column's `cellClassName` returning `CHANGED_CELL_CLASS`
+ * marks a value changed but not yet saved (here: differing from the loaded rate).
+ */
+export const EditableCells: Story = {
+  parameters: {docs: {canvas: {sourceState: 'none'}}},
+  render: () => <EditingDemo />,
 };
 
 /** Empty state — a configurable `emptyMessage` centered on a `background.paper` surface. */

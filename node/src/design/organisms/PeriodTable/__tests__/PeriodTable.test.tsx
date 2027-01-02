@@ -88,4 +88,22 @@ describe('PeriodTable', () => {
     expect(screen.getByRole('button', {name: 'Rent Mar: blank'})).toBeInTheDocument();
     expect(screen.queryByRole('button', {name: /^Net/})).not.toBeInTheDocument();
   });
+
+  it('marks changed editable cells', () => {
+    render(
+      <PeriodTable
+        {...base}
+        isCellEditable={(row) => row.kind === 'item'}
+        isCellChanged={(row, column) => row.id === 'rent' && column === '2026-02'}
+        onCellClick={vi.fn()}
+      />,
+      {wrapper}
+    );
+    expect(screen.getByRole('button', {name: 'Rent Feb: 1,250'})).toHaveStyle({
+      borderStyle: 'solid',
+    });
+    expect(screen.getByRole('button', {name: 'Rent Jan: 1,200'})).toHaveStyle({
+      borderStyle: 'dashed',
+    });
+  });
 });

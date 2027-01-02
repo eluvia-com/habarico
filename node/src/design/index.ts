@@ -41,6 +41,7 @@ export * from './molecules/CustomDialog';
 export * from './molecules/CustomDialogTitle';
 export * from './molecules/DragHandle';
 export * from './molecules/DraggableImagePanel';
+export * from './molecules/EditableCell';
 export * from './molecules/EnumChip';
 export * from './molecules/GhostPanel';
 export * from './molecules/ImagePanel';
@@ -94,6 +95,7 @@ export * from './contexts/InsidePanelContext';
 export * from './contexts/ValueLocationContext';
 
 // Utils (presentation-only helpers)
+export * from './utils/editableCell';
 export * from './utils/tableActions';
 export {DENSITY_TABLE_PADDING_Y} from './constants';
 

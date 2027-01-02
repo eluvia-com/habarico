@@ -1,18 +1,10 @@
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {varAlpha} from '@design/theme/utils';
-import {
-  Box,
-  ButtonBase,
-  SxProps,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
-  Theme,
-} from '@mui/material';
+import {Box, SxProps, Table, TableBody, TableCell, TableHead, TableRow, Theme} from '@mui/material';
 import {DENSITY_TABLE_PADDING_Y} from '../../constants';
 import type {Density} from '../../layouts/contexts/SettingsContext/types';
+import {EditableCell} from '../../molecules/EditableCell';
+import {EDITABLE_CELL_INSET, editableCellFitSx} from '../../utils/editableCell';
 
 export type PeriodColumn = {key: string; label: string};
 
@@ -66,6 +58,8 @@ export type PeriodTableProps = {
   /** Colours negative values red and positive green. */
   signColors?: boolean;
   isCellEditable?: (row: PeriodRow, column: string) => boolean;
+  /** Marks an editable cell whose value is changed but not yet saved. */
+  isCellChanged?: (row: PeriodRow, column: string) => boolean;
   /** Called with the editable cell's button, to anchor an editor popover. */
   onCellClick?: (row: PeriodRow, column: string, anchor: HTMLElement) => void;
   /** Accessible name of the scrolling region. */
@@ -81,6 +75,8 @@ export type PeriodTableProps = {
 
 const COLUMN_WIDTH = 72;
 const CELL_PADDING_X = 10;
+const EDITABLE_TD_CLASS = 'PeriodTable-editableCell';
+const LINE_SLOT_CLASS = 'PeriodTable-lineSlot';
 
 const ROW_SX: Record<Exclude<PeriodRowKind, 'custom'>, SxProps<Theme>> = {
   item: {},
@@ -119,6 +115,7 @@ export const PeriodTable = ({
   formatValue,
   signColors = false,
   isCellEditable,
+  isCellChanged,
   onCellClick,
   ariaLabel,
   labelWidth = 230,
@@ -177,36 +174,23 @@ export const PeriodTable = ({
       <TableCell
         key={column.key}
         align={'right'}
+        className={editable ? EDITABLE_TD_CLASS : undefined}
         sx={[
           {
             minWidth: COLUMN_WIDTH,
             color: value == null ? undefined : valueColor(value),
             fontWeight: row.kind === 'item' ? undefined : 700,
           },
-          editable ? {py: 0.5, px: 0.5} : {},
           columnSx(column.key),
         ]}
       >
         {editable ? (
-          <ButtonBase
-            onClick={(event) => onCellClick(row, column.key, event.currentTarget)}
+          <EditableCell
+            value={text}
+            onClick={(anchor) => onCellClick(row, column.key, anchor)}
             aria-label={`${rowName(row)} ${column.label}: ${text || emptyCell}`.trim()}
-            sx={(theme) => ({
-              width: '100%',
-              justifyContent: 'flex-end',
-              minHeight: 30,
-              px: 1,
-              borderRadius: `${theme.radius.sm}px`,
-              font: 'inherit',
-              color: 'inherit',
-              border: `1px dashed ${varAlpha(theme.palette.primary.mainChannel, 0.4)}`,
-              backgroundColor: varAlpha(theme.palette.primary.mainChannel, 0.04),
-              '&:hover': {backgroundColor: varAlpha(theme.palette.primary.mainChannel, 0.12)},
-              '&.Mui-focusVisible': {outline: `2px solid ${theme.palette.primary.main}`},
-            })}
-          >
-            {text}
-          </ButtonBase>
+            changed={isCellChanged?.(row, column.key)}
+          />
         ) : (
           text
         )}
@@ -233,6 +217,18 @@ export const PeriodTable = ({
           '& .MuiTableCell-root': {
             px: `${CELL_PADDING_X}px`,
             py: DENSITY_TABLE_PADDING_Y[density],
+          },
+          [`& .MuiTableCell-root.${EDITABLE_TD_CLASS}`]: {px: `${EDITABLE_CELL_INSET}px`},
+          [`& .${EDITABLE_TD_CLASS} .MuiButtonBase-root`]: editableCellFitSx(
+            theme.spacing(DENSITY_TABLE_PADDING_Y[density])
+          ),
+          // Controls in the label cell count as one line of text, so they never make a row taller
+          // than its density; a taller control reaches into the cell padding.
+          [`& .${LINE_SLOT_CLASS}`]: {
+            height: '1lh',
+            display: 'flex',
+            alignItems: 'center',
+            flexShrink: 0,
           },
         }),
         ...(Array.isArray(sx) ? sx : [sx]),
@@ -290,7 +286,9 @@ export const PeriodTable = ({
             if (row.kind === 'custom') {
               return (
                 <TableRow key={row.id} sx={separatorSx}>
-                  <TableCell sx={stickySx}>{row.render?.()}</TableCell>
+                  <TableCell sx={stickySx}>
+                    <Box className={LINE_SLOT_CLASS}>{row.render?.()}</Box>
+                  </TableCell>
                   <TableCell colSpan={columns.length} />
                 </TableRow>
               );
@@ -311,9 +309,9 @@ export const PeriodTable = ({
                   ]}
                 >
                   <Box sx={{display: 'flex', alignItems: 'center', gap: 0.5}}>
-                    {row.labelStart}
+                    {row.labelStart && <Box className={LINE_SLOT_CLASS}>{row.labelStart}</Box>}
                     <Box sx={{flex: 1, minWidth: 0}}>{row.label}</Box>
-                    {row.labelEnd}
+                    {row.labelEnd && <Box className={LINE_SLOT_CLASS}>{row.labelEnd}</Box>}
                   </Box>
                 </TableCell>
                 {columns.map((column) => cell(row, column))}

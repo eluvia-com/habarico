@@ -12,7 +12,15 @@
 - `BulkActionsBar`: a list header's selection bar with a select-all checkbox, the bar's content
   while nothing is selected and the count with the bulk actions once something is. (HAB-1110)
 - `PeriodTable`: values over periods with a sticky label column, period bands, group, total and
-  grand-total rows, a highlighted period, editable cells and a locale number format. (HAB-1110)
+  grand-total rows, a highlighted period, editable cells and a locale number format; its rows
+  follow `density` like `DataTable`, controls in the label cell included. (HAB-1110)
+- A standard look for editable table cells: a dashed primary frame, stronger on hover, solid
+  while focused or edited, and a solid frame on a stronger surface for a changed, unsaved value.
+  `EditableCell` draws it as a button that anchors the caller's editor; `DataGrid` draws it on MUI X
+  `editable` columns, with `CHANGED_CELL_CLASS` from `cellClassName` for a changed value; the
+  styles are shared in `editableCellFrameSx`, `editableCellHoverSx` and `editableCellActiveSx`,
+  and `editableCellFitSx` fits an `EditableCell` into a table cell without making the row taller.
+  `PeriodTable` uses `EditableCell` and takes `isCellChanged`. (HAB-1110)
 - `ObjectHero` has a `variant`: `band` (the default) sits on the page background, `card` is a
   paper surface with a compact heading. Both take label–value `facts`, a headline `value`,
   `actions` and grouped `details` that expand under a chevron toggle (`detailsOpen`,
@@ -53,6 +61,7 @@
 
 ### Changed
 
+- `DataGrid` frames the cells of MUI X `editable` columns as editable cells. (HAB-1110)
 - **BREAKING:** `DataGridToolbar` renders `medium` icon buttons by default, like the admin list
   toolbar; pass `size="small"` for the previous look. (HAB-1110)
 - The Storybook stories and their demo data are in English. (HAB-1108)
