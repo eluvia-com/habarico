@@ -64,6 +64,7 @@ export * from './molecules/SectionHeader';
 export * from './molecules/TreeSelect';
 
 // Organisms (self-contained, complex sections)
+export * from './organisms/BulkActionsBar';
 export * from './organisms/ConfirmDialog';
 export * from './organisms/DashboardGrid';
 export * from './organisms/DataGrid';
@@ -73,6 +74,7 @@ export * from './organisms/Gallery';
 export * from './organisms/InspectorPanel';
 export * from './organisms/ObjectHero';
 export * from './organisms/PanelGrid';
+export * from './organisms/PeriodTable';
 export * from './organisms/SidePanel';
 export * from './organisms/UploadArea';
 

@@ -4,6 +4,15 @@
 
 ### Added
 
+- `DataGrid` reorders its rows with `onRowOrderChange(id, index)`: a leading column of drag
+  handles, moved by the pointer (the rows move live, the dragged one highlighted) or a step at a
+  time by the arrow keys; `labels.dragHandle` names them. It turns column sorting and
+  virtualization off, and a row moves only within the current page. (HAB-1110)
+- `DataGridToolbar` takes `size` and `labels` for its built-in buttons. (HAB-1110)
+- `BulkActionsBar`: a list header's selection bar with a select-all checkbox, the bar's content
+  while nothing is selected and the count with the bulk actions once something is. (HAB-1110)
+- `PeriodTable`: values over periods with a sticky label column, period bands, group, total and
+  grand-total rows, a highlighted period, editable cells and a locale number format. (HAB-1110)
 - `ObjectHero` has a `variant`: `band` (the default) sits on the page background, `card` is a
   paper surface with a compact heading. Both take label–value `facts`, a headline `value`,
   `actions` and grouped `details` that expand under a chevron toggle (`detailsOpen`,
@@ -44,6 +53,8 @@
 
 ### Changed
 
+- **BREAKING:** `DataGridToolbar` renders `medium` icon buttons by default, like the admin list
+  toolbar; pass `size="small"` for the previous look. (HAB-1110)
 - The Storybook stories and their demo data are in English. (HAB-1108)
 - `ObjectHero` draws its metrics as `KpiTile`s (label above the figure) and every status as a
   large `StatusDot`: a status `icon` is a glyph inside the dot, the same size as a plain dot.

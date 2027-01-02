@@ -1,5 +1,9 @@
-export {DataGrid, type DataGridProps} from './DataGrid';
-export {DataGridToolbar, type DataGridToolbarProps} from './DataGridToolbar';
+export {DataGrid, type DataGridLabels, type DataGridProps} from './DataGrid';
+export {
+  DataGridToolbar,
+  type DataGridToolbarLabels,
+  type DataGridToolbarProps,
+} from './DataGridToolbar';
 export {DataGridProvider, type DataGridProviderProps} from './DataGridProvider';
 export {
   useDataGridContext,

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {Box, Chip, Typography} from '@mui/material';
 import type {GridColDef} from '@mui/x-data-grid';
 import {Meta, StoryObj} from '@storybook/react-vite';
@@ -143,11 +143,12 @@ const meta: Meta<typeof DataGrid> = {
           '(linked clients, contracts, documents) that have their own edit forms — as opposed to ' +
           'the simpler `DataTable` for nested objects edited in bulk. It owns pagination, sorting, ' +
           'columns and per-row actions in a right-pinned column, and it can stand alone as a view. ' +
-          'Pure pass-through: every MUI X prop works; it only adds `rowActions`, the redesign style ' +
+          'Pure pass-through: every MUI X prop works; it only adds `rowActions`, row reordering ' +
+          '(`onRowOrderChange`), the redesign style ' +
           '(neutral header band, hover/selected tints, per-row `color-*` tinting) and sensible ' +
           'defaults (single-click selection, no column menu/filter, auto height). Backend filters ' +
-          'are out of scope. Compose the separate **`DataGridToolbar`** (columns / fit / reset sort) ' +
-          'by wrapping both in a **`DataGridProvider`** that shares the grid API.',
+          'are out of scope. Compose the separate **`DataGridToolbar`** (columns / fit / reset sort; ' +
+          '`size` and `labels`) by wrapping both in a **`DataGridProvider`** that shares the grid API.',
       },
     },
     controls: {include: ['density', 'stripedRows', 'checkboxSelection', 'disableRowHighlight']},
@@ -285,6 +286,36 @@ export const InPanel: Story = {
       </Panel>
     </DataGridProvider>
   ),
+};
+
+const ReorderDemo = () => {
+  const [rows, setRows] = useState(OWNERS);
+  const move = (id: unknown, index: number) =>
+    setRows((current) => {
+      const moved = current.find((row) => row.id === id);
+      if (!moved) return current;
+      const rest = current.filter((row) => row.id !== id);
+      return [...rest.slice(0, index), moved, ...rest.slice(index)];
+    });
+  return (
+    <DataGrid<Owner>
+      columns={OWNER_COLUMNS}
+      rows={rows}
+      onRowOrderChange={move}
+      getRowHeight={() => 'auto'}
+    />
+  );
+};
+
+/**
+ * Row reordering — `onRowOrderChange` adds a leading column of drag handles. Drag a row by its
+ * handle (the rows move live and the dragged one is highlighted) or focus a handle and press the
+ * up and down arrows; the callback gets the row id and its new index in `rows`. It turns column
+ * sorting and virtualization off, and a row moves only within the current page.
+ */
+export const RowReorder: Story = {
+  parameters: {docs: {canvas: {sourceState: 'none'}}},
+  render: () => <ReorderDemo />,
 };
 
 /** Empty state — a configurable `emptyMessage` centered on a `background.paper` surface. */
