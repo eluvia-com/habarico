@@ -264,30 +264,6 @@ export const RowTinting: Story = {
   },
 };
 
-/**
- * Inside a `Panel` with a composed toolbar — the toolbar lives in the `PanelHeader` actions slot
- * yet drives the grid via the shared `DataGridProvider` (an "Owners" panel). `PanelContent`
- * is full-bleed so the grid meets the panel edges.
- */
-export const InPanel: Story = {
-  parameters: {docs: {canvas: {sourceState: 'none'}}},
-  render: () => (
-    <DataGridProvider>
-      <Panel sx={{maxWidth: 860}}>
-        <PanelHeader label={'Owners'} icon={IconType.Group} actions={<DataGridToolbar />} />
-        <PanelContent paddingSize={'none'}>
-          <DataGrid<Owner>
-            columns={OWNER_COLUMNS}
-            rows={OWNERS}
-            rowActions={() => <OwnerActions />}
-            getRowHeight={() => 'auto'}
-          />
-        </PanelContent>
-      </Panel>
-    </DataGridProvider>
-  ),
-};
-
 const ReorderDemo = () => {
   const [rows, setRows] = useState(OWNERS);
   const move = (id: unknown, index: number) =>
@@ -316,6 +292,30 @@ const ReorderDemo = () => {
 export const RowReorder: Story = {
   parameters: {docs: {canvas: {sourceState: 'none'}}},
   render: () => <ReorderDemo />,
+};
+
+/**
+ * Inside a `Panel` with a composed toolbar — the toolbar lives in the `PanelHeader` actions slot
+ * yet drives the grid via the shared `DataGridProvider` (an "Owners" panel). `PanelContent`
+ * is full-bleed so the grid meets the panel edges.
+ */
+export const InPanel: Story = {
+  parameters: {docs: {canvas: {sourceState: 'none'}}},
+  render: () => (
+    <DataGridProvider>
+      <Panel sx={{maxWidth: 860}}>
+        <PanelHeader label={'Owners'} icon={IconType.Group} actions={<DataGridToolbar />} />
+        <PanelContent paddingSize={'none'}>
+          <DataGrid<Owner>
+            columns={OWNER_COLUMNS}
+            rows={OWNERS}
+            rowActions={() => <OwnerActions />}
+            getRowHeight={() => 'auto'}
+          />
+        </PanelContent>
+      </Panel>
+    </DataGridProvider>
+  ),
 };
 
 /** Empty state — a configurable `emptyMessage` centered on a `background.paper` surface. */

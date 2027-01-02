@@ -1,6 +1,8 @@
 import React, {useState} from 'react';
+import {Button, IconButton, InputBase} from '@mui/material';
 import {Meta, StoryObj} from '@storybook/react-vite';
 import {padDecorator} from '../../_storyKit';
+import {Icon, IconType} from '../../atoms/Icon';
 import {Panel} from '../../molecules/Panel';
 import {PanelContent} from '../../molecules/PanelContent';
 import {type PeriodRow, PeriodTable} from './PeriodTable';
@@ -132,31 +134,151 @@ export const EditableCells: Story = {
   render: () => <EditableDemo />,
 };
 
-/** `custom` rows carry their own content, e.g. an add-row control; labels can hold controls. */
-export const CustomRows: Story = {
-  parameters: {controls: {include: []}, docs: {canvas: {sourceState: 'none'}}},
-  render: () => (
+const SIX_MONTHS = COLUMNS.slice(0, 6);
+const emptyValues = () => Object.fromEntries(SIX_MONTHS.map((column) => [column.key, 0]));
+
+type OneOff = {id: number; name: string; values: Record<string, number>};
+
+type RowNameProps = {
+  name: string;
+  autoFocus: boolean;
+  /** Saves the trimmed name; an empty one keeps the previous name. */
+  onCommit: (name: string) => void;
+};
+
+/** A row's name edited in place: reads as text, framed on hover and focus. */
+const RowName = ({name, autoFocus, onCommit}: RowNameProps) => {
+  const [draft, setDraft] = useState(name);
+  const [savedName, setSavedName] = useState(name);
+  if (name !== savedName) {
+    setSavedName(name);
+    setDraft(name);
+  }
+  return (
+    <InputBase
+      value={draft}
+      autoFocus={autoFocus}
+      placeholder={'Item name'}
+      onChange={(event) => setDraft(event.target.value)}
+      onBlur={() => onCommit(draft.trim())}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter') (event.target as HTMLInputElement).blur();
+        if (event.key === 'Escape') setDraft(name);
+      }}
+      inputProps={{'aria-label': name ? `Name of ${name}` : 'Name of the new item'}}
+      sx={(theme) => ({
+        width: '100%',
+        font: 'inherit',
+        px: 0.5,
+        borderRadius: `${theme.radius.sm}px`,
+        border: '1px solid transparent',
+        '&:hover': {borderColor: theme.palette.divider},
+        '&.Mui-focused': {borderColor: theme.palette.primary.main},
+      })}
+    />
+  );
+};
+
+const CustomRowsDemo = () => {
+  const [items, setItems] = useState<OneOff[]>([
+    {id: 1, name: 'Roof repair', values: {...emptyValues(), [keyOf(3)]: -4200}},
+    {id: 2, name: 'Insurance payout', values: {...emptyValues(), [keyOf(4)]: 3000}},
+  ]);
+  // The new row whose name field takes the focus.
+  const [focusId, setFocusId] = useState<number | null>(null);
+  const add = () => {
+    const id = Math.max(0, ...items.map((item) => item.id)) + 1;
+    setItems((current) => [...current, {id, name: '', values: emptyValues()}]);
+    setFocusId(id);
+  };
+  // A name left empty keeps the previous one; a new row that never got one is dropped.
+  const rename = (id: number, name: string) => {
+    setFocusId(null);
+    setItems((current) =>
+      current
+        .map((item) => (item.id === id && name ? {...item, name} : item))
+        .filter((item) => item.name !== '')
+    );
+  };
+  const remove = (id: number) => setItems((current) => current.filter((item) => item.id !== id));
+  const bump = (id: number, column: string) =>
+    setItems((current) =>
+      current.map((item) =>
+        item.id === id
+          ? {...item, values: {...item.values, [column]: item.values[column] - 100}}
+          : item
+      )
+    );
+  const total = Object.fromEntries(
+    SIX_MONTHS.map((column) => [
+      column.key,
+      items.reduce((sum, item) => sum + item.values[column.key], 0),
+    ])
+  );
+
+  const rows: PeriodRow[] = [
+    {id: 'one-offs', kind: 'group', label: 'One-off items', values: total},
+    ...items.map<PeriodRow>((item) => ({
+      id: `item-${item.id}`,
+      kind: 'item',
+      label: (
+        <RowName
+          name={item.name}
+          autoFocus={focusId === item.id}
+          onCommit={(name) => rename(item.id, name)}
+        />
+      ),
+      ariaLabel: item.name || 'New item',
+      values: item.values,
+      labelEnd: (
+        <IconButton
+          size={'small'}
+          aria-label={`Delete ${item.name || 'new item'}`}
+          onClick={() => remove(item.id)}
+        >
+          <Icon icon={IconType.Close} size={16} />
+        </IconButton>
+      ),
+    })),
+    {
+      id: 'add-row',
+      kind: 'custom',
+      render: () => (
+        <Button size={'small'} startIcon={<Icon icon={IconType.Add} size={16} />} onClick={add}>
+          New row
+        </Button>
+      ),
+    },
+    {id: 'net', kind: 'grandTotal', label: 'Net one-offs', values: total},
+  ];
+
+  return (
     <Panel>
       <PanelContent paddingSize={'none'}>
         <PeriodTable
-          columns={COLUMNS.slice(0, 6)}
-          rows={[
-            ...ROWS.slice(0, 3),
-            {
-              id: 'add',
-              kind: 'custom',
-              render: () => (
-                <button type={'button'} style={{font: 'inherit'}}>
-                  + New row
-                </button>
-              ),
-            },
-          ]}
+          columns={SIX_MONTHS}
+          rows={rows}
           labelHeader={'Item'}
-          ariaLabel={'Income'}
+          ariaLabel={'One-off items'}
           locale={'en-US'}
+          signColors
+          isCellEditable={(row) => row.kind === 'item'}
+          onCellClick={(row, column) => bump(Number(row.id.replace('item-', '')), column)}
         />
       </PanelContent>
     </Panel>
-  ),
+  );
+};
+
+/**
+ * A `custom` row renders its own content across the label cell — here the "New row" button at the
+ * end of a group. A row's `label` can be any node, here a name edited in place (Enter or leaving
+ * the field saves it, Escape reverts it; a new row left without a name is dropped), with
+ * `ariaLabel` naming its editable cells; `labelStart` / `labelEnd` put controls beside the label,
+ * here a delete button. The table only renders the rows; adding, renaming, deleting and editing
+ * change the page's state, and the totals follow it. Click a value to subtract 100.
+ */
+export const CustomRows: Story = {
+  parameters: {controls: {include: []}, docs: {canvas: {sourceState: 'none'}}},
+  render: () => <CustomRowsDemo />,
 };
