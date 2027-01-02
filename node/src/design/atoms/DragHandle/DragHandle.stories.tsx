@@ -4,7 +4,7 @@ import {Row, padDecorator} from '../../_storyKit';
 import {DragHandle} from './DragHandle';
 
 const meta: Meta<typeof DragHandle> = {
-  title: 'design/molecules/DragHandle',
+  title: 'design/atoms/DragHandle',
   component: DragHandle,
   tags: ['autodocs'],
   parameters: {

@@ -15,6 +15,7 @@ export * from './atoms/AvatarField';
 export * from './atoms/Button';
 export * from './atoms/ButtonLoader';
 export * from './atoms/CloseButton';
+export * from './atoms/DragHandle';
 export * from './atoms/EllipsisWithTitle';
 export * from './atoms/EluviaLogo';
 export * from './atoms/FileImagePreview';
@@ -39,7 +40,7 @@ export * from './molecules/ButtonsStack';
 export * from './molecules/ControlBar';
 export * from './molecules/CustomDialog';
 export * from './molecules/CustomDialogTitle';
-export * from './molecules/DragHandle';
+
 export * from './molecules/DraggableImagePanel';
 export * from './molecules/EditableCell';
 export * from './molecules/EnumChip';

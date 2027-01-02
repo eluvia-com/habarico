@@ -1,6 +1,6 @@
 import React from 'react';
 import {Box, CircularProgress, SxProps, Theme} from '@mui/material';
-import {Icon, IconType} from '../../atoms/Icon';
+import {Icon, IconType} from '../Icon';
 
 export type DragHandleProps = {
   /**

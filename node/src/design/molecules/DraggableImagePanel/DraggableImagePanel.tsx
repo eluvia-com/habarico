@@ -2,7 +2,7 @@ import React, {useRef, useState} from 'react';
 import {DraggableCore, type DraggableEventHandler} from 'react-draggable';
 import {getEventClientPoint} from '@foundation/utils/dragEvents';
 import {Box} from '@mui/material';
-import {DragHandle} from '../DragHandle';
+import {DragHandle} from '../../atoms/DragHandle';
 import {ImagePanel, type ImagePanelProps} from '../ImagePanel';
 
 /** Accessible names of the draggable image panel. */
