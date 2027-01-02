@@ -51,6 +51,7 @@ export * from './molecules/KpiTile';
 export * from './molecules/KpiTileGroup';
 export * from './molecules/NavigationHeader';
 export * from './molecules/OverflowToolbar';
+export * from './molecules/PeriodStepper';
 export * from './molecules/Panel';
 export * from './molecules/PanelHeader';
 export * from './molecules/PanelContent';
