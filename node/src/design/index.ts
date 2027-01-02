@@ -73,10 +73,12 @@ export * from './organisms/DataTable';
 export * from './organisms/FormTable';
 export * from './organisms/Gallery';
 export * from './organisms/InspectorPanel';
+export * from './organisms/MonthCalendar';
 export * from './organisms/ObjectHero';
 export * from './organisms/PanelGrid';
 export * from './organisms/PeriodTable';
 export * from './organisms/SidePanel';
+export * from './organisms/TimeSeriesChart';
 export * from './organisms/UploadArea';
 
 // Hooks (presentation-only)
