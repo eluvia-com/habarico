@@ -1,8 +1,9 @@
 import React, {useState} from 'react';
 import {MemoryRouter} from 'react-router-dom';
-import {Button, Stack, Typography} from '@mui/material';
+import {Button, IconButton, Stack, Tooltip, Typography} from '@mui/material';
 import {Meta, StoryObj} from '@storybook/react-vite';
 import {padDecorator} from '../../_storyKit';
+import {Icon, IconType} from '../../atoms/Icon';
 import {Panel} from '../../molecules/Panel';
 import {PanelContent} from '../../molecules/PanelContent';
 import {PanelHeader} from '../../molecules/PanelHeader';
@@ -76,29 +77,53 @@ const shiftMonth = (month: string, by: number) => {
   return date.toISOString().slice(0, 7);
 };
 
+const TODAY = '2026-03-11';
+const THIS_MONTH = TODAY.slice(0, 7);
+
+type MonthStepProps = {title: string; icon: IconType; onClick: () => void};
+
+const MonthStep = ({title, icon, onClick}: MonthStepProps) => (
+  <Tooltip title={title}>
+    <IconButton size={'small'} aria-label={title} onClick={onClick} sx={{width: 32, height: 32}}>
+      <Icon icon={icon} width={18} />
+    </IconButton>
+  </Tooltip>
+);
+
 const SchedulingDemo = () => {
-  const [month, setMonth] = useState('2026-03');
+  const [month, setMonth] = useState(THIS_MONTH);
   const [items, setItems] = useState(ITEMS);
   const [opened, setOpened] = useState<string | null>(null);
   return (
     <Panel>
       <PanelHeader
-        label={monthName(month)}
-        actions={
-          <Stack direction={'row'} spacing={1}>
-            <Button
-              size={'small'}
-              variant={'outlined'}
+        label={
+          <Stack direction={'row'} spacing={0.5} sx={{alignItems: 'center'}}>
+            <MonthStep
+              title={'Previous month'}
+              icon={IconType.ChevronLeft}
               onClick={() => setMonth(shiftMonth(month, -1))}
+            />
+            <Typography
+              variant={'subtitle1'}
+              component={'p'}
+              sx={{minWidth: 150, textAlign: 'center'}}
             >
-              Previous
-            </Button>
+              {monthName(month)}
+            </Typography>
+            <MonthStep
+              title={'Next month'}
+              icon={IconType.ChevronRight}
+              onClick={() => setMonth(shiftMonth(month, 1))}
+            />
             <Button
               size={'small'}
               variant={'outlined'}
-              onClick={() => setMonth(shiftMonth(month, 1))}
+              disabled={month === THIS_MONTH}
+              startIcon={<Icon icon={IconType.CalendarMonth} width={18} />}
+              onClick={() => setMonth(THIS_MONTH)}
             >
-              Next
+              This month
             </Button>
           </Stack>
         }
@@ -107,7 +132,7 @@ const SchedulingDemo = () => {
         <MonthCalendar
           month={month}
           items={items}
-          today={'2026-03-11'}
+          today={TODAY}
           locale={'en-US'}
           labels={{dayClick: 'New event'}}
           onDayClick={(date) =>
@@ -184,7 +209,10 @@ export const Playground: Story = {
   ),
 };
 
-/** Month navigation, a click on a day adding an event and a click on an event reported. */
+/**
+ * Month navigation in the panel header (previous and next month, back to this month), a click on
+ * a day adding an event and a click on an event reported.
+ */
 export const Scheduling: Story = {
   parameters: {controls: {include: []}, docs: {canvas: {sourceState: 'none'}}},
   render: () => <SchedulingDemo />,
