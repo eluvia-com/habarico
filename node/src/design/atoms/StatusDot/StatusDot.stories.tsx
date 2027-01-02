@@ -1,6 +1,7 @@
 import React from 'react';
 import {Meta, StoryObj} from '@storybook/react-vite';
 import {COLOR_TYPES, Row, Showcase, padDecorator} from '../../_storyKit';
+import {IconType} from '../Icon';
 import {StatusDot} from './StatusDot';
 
 const meta = {
@@ -25,7 +26,7 @@ const meta = {
     label: {control: 'text'},
     caption: {control: 'text'},
     title: {control: 'text'},
-    size: {control: 'inline-radio', options: ['small', 'medium']},
+    size: {control: 'inline-radio', options: ['small', 'medium', 'large']},
   },
   args: {
     color: 'success',
@@ -69,12 +70,36 @@ export const Colors: Story = {
   parameters: {controls: {include: []}, docs: {canvas: {sourceState: 'none'}}},
 };
 
-/** `small` for legends and dense rows, `medium` by default. */
+/** `small` for legends and dense rows, `medium` by default, `large` where a glyph goes inside. */
 export const Sizes: Story = {
   render: () => (
     <Row spacing={3}>
       <StatusDot color={'warning'} size={'small'} label={'small'} />
       <StatusDot color={'warning'} size={'medium'} label={'medium'} />
+      <StatusDot color={'warning'} size={'large'} label={'large'} />
+    </Row>
+  ),
+  parameters: {controls: {include: []}, docs: {canvas: {sourceState: 'none'}}},
+};
+
+/** A glyph inside a `large` dot keeps the shape and size of the plain dots beside it. */
+export const WithIcon: Story = {
+  render: () => (
+    <Row spacing={3}>
+      <StatusDot color={'default'} size={'large'} label={'Active property'} />
+      <StatusDot
+        color={'success'}
+        size={'large'}
+        icon={IconType.Check}
+        label={'Profile complete'}
+      />
+      <StatusDot
+        color={'warning'}
+        size={'large'}
+        icon={IconType.Schedule}
+        label={'Awaiting review'}
+      />
+      <StatusDot color={'error'} size={'large'} icon={IconType.Close} label={'Import failed'} />
     </Row>
   ),
   parameters: {controls: {include: []}, docs: {canvas: {sourceState: 'none'}}},

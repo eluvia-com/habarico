@@ -41,6 +41,7 @@ export * from './molecules/CustomDialog';
 export * from './molecules/CustomDialogTitle';
 export * from './molecules/DragHandle';
 export * from './molecules/DraggableImagePanel';
+export * from './molecules/EditableCell';
 export * from './molecules/EnumChip';
 export * from './molecules/GhostPanel';
 export * from './molecules/ImagePanel';
@@ -64,6 +65,7 @@ export * from './molecules/SectionHeader';
 export * from './molecules/TreeSelect';
 
 // Organisms (self-contained, complex sections)
+export * from './organisms/BulkActionsBar';
 export * from './organisms/ConfirmDialog';
 export * from './organisms/DashboardGrid';
 export * from './organisms/DataGrid';
@@ -73,6 +75,7 @@ export * from './organisms/Gallery';
 export * from './organisms/InspectorPanel';
 export * from './organisms/ObjectHero';
 export * from './organisms/PanelGrid';
+export * from './organisms/PeriodTable';
 export * from './organisms/SidePanel';
 export * from './organisms/UploadArea';
 
@@ -92,6 +95,7 @@ export * from './contexts/InsidePanelContext';
 export * from './contexts/ValueLocationContext';
 
 // Utils (presentation-only helpers)
+export * from './utils/editableCell';
 export * from './utils/tableActions';
 export {DENSITY_TABLE_PADDING_Y} from './constants';
 

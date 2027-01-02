@@ -1,6 +1,6 @@
 import React from 'react';
 import {varAlpha} from '@design/theme/utils';
-import {Box, ButtonBase, Theme, Typography} from '@mui/material';
+import {Box, ButtonBase, SxProps, Theme, Typography} from '@mui/material';
 
 /** Whether a change is good, bad or neither; colours the caption. */
 export type KpiTone = 'positive' | 'negative' | 'neutral';
@@ -26,6 +26,8 @@ export type KpiTileProps = {
   controls?: string;
   /** Tab order of the tab; `KpiTileGroup` keeps only the selected tile in it. */
   tabIndex?: number;
+  /** Extra styles merged onto the tile. */
+  sx?: SxProps<Theme>;
 };
 
 const TONE_COLOR: Record<KpiTone, string> = {
@@ -67,7 +69,9 @@ export const KpiTile = ({
   id,
   controls,
   tabIndex,
+  sx,
 }: KpiTileProps) => {
+  const extraSx = Array.isArray(sx) ? sx : [sx];
   const content = (
     <>
       <Typography
@@ -89,7 +93,7 @@ export const KpiTile = ({
 
   if (!onSelect) {
     return (
-      <Box id={id} sx={(theme) => tileStyles(theme, selected)}>
+      <Box id={id} sx={[(theme) => tileStyles(theme, selected), ...extraSx]}>
         {content}
       </Box>
     );
@@ -117,6 +121,7 @@ export const KpiTile = ({
             outlineOffset: 2,
           },
         }),
+        ...extraSx,
       ]}
     >
       {content}

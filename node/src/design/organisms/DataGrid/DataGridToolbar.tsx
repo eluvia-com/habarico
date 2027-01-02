@@ -4,12 +4,30 @@ import {GRID_CHECKBOX_SELECTION_FIELD, GridPreferencePanelsValue} from '@mui/x-d
 import {IconType} from '../../atoms/Icon';
 import {ButtonDefinition, ButtonsStack} from '../../molecules/ButtonsStack';
 import {useDataGridContext} from './DataGridContext';
-import {ACTIONS_FIELD, SPACER_FIELD} from './constants';
+import {ACTIONS_FIELD, DRAG_FIELD, SPACER_FIELD} from './constants';
 
 // The synthetic/fixed columns the "fit columns" pass must leave alone: the actions column sizes
-// itself to its buttons, the spacer only exists to absorb leftover width, and the selection checkbox
-// has a fixed width.
-const NON_AUTOSIZED_FIELDS: string[] = [ACTIONS_FIELD, SPACER_FIELD, GRID_CHECKBOX_SELECTION_FIELD];
+// itself to its buttons, the spacer only exists to absorb leftover width, and the drag handle and
+// selection checkbox have a fixed width.
+const NON_AUTOSIZED_FIELDS: string[] = [
+  ACTIONS_FIELD,
+  SPACER_FIELD,
+  DRAG_FIELD,
+  GRID_CHECKBOX_SELECTION_FIELD,
+];
+
+/** Tooltips and accessible names of the built-in buttons. */
+export type DataGridToolbarLabels = {
+  columns: string;
+  fitColumns: string;
+  resetSort: string;
+};
+
+const DEFAULT_LABELS: DataGridToolbarLabels = {
+  columns: 'Columns',
+  fitColumns: 'Fit columns',
+  resetSort: 'Reset sorting',
+};
 
 export type DataGridToolbarProps = {
   /** Show the column-selection button (opens the grid's columns panel). Defaults to `true`. */
@@ -18,6 +36,9 @@ export type DataGridToolbarProps = {
   autosize?: boolean;
   /** Show the reset-sorting button (clears the sort model). Defaults to `true`. */
   resetSort?: boolean;
+  /** Icon-button size; `medium` like the admin list toolbar, `small` for a dense header. */
+  size?: 'small' | 'medium';
+  labels?: Partial<DataGridToolbarLabels>;
   /** Extra buttons appended after the built-in ones. */
   children?: React.ReactNode;
   /** Extra styles merged onto the toolbar row. */
@@ -34,10 +55,13 @@ export const DataGridToolbar = ({
   columns = true,
   autosize = true,
   resetSort = true,
+  size = 'medium',
+  labels,
   children,
   sx,
 }: DataGridToolbarProps) => {
   const {apiRef} = useDataGridContext();
+  const text = {...DEFAULT_LABELS, ...labels};
 
   // The ref is read inside the (deferred) onClick handlers, never during render. Built as a plain
   // literal (spreads, no function call) so the ref-reading handlers only flow through the JSX
@@ -46,7 +70,7 @@ export const DataGridToolbar = ({
     ...(columns
       ? [
           {
-            label: 'Columns',
+            label: text.columns,
             icon: IconType.ViewWeek,
             onClick: () => apiRef.current?.showPreferences(GridPreferencePanelsValue.columns),
           },
@@ -55,7 +79,7 @@ export const DataGridToolbar = ({
     ...(autosize
       ? [
           {
-            label: 'Fit columns',
+            label: text.fitColumns,
             icon: IconType.HorizontalAlignCenter,
             onClick: () => {
               const api = apiRef.current;
@@ -75,7 +99,7 @@ export const DataGridToolbar = ({
     ...(resetSort
       ? [
           {
-            label: 'Reset sorting',
+            label: text.resetSort,
             icon: IconType.SortByAlpha,
             onClick: () => apiRef.current?.setSortModel([]),
           },
@@ -85,7 +109,7 @@ export const DataGridToolbar = ({
 
   return (
     <Stack direction={'row'} spacing={0.5} alignItems={'center'} sx={sx}>
-      <ButtonsStack surface={'iconButton'} size={'small'} buttons={builtins} />
+      <ButtonsStack surface={'iconButton'} size={size} buttons={builtins} />
       {children}
     </Stack>
   );

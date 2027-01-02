@@ -14,3 +14,15 @@ export const SPACER_FIELD = '__spacer__';
 
 /** Class on the wrapper around a row's action buttons — drives the idle/hover opacity. */
 export const ROW_ACTIONS_CLASS = 'dg-row-actions';
+
+/** Field name of the synthetic leading column that hosts each row's drag handle. */
+export const DRAG_FIELD = '__drag__';
+
+/** Attribute marking a row's drag handle, so a keyboard move can give it the focus back. */
+export const DRAG_HANDLE_ATTR = 'data-drag-handle';
+
+/** Class on the row being dragged. */
+export const DRAGGED_ROW_CLASS = 'dg-row-dragged';
+
+/** Class a column's `cellClassName` returns for an edited value that is not yet saved. */
+export const CHANGED_CELL_CLASS = 'dg-cell-changed';

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {Box, Chip, Typography} from '@mui/material';
 import type {GridColDef} from '@mui/x-data-grid';
 import {Meta, StoryObj} from '@storybook/react-vite';
@@ -12,6 +12,7 @@ import {PanelHeader} from '../../molecules/PanelHeader';
 import {DataGrid} from './DataGrid';
 import {DataGridProvider} from './DataGridProvider';
 import {DataGridToolbar} from './DataGridToolbar';
+import {CHANGED_CELL_CLASS} from './constants';
 import {rowColorClass} from './tinting';
 
 /* -- sample "owners" data -- */
@@ -143,11 +144,12 @@ const meta: Meta<typeof DataGrid> = {
           '(linked clients, contracts, documents) that have their own edit forms — as opposed to ' +
           'the simpler `DataTable` for nested objects edited in bulk. It owns pagination, sorting, ' +
           'columns and per-row actions in a right-pinned column, and it can stand alone as a view. ' +
-          'Pure pass-through: every MUI X prop works; it only adds `rowActions`, the redesign style ' +
+          'Pure pass-through: every MUI X prop works; it only adds `rowActions`, row reordering ' +
+          '(`onRowOrderChange`), the redesign style ' +
           '(neutral header band, hover/selected tints, per-row `color-*` tinting) and sensible ' +
           'defaults (single-click selection, no column menu/filter, auto height). Backend filters ' +
-          'are out of scope. Compose the separate **`DataGridToolbar`** (columns / fit / reset sort) ' +
-          'by wrapping both in a **`DataGridProvider`** that shares the grid API.',
+          'are out of scope. Compose the separate **`DataGridToolbar`** (columns / fit / reset sort; ' +
+          '`size` and `labels`) by wrapping both in a **`DataGridProvider`** that shares the grid API.',
       },
     },
     controls: {include: ['density', 'stripedRows', 'checkboxSelection', 'disableRowHighlight']},
@@ -263,6 +265,36 @@ export const RowTinting: Story = {
   },
 };
 
+const ReorderDemo = () => {
+  const [rows, setRows] = useState(OWNERS);
+  const move = (id: unknown, index: number) =>
+    setRows((current) => {
+      const moved = current.find((row) => row.id === id);
+      if (!moved) return current;
+      const rest = current.filter((row) => row.id !== id);
+      return [...rest.slice(0, index), moved, ...rest.slice(index)];
+    });
+  return (
+    <DataGrid<Owner>
+      columns={OWNER_COLUMNS}
+      rows={rows}
+      onRowOrderChange={move}
+      getRowHeight={() => 'auto'}
+    />
+  );
+};
+
+/**
+ * Row reordering — `onRowOrderChange` adds a leading column of drag handles. Drag a row by its
+ * handle (the rows move live and the dragged one is highlighted) or focus a handle and press the
+ * up and down arrows; the callback gets the row id and its new index in `rows`. It turns column
+ * sorting and virtualization off, and a row moves only within the current page.
+ */
+export const RowReorder: Story = {
+  parameters: {docs: {canvas: {sourceState: 'none'}}},
+  render: () => <ReorderDemo />,
+};
+
 /**
  * Inside a `Panel` with a composed toolbar — the toolbar lives in the `PanelHeader` actions slot
  * yet drives the grid via the shared `DataGridProvider` (an "Owners" panel). `PanelContent`
@@ -285,6 +317,57 @@ export const InPanel: Story = {
       </Panel>
     </DataGridProvider>
   ),
+};
+
+type Rate = {id: number; supplier: string; jan: number; feb: number; mar: number};
+
+const RATES: Rate[] = [
+  {id: 1, supplier: 'Northwind Energy', jan: 312, feb: 318, mar: 320},
+  {id: 2, supplier: 'Riverside Heat', jan: 298, feb: 298, mar: 305},
+  {id: 3, supplier: 'Maple Utilities', jan: 325, feb: 331, mar: 331},
+];
+
+const MONTH_FIELDS = ['jan', 'feb', 'mar'] as const;
+
+const EditingDemo = () => {
+  const [rows, setRows] = useState(RATES);
+  const changed = (row: Rate, field: (typeof MONTH_FIELDS)[number]) =>
+    row[field] !== RATES.find((rate) => rate.id === row.id)?.[field];
+  const columns: GridColDef<Rate>[] = [
+    {field: 'supplier', headerName: 'Supplier', width: 200},
+    ...MONTH_FIELDS.map<GridColDef<Rate>>((field) => ({
+      field,
+      headerName: field[0].toUpperCase() + field.slice(1),
+      type: 'number',
+      width: 110,
+      editable: true,
+      sortable: false,
+      cellClassName: ({row}) => (changed(row, field) ? CHANGED_CELL_CLASS : ''),
+    })),
+  ];
+  return (
+    <DataGrid<Rate>
+      columns={columns}
+      rows={rows}
+      hideFooter
+      getRowHeight={() => 'auto'}
+      processRowUpdate={(next) => {
+        setRows((current) => current.map((row) => (row.id === next.id ? next : row)));
+        return next;
+      }}
+    />
+  );
+};
+
+/**
+ * Editable cells — columns with MUI X `editable: true` get the shared editable-cell frame: dashed
+ * at rest, solid while edited. Double-click a rate or start typing on a focused one, then press
+ * Enter; `processRowUpdate` saves it. A column's `cellClassName` returning `CHANGED_CELL_CLASS`
+ * marks a value changed but not yet saved (here: differing from the loaded rate).
+ */
+export const EditableCells: Story = {
+  parameters: {docs: {canvas: {sourceState: 'none'}}},
+  render: () => <EditingDemo />,
 };
 
 /** Empty state — a configurable `emptyMessage` centered on a `background.paper` surface. */

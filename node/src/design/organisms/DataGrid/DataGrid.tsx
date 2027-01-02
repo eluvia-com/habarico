@@ -3,6 +3,7 @@ import {Box} from '@mui/material';
 import {
   GRID_CHECKBOX_SELECTION_FIELD,
   type GridColDef,
+  type GridRowId,
   type GridValidRowModel,
   DataGrid as MuiDataGrid,
   type DataGridProps as MuiDataGridProps,
@@ -11,12 +12,13 @@ import {
 import {Icon, IconType} from '../../atoms/Icon';
 import {ACTIONS_DEFAULT_WIDTH} from '../../utils/tableActions';
 import {useOptionalDataGridApi} from './DataGridContext';
-import {ACTIONS_FIELD, ROW_ACTIONS_CLASS, SPACER_FIELD} from './constants';
+import {ACTIONS_FIELD, DRAG_FIELD, ROW_ACTIONS_CLASS, SPACER_FIELD} from './constants';
 import {dataGridSx} from './dataGridSx';
 import {DENSITY_FACTOR, densityHeaderHeight} from './density';
 import {STRIPED_ROW_CLASS} from './striping';
 import {isRowTinted} from './tinting';
 import {useActionsColumnWidth} from './useActionsColumnWidth';
+import {useRowReorder} from './useRowReorder';
 
 // Flex weight of the synthetic spacer column. Tiny on purpose so any real (flex 1) consumer column
 // out-weighs it to ~0, while it still claims 100% of the leftover width when it is the only flexing
@@ -26,7 +28,12 @@ const SPACER_FLEX = 0.0001;
 // Synthetic helper columns (row actions, flexible spacer, selection checkbox) are internal plumbing —
 // keep them out of the column-selection panel, where they'd otherwise show up as disabled, meaningless
 // rows.
-const HELPER_FIELDS: string[] = [ACTIONS_FIELD, SPACER_FIELD, GRID_CHECKBOX_SELECTION_FIELD];
+const HELPER_FIELDS: string[] = [
+  ACTIONS_FIELD,
+  SPACER_FIELD,
+  DRAG_FIELD,
+  GRID_CHECKBOX_SELECTION_FIELD,
+];
 
 // Sort icons via the design `Icon` wrapper. The grid styles them through the forwarded
 // className; `size` sizes the (otherwise tiny) caret. Typed to `{className?}` only — the
@@ -37,6 +44,14 @@ const SortAscendingIcon = ({className}: {className?: string}) => (
 const SortDescendingIcon = ({className}: {className?: string}) => (
   <Icon icon={IconType.ArrowDropDown} className={className} size={32} />
 );
+
+/** Accessible names of the grid's own controls. */
+export type DataGridLabels = {
+  /** Name of each row's drag handle. */
+  dragHandle: string;
+};
+
+const DEFAULT_LABELS: DataGridLabels = {dragHandle: 'Drag to reorder'};
 
 export type DataGridProps<R extends GridValidRowModel = GridValidRowModel> = MuiDataGridProps<R> & {
   /**
@@ -63,6 +78,13 @@ export type DataGridProps<R extends GridValidRowModel = GridValidRowModel> = Mui
    * semantic-tinted rows (`getRowClassName` → `color-*`), so it never fights the row colors.
    */
   stripedRows?: boolean;
+  /**
+   * Makes the rows reorderable: a leading column of drag handles, moved by the pointer or a step
+   * at a time by the arrow keys. Gets the row and the index in `rows` it was dropped at. Turns
+   * column sorting and virtualization off, and a row moves only within the current page.
+   */
+  onRowOrderChange?: (id: GridRowId, index: number) => void;
+  labels?: Partial<DataGridLabels>;
 };
 
 /**
@@ -92,11 +114,20 @@ export const DataGrid = <R extends GridValidRowModel = GridValidRowModel>({
   density = 'standard',
   columnHeaderHeight: columnHeaderHeightProp,
   getRowClassName: consumerGetRowClassName,
+  onRowOrderChange,
+  labels,
   ...rest
 }: DataGridProps<R>) => {
   const contextApiRef = useOptionalDataGridApi();
   const localApiRef = useGridApiRef();
   const apiRef = apiRefProp ?? contextApiRef ?? localApiRef;
+  const reorder = useRowReorder<R>({
+    apiRef,
+    rows,
+    getRowId: rest.getRowId,
+    onRowOrderChange,
+    label: {...DEFAULT_LABELS, ...labels}.dragHandle,
+  });
 
   // Size the header to match DataTable at this density. `+ 0.5` before the multiply guards against
   // float rounding so `floor(columnHeaderHeight * densityFactor)` lands exactly on the target height.
@@ -129,9 +160,11 @@ export const DataGrid = <R extends GridValidRowModel = GridValidRowModel>({
     [emptyMessage]
   );
 
+  const dragColumn = reorder.enabled ? reorder.dragColumn : null;
   const mergedColumns = useMemo<readonly GridColDef<R>[]>(() => {
+    const leading = dragColumn ? [dragColumn, ...columns] : columns;
     if (!rowActions) {
-      return columns;
+      return leading;
     }
     // A flexible spacer soaks up the leftover width (mirrors the React-Admin datagrid's `__spacer__`)
     // so the actions column sits flush at the right edge instead of trailing the last data column.
@@ -173,8 +206,8 @@ export const DataGrid = <R extends GridValidRowModel = GridValidRowModel>({
         </Box>
       ),
     };
-    return [...columns, spacerColumn, actionsColumn];
-  }, [columns, rowActions, actionsWidth]);
+    return [...leading, spacerColumn, actionsColumn];
+  }, [columns, rowActions, actionsWidth, dragColumn]);
 
   // Pin the actions column to the width of its widest rendered action set (measured from the DOM).
   useActionsColumnWidth({apiRef, autosizeActions, rows, mergedColumns});
@@ -191,14 +224,20 @@ export const DataGrid = <R extends GridValidRowModel = GridValidRowModel>({
   // row, matching DataTable), composing on top of any consumer `getRowClassName`. Semantic-tinted
   // rows opt out so striping never fights the row colors. Left undefined when nothing needs a class.
   const getRowClassName: DataGridProps<R>['getRowClassName'] =
-    stripedRows || consumerGetRowClassName
+    stripedRows || consumerGetRowClassName || reorder.enabled
       ? (params) => {
           const consumerClass = consumerGetRowClassName?.(params) ?? '';
           const striped =
             stripedRows &&
             params.indexRelativeToCurrentPage % 2 === 1 &&
             !isRowTinted(consumerClass);
-          return [consumerClass, striped ? STRIPED_ROW_CLASS : ''].filter(Boolean).join(' ');
+          return [
+            consumerClass,
+            striped ? STRIPED_ROW_CLASS : '',
+            reorder.enabled ? reorder.rowClassName(params) : '',
+          ]
+            .filter(Boolean)
+            .join(' ');
         }
       : undefined;
 
@@ -211,12 +250,15 @@ export const DataGrid = <R extends GridValidRowModel = GridValidRowModel>({
       // A sticky (not Pro-pinned) actions column needs every column in the DOM to stay put.
       {...(rowActions ? {disableVirtualization: true} : {})}
       {...rest}
+      // Reordering measures the rendered rows and keeps `rows` order, so nothing may re-sort or
+      // unmount them.
+      {...(reorder.enabled ? {disableVirtualization: true, disableColumnSorting: true} : {})}
       density={density}
       columnHeaderHeight={columnHeaderHeight}
       getRowClassName={getRowClassName}
       apiRef={apiRef}
       columns={mergedColumns}
-      rows={rows}
+      rows={reorder.enabled ? reorder.shownRows : rows}
       // Sort with a rounded drop-down caret; consumer slots still override.
       slots={{
         columnSortedAscendingIcon: SortAscendingIcon,
@@ -230,6 +272,7 @@ export const DataGrid = <R extends GridValidRowModel = GridValidRowModel>({
       }}
       sx={[
         (theme) => dataGridSx(theme, {rowHighlight: !disableRowHighlight, stripedRows}),
+        ...(reorder.enabled ? [reorder.sx] : []),
         ...(Array.isArray(sx) ? sx : [sx]),
       ]}
     />

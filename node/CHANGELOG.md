@@ -4,6 +4,29 @@
 
 ### Added
 
+- `DataGrid` reorders its rows with `onRowOrderChange(id, index)`: a leading column of drag
+  handles, moved by the pointer (the rows move live, the dragged one highlighted) or a step at a
+  time by the arrow keys; `labels.dragHandle` names them. It turns column sorting and
+  virtualization off, and a row moves only within the current page. (HAB-1110)
+- `DataGridToolbar` takes `size` and `labels` for its built-in buttons. (HAB-1110)
+- `BulkActionsBar`: a list header's selection bar with a select-all checkbox, the bar's content
+  while nothing is selected and the count with the bulk actions once something is. (HAB-1110)
+- `PeriodTable`: values over periods with a sticky label column, period bands, group, total and
+  grand-total rows, a highlighted period, editable cells and a locale number format; its rows
+  follow `density` like `DataTable`, controls in the label cell included. (HAB-1110)
+- A standard look for editable table cells: a dashed primary frame, stronger on hover, solid
+  while focused or edited, and a solid frame on a stronger surface for a changed, unsaved value.
+  `EditableCell` draws it as a button that anchors the caller's editor; `DataGrid` draws it on MUI X
+  `editable` columns, with `CHANGED_CELL_CLASS` from `cellClassName` for a changed value; the
+  styles are shared in `editableCellFrameSx`, `editableCellHoverSx` and `editableCellActiveSx`,
+  and `editableCellFitSx` fits an `EditableCell` into a table cell without making the row taller.
+  `PeriodTable` uses `EditableCell` and takes `isCellChanged`. (HAB-1110)
+- `ObjectHero` has a `variant`: `band` (the default) sits on the page background, `card` is a
+  paper surface with a compact heading. Both take label–value `facts`, a headline `value`,
+  `actions` and grouped `details` that expand under a chevron toggle (`detailsOpen`,
+  `onDetailsOpenChange`, `labels`). A metric takes an optional `caption` and `tone`. (HAB-1109)
+- `KpiTile` takes `sx`. `StatusDot` takes a `large` size (14px) and an `icon` drawn inside the dot.
+  (HAB-1109)
 - `createBrandThemes({shared, light, dark})` builds the light and the dark theme of a brand from
   one configuration; a per-mode value replaces the shared one, grouped options merge key by key.
   (PSNI-453)
@@ -38,7 +61,13 @@
 
 ### Changed
 
+- `DataGrid` frames the cells of MUI X `editable` columns as editable cells. (HAB-1110)
+- **BREAKING:** `DataGridToolbar` renders `medium` icon buttons by default, like the admin list
+  toolbar; pass `size="small"` for the previous look. (HAB-1110)
 - The Storybook stories and their demo data are in English. (HAB-1108)
+- `ObjectHero` draws its metrics as `KpiTile`s (label above the figure) and every status as a
+  large `StatusDot`: a status `icon` is a glyph inside the dot, the same size as a plain dot.
+  (HAB-1109)
 - The global search opens as a floating panel like the settings panel: 8px from the viewport
   edges, rounded corners, the `subtle` background gradient; the results scroll inside it and
   each result type is a `Section` column with a `SectionHeader`, laid out by `PanelGrid` with
