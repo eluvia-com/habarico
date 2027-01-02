@@ -1,12 +1,12 @@
 import React, {useState} from 'react';
 import {MemoryRouter} from 'react-router-dom';
-import {Button, IconButton, Stack, Tooltip, Typography} from '@mui/material';
+import {Typography} from '@mui/material';
 import {Meta, StoryObj} from '@storybook/react-vite';
 import {padDecorator} from '../../_storyKit';
-import {Icon, IconType} from '../../atoms/Icon';
 import {Panel} from '../../molecules/Panel';
 import {PanelContent} from '../../molecules/PanelContent';
 import {PanelHeader} from '../../molecules/PanelHeader';
+import {PeriodStepper} from '../../molecules/PeriodStepper';
 import {MonthCalendar, type MonthCalendarItem} from './MonthCalendar';
 
 const ITEMS: MonthCalendarItem[] = [
@@ -80,16 +80,6 @@ const shiftMonth = (month: string, by: number) => {
 const TODAY = '2026-03-11';
 const THIS_MONTH = TODAY.slice(0, 7);
 
-type MonthStepProps = {title: string; icon: IconType; onClick: () => void};
-
-const MonthStep = ({title, icon, onClick}: MonthStepProps) => (
-  <Tooltip title={title}>
-    <IconButton size={'small'} aria-label={title} onClick={onClick} sx={{width: 32, height: 32}}>
-      <Icon icon={icon} width={18} />
-    </IconButton>
-  </Tooltip>
-);
-
 const SchedulingDemo = () => {
   const [month, setMonth] = useState(THIS_MONTH);
   const [items, setItems] = useState(ITEMS);
@@ -98,34 +88,14 @@ const SchedulingDemo = () => {
     <Panel>
       <PanelHeader
         label={
-          <Stack direction={'row'} spacing={0.5} sx={{alignItems: 'center'}}>
-            <MonthStep
-              title={'Previous month'}
-              icon={IconType.ChevronLeft}
-              onClick={() => setMonth(shiftMonth(month, -1))}
-            />
-            <Typography
-              variant={'subtitle1'}
-              component={'p'}
-              sx={{minWidth: 150, textAlign: 'center'}}
-            >
-              {monthName(month)}
-            </Typography>
-            <MonthStep
-              title={'Next month'}
-              icon={IconType.ChevronRight}
-              onClick={() => setMonth(shiftMonth(month, 1))}
-            />
-            <Button
-              size={'small'}
-              variant={'outlined'}
-              disabled={month === THIS_MONTH}
-              startIcon={<Icon icon={IconType.CalendarMonth} width={18} />}
-              onClick={() => setMonth(THIS_MONTH)}
-            >
-              This month
-            </Button>
-          </Stack>
+          <PeriodStepper
+            label={monthName(month)}
+            labelMinWidth={150}
+            previous={{onClick: () => setMonth(shiftMonth(month, -1))}}
+            next={{onClick: () => setMonth(shiftMonth(month, 1))}}
+            current={{onClick: () => setMonth(THIS_MONTH), disabled: month === THIS_MONTH}}
+            labels={{previous: 'Previous month', next: 'Next month', current: 'This month'}}
+          />
         }
       />
       <PanelContent paddingSize={'none'}>

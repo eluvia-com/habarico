@@ -4,6 +4,11 @@
 
 ### Added
 
+- `PeriodStepper`: steps through periods as previous – label – next – back to the current
+  period. Each step is an `onClick` or a `href` opened through the router and can be `disabled`;
+  `current` is optional. The `label` is a caption or any content, such as date fields, and
+  `labelMinWidth` keeps the arrows in place; `labels` names the arrows and the current button.
+  It knows no calendar: the caller shifts the period and formats its label. (HAB-1115)
 - `MessageList`: a list of messages as e-mail clients show it, with a selection checkbox per item
   (`selected`, `onSelectionChange`), `actions` that replace an item's time on hover and focus,
   `onItemClick` on a click or Enter, `density`, a paging footer and `labels`. Its entry
