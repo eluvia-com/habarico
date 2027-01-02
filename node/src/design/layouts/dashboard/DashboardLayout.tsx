@@ -25,6 +25,7 @@ import {
   AppearanceSlot,
   ArrangementSlot,
   BreadcrumbsSlot,
+  HeaderSlot,
   LanguageSlot,
   LogoSlot,
   MarketingSlot,
@@ -41,6 +42,13 @@ import {Main} from './Main';
 import {NavDesktop} from './NavDesktop';
 import {NavMobile} from './NavMobile';
 
+// An application's own header items sit in a row as tall as the header icons, spaced like them.
+const HeaderSlotItems = ({children}: {children: ReactNode}) => (
+  <Box sx={{display: 'flex', alignItems: 'center', gap: 0.5, minHeight: 40, mx: 0.5}}>
+    {children}
+  </Box>
+);
+
 export type DashboardLayoutProps = {
   sx?: SxProps<Theme>;
   children: ReactNode;
@@ -56,6 +64,7 @@ export type DashboardLayoutProps = {
   search?: SearchSlot;
   breadcrumbs?: BreadcrumbsSlot;
   settings?: SettingsSlot;
+  header?: HeaderSlot;
   marketing?: MarketingSlot;
   status?: StatusSlot;
 };
@@ -75,6 +84,7 @@ export function DashboardLayout({
   search,
   breadcrumbs,
   settings,
+  header,
   marketing,
   status,
 }: DashboardLayoutProps) {
@@ -230,6 +240,7 @@ export function DashboardLayout({
                       />
                     </Box>
                   )}
+                  {header?.start && <HeaderSlotItems>{header.start}</HeaderSlotItems>}
                   {language && <LanguagePopover availableLanguages={language.availableLanguages} />}
                   {showNotifications && (
                     <NotificationsToggle
@@ -248,6 +259,7 @@ export function DashboardLayout({
                       tooltip={settingsConfig?.tooltip}
                     />
                   )}
+                  {header?.end && <HeaderSlotItems>{header.end}</HeaderSlotItems>}
                   {account && (
                     <Box ml={1}>
                       <AccountPopover menuItems={account.menuItems} />

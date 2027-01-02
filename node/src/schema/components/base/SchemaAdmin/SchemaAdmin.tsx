@@ -40,6 +40,7 @@ import {ServiceAuthProvider} from '@admin/providers/types';
 import {withRaDefaults} from '@admin/theme';
 import {
   ArrangementSlot,
+  HeaderSlot,
   LogoComponentType,
   MarketingSlot,
   MenuSlot,
@@ -266,6 +267,8 @@ export type SchemaAdminProps = Omit<
   LogoComponent?: LogoComponentType;
   marketingFooter?: MarketingSlot;
   statusFooter?: StatusSlot;
+  // The application's own header items, around the header icons.
+  header?: HeaderSlot;
   arrangement?: ArrangementSlot;
   contentMaxWidth?: 'sm' | 'md' | 'lg' | 'xl' | false;
   extraMenuItems?: ExtraMenuItem[];
@@ -312,6 +315,7 @@ export const SchemaAdmin = ({
   LogoComponent,
   marketingFooter,
   statusFooter,
+  header,
   arrangement,
   contentMaxWidth = 'xl',
   extraMenuItems,
@@ -376,6 +380,7 @@ export const SchemaAdmin = ({
           availableLanguages={availableLanguages}
           marketing={marketingFooter}
           status={statusFooter}
+          header={header}
           contentMaxWidth={contentMaxWidth}
           arrangement={arrangement}
           columnSelector={columnSelector || false}

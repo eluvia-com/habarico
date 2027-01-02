@@ -2,8 +2,9 @@ import React from 'react';
 import {MemoryRouter} from 'react-router-dom';
 import {HabaricoLogo} from '@design/atoms/HabaricoLogo';
 import {Icon, IconType} from '@design/atoms/Icon';
+import {StatusDot} from '@design/atoms/StatusDot';
 import {ButtonDefinition, ButtonsStack} from '@design/molecules/ButtonsStack';
-import {Card, CardContent, Stack, Typography} from '@mui/material';
+import {Box, Card, CardContent, IconButton, Stack, Tooltip, Typography} from '@mui/material';
 import {Meta, StoryObj} from '@storybook/react-vite';
 import {
   _accountMenuItems,
@@ -223,4 +224,48 @@ const CustomNotificationsDemo = () => (
 export const CustomNotifications: Story = {
   parameters: {controls: {include: []}, docs: {canvas: {sourceState: 'none'}}},
   render: () => <CustomNotificationsDemo />,
+};
+
+// The application's own items: an import status before the header icons, hidden below `sm` where
+// the header has no room for its label, and a help button after them.
+const HeaderItemsDemo = () => (
+  <LayoutMockProvider>
+    <DashboardLayout
+      logo={{Component: HabaricoLogo}}
+      menu={{items: _menuItems}}
+      account={{menuItems: _accountMenuItems}}
+      search={{Component: SearchDemo}}
+      notifications
+      breadcrumbs
+      settings
+      header={{
+        start: (
+          <Box sx={{display: {xs: 'none', sm: 'flex'}}}>
+            <StatusDot color={'warning'} label={'Import running'} caption={'3 of 12'} />
+          </Box>
+        ),
+        end: (
+          <Tooltip title={'Help'}>
+            <IconButton sx={{color: 'text.secondary'}}>
+              <Icon icon={IconType.Help} width={24} />
+            </IconButton>
+          </Tooltip>
+        ),
+      }}
+    >
+      <DashboardContent maxWidth={false}>
+        <HeaderActionsDemo />
+        <PlaceholderContent />
+      </DashboardContent>
+    </DashboardLayout>
+  </LayoutMockProvider>
+);
+
+/**
+ * `header` with the application's own items, which do not depend on the page: `start` follows the
+ * page's actions and the search, `end` follows the header icons and precedes the account.
+ */
+export const HeaderItems: Story = {
+  parameters: {controls: {include: []}, docs: {canvas: {sourceState: 'none'}}},
+  render: () => <HeaderItemsDemo />,
 };

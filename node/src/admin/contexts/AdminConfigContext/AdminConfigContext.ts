@@ -3,6 +3,7 @@ import type {LoginNoticeSlot} from '@admin/components/auth/AuthPage';
 import {
   type ArrangementSlot,
   type BreadcrumbsSlot,
+  type HeaderSlot,
   type LogoSlot,
   type MarketingSlot,
   type MenuSlot,
@@ -23,6 +24,7 @@ export type AdminConfig = {
   marketing?: MarketingSlot;
   status?: StatusSlot;
   breadcrumbs?: BreadcrumbsSlot;
+  header?: HeaderSlot;
   contentMaxWidth?: 'sm' | 'md' | 'lg' | 'xl' | false;
   arrangement?: ArrangementSlot;
   columnSelector?: boolean;

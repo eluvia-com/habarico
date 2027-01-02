@@ -53,6 +53,7 @@ the appearance controls with their defaults.
 | `search` | `SearchSlot` | `true` or `{Component?, tooltip?}` — the global search bar |
 | `breadcrumbs` | `BreadcrumbsSlot` | `true` or `{Component?, icon?}` — the header breadcrumb trail |
 | `settings` | `SettingsSlot` | `true` or `{Component?, labels?, tooltip?}` — the settings drawer |
+| `header` | `HeaderSlot` | `{start?, end?}` — the application's own header items, see [below](#your-own-items-in-the-header) |
 | `marketing` | `MarketingSlot` | `{logo?, label?, href?}` — the marketing block at the bottom of the sidebar |
 | `status` | `StatusSlot` | `{version?, environment?, labels?}` — the version / environment strip |
 | `sx` | `SxProps<Theme>` | MUI style override |
@@ -73,6 +74,33 @@ single line however long either of them is:
 
 The schema-driven page toolbar follows this on its own. Below the `sm` breakpoint the trail has a
 row of its own and nothing is compacted.
+
+## Your own items in the header
+
+The `header` slot takes application-wide items that do not depend on the page, such as an import
+status or a help button. Each is any `ReactNode`:
+
+- `start` follows the page's actions and the search, before the header icons (language,
+  notifications, appearance, page width, settings).
+- `end` follows the header icons, before the account.
+
+They sit in a row as tall as the header icons and spaced like them, and the actions compaction
+leaves them alone: a long trail compacts the page's actions, never these items. The page's actions
+themselves stay with `HeaderActionsPortal`.
+
+```tsx
+<DashboardLayout
+  header={{
+    start: <ImportStatus />,
+    end: <HelpButton />,
+  }}
+>
+  {children}
+</DashboardLayout>
+```
+
+Below the `sm` breakpoint the header row holds only the nav trigger and the icons. An item wider
+than an icon hides itself there, for example with `sx={{display: {xs: 'none', sm: 'flex'}}}`.
 
 ## Notifications
 
@@ -126,11 +154,11 @@ props:
 `LayoutProvider` composes both and is what the dashboard shell needs; the lighter `AuthLayout` and
 `SimpleLayout` need only `SettingsProvider`. On the schema path
 [SchemaAdmin](../base-components/schema-admin.md) sets all of this up — you pass
-`LogoComponent`, `marketingFooter`, `statusFooter`, `arrangement` and `availableLanguages` to it
+`LogoComponent`, `marketingFooter`, `statusFooter`, `header`, `arrangement` and `availableLanguages` to it
 and it fills the slots.
 
 ## See also
 
 - [Menu](../navigation-components/menu.md) — what fills the sidebar
 - [DashboardContent](./dashboard-content.md) — the content container inside the shell
-- [SchemaAdmin](../base-components/schema-admin.md) — `LayoutComponent`, `LogoComponent`, `marketingFooter`, `statusFooter`
+- [SchemaAdmin](../base-components/schema-admin.md) — `LayoutComponent`, `LogoComponent`, `marketingFooter`, `statusFooter`, `header`

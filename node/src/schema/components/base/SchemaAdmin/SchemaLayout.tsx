@@ -44,6 +44,7 @@ export const SchemaLayout = ({children, extraMenuItems, search}: SchemaLayoutPro
     availableLanguages,
     marketing,
     status,
+    header,
     updateIdentity,
     changePassword,
     arrangement,
@@ -66,6 +67,7 @@ export const SchemaLayout = ({children, extraMenuItems, search}: SchemaLayoutPro
       status={status}
       search={hasGlobalSearch && search ? {Component: search} : undefined}
       breadcrumbs={{Component: PortalBreadcrumbsOutlet}}
+      header={header}
       arrangement={arrangement}
       updateIdentity={updateIdentity}
       changePassword={changePassword}

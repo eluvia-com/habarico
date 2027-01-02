@@ -71,6 +71,7 @@ const App = () => (
 | `LogoComponent` | `LogoComponentType` | — | [Logo](/concepts/guides/branding#10-logo) in the menu header and on the pages outside the shell |
 | `marketingFooter` | `MarketingSlot` | — | Marketing block at the bottom of the sidebar — `{logo?, label?, href?}` |
 | `statusFooter` | `StatusSlot` | — | Version / environment strip at the bottom of the sidebar — `{version?, environment?, labels?}` |
+| `header` | `HeaderSlot` | — | The application's own header items — `{start?, end?}`, `start` before the header icons and `end` after them. See [DashboardLayout](../layout-components/dashboard-layout.md#your-own-items-in-the-header) |
 | `arrangement` | `ArrangementSlot` | — | Enables the page-width control in the settings panel; `true` for the defaults, or `{labels?, tooltip?, header?}` |
 | `lightTheme` / `darkTheme` | `object` | built-in themes | MUI themes; build them with `createBrandThemes` — see [Branding](/concepts/guides/branding) |
 | `contentMaxWidth` | `'sm' \| 'md' \| 'lg' \| 'xl' \| false` | `'xl'` | Max width of the content area; `false` removes the cap |

@@ -22,6 +22,7 @@ export const BaseAdminLayout = ({children}: CoreLayoutProps) => {
       marketing={config.marketing}
       status={config.status}
       breadcrumbs={config.breadcrumbs}
+      header={config.header}
       arrangement={config.arrangement}
       updateIdentity={config.updateIdentity}
       changePassword={config.changePassword}

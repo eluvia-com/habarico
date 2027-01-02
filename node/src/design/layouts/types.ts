@@ -168,6 +168,14 @@ export type MarketingSlot = {
   href?: string;
 };
 
+/** The application's own header items, beside the header icons; neither depends on the page. */
+export type HeaderSlot = {
+  /** After the page's actions and the search, before the header icons. */
+  start?: ReactNode;
+  /** After the header icons, before the account. */
+  end?: ReactNode;
+};
+
 export type StatusSlot = {
   version?: string;
   environment?: LayoutEnvironment;

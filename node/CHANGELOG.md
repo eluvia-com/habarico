@@ -4,6 +4,10 @@
 
 ### Added
 
+- `DashboardLayout` takes a `header` slot, `{start?, end?}`, for the application's own header
+  items: `start` follows the page's actions and the search, `end` follows the header icons and
+  precedes the account. The page's actions compact without touching them. `SchemaAdmin`,
+  `BaseAdmin` and `AdminDashboardLayout` pass it on as `header`. (HAB-1114)
 - `PeriodStepper`: steps through periods as previous – label – next – back to the current
   period. Each step is an `onClick` or a `href` opened through the router and can be `disabled`;
   `current` is optional. The `label` is a caption or any content, such as date fields, and

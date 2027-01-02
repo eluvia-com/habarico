@@ -19,6 +19,7 @@ import {useStoreIdentity} from '@admin/hooks/useStoreIdentity';
 import {withRaDefaults} from '@admin/theme';
 import {
   BreadcrumbsSlot,
+  HeaderSlot,
   LogoSlot,
   MarketingSlot,
   MenuSlot,
@@ -77,6 +78,7 @@ export type BaseAdminProps = {
   marketing?: MarketingSlot;
   status?: StatusSlot;
   breadcrumbs?: BreadcrumbsSlot;
+  header?: HeaderSlot;
   contentMaxWidth?: 'sm' | 'md' | 'lg' | 'xl' | false;
   // Icons
   iconsMap?: IconsMap;
@@ -118,6 +120,7 @@ export const BaseAdmin = ({
   marketing,
   status,
   breadcrumbs,
+  header,
   contentMaxWidth,
   iconsMap,
   requireAuth = true,
@@ -175,6 +178,7 @@ export const BaseAdmin = ({
       marketing={marketing}
       status={status}
       breadcrumbs={breadcrumbs}
+      header={header}
       contentMaxWidth={contentMaxWidth}
       onLogout={onLogout}
       loginNotice={loginNotice}

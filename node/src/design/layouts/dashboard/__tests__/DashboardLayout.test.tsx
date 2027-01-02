@@ -8,6 +8,7 @@ import userEvent, {UserEvent} from '@testing-library/user-event';
 import {HabaricoLogo} from '../../../atoms/HabaricoLogo';
 import type {MessageSummary} from '../../../organisms/MessageListItem/types';
 import {LayoutDynamicProvider, useLayoutDynamicContext} from '../../contexts/LayoutDynamicContext';
+import {HeaderActionsPortal} from '../../shared/HeaderActions';
 import {LayoutMenuItem, NotificationsComponentProps, NotificationsSlot} from '../../types';
 import {DashboardLayout} from '../DashboardLayout';
 
@@ -145,5 +146,45 @@ describe('DashboardLayout notifications slot', () => {
     await user.click(bell);
     await user.click(within(screen.getByRole('dialog', {name: 'Inbox'})).getByText('Done'));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+});
+
+describe('DashboardLayout header slot', () => {
+  it('places start after the page actions and search, end after the icons, before the account', async () => {
+    render(
+      <MemoryRouter>
+        <ThemeProvider theme={theme}>
+          <LayoutDynamicProvider currentUser={null}>
+            <DashboardLayout
+              search={{Component: () => null, tooltip: 'Search'}}
+              settings={{tooltip: 'Settings'}}
+              account={{menuItems: [{title: 'Log out', tag: 'logout'}]}}
+              header={{start: <span>Import running</span>, end: <button>Help</button>}}
+            >
+              <HeaderActionsPortal>
+                <button>Edit</button>
+              </HeaderActionsPortal>
+            </DashboardLayout>
+          </LayoutDynamicProvider>
+        </ThemeProvider>
+      </MemoryRouter>
+    );
+    const header = within(screen.getByRole('banner'));
+    const buttons = header.getAllByRole('button');
+    const sequence = [
+      await header.findByRole('button', {name: 'Edit'}),
+      header.getByRole('button', {name: 'Search'}),
+      header.getByText('Import running'),
+      header.getByRole('button', {name: 'Settings'}),
+      header.getByRole('button', {name: 'Help'}),
+      buttons[buttons.length - 1],
+    ];
+
+    expect(sequence.at(-1)).not.toBe(sequence.at(-2));
+    sequence.slice(1).forEach((element, index) => {
+      expect(
+        sequence[index].compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
+    });
   });
 });

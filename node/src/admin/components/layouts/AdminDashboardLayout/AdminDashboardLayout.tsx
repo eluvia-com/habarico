@@ -14,6 +14,7 @@ import {DashboardLayout} from '@design/layouts/dashboard';
 import {
   ArrangementSlot,
   BreadcrumbsSlot,
+  HeaderSlot,
   LayoutAccountMenuItem,
   LayoutLanguage,
   LogoSlot,
@@ -39,6 +40,8 @@ export type AdminDashboardLayoutProps = {
   search?: SearchSlot;
   /** Breadcrumbs feature slot — `true` for the default trail, or `{Component}` for a custom one. */
   breadcrumbs?: BreadcrumbsSlot;
+  /** The application's own header items — `start` before the header icons, `end` after them. */
+  header?: HeaderSlot;
   marketing?: MarketingSlot;
   status?: StatusSlot;
   /**
@@ -90,6 +93,7 @@ export const AdminDashboardLayout = ({
   availableLanguages,
   search,
   breadcrumbs,
+  header,
   marketing,
   status,
   arrangement,
@@ -201,6 +205,7 @@ export const AdminDashboardLayout = ({
           language={availableLanguages ? {availableLanguages} : undefined}
           search={search}
           breadcrumbs={breadcrumbs}
+          header={header}
           marketing={marketing}
           status={status}
           notifications
