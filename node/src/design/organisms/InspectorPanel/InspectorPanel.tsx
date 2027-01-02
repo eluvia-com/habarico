@@ -1,10 +1,10 @@
-import React from 'react';
+import React, {useId} from 'react';
 import {
   Backdrop,
   Box,
   Button,
   Divider,
-  Portal,
+  Modal,
   Slide,
   Stack,
   SxProps,
@@ -17,12 +17,19 @@ import {CloseButton} from '../../atoms/CloseButton';
 import {Icon, IconType} from '../../atoms/Icon';
 import {Scrollbar} from '../../atoms/Scrollbar';
 
+export type InspectorPanelLabels = {
+  /** Accessible name of the close button. */
+  close: string;
+};
+
+const DEFAULT_LABELS: InspectorPanelLabels = {close: 'Close'};
+
 export type InspectorPanelProps = {
   /** Whether the panel (and its backdrop) is visible. */
   open: boolean;
-  /** Called when the backdrop or the close button is clicked. */
+  /** Called on the backdrop, the close button and the Escape key. */
   onClose: () => void;
-  /** Panel heading. */
+  /** Panel heading; it also names the panel's dialog. */
   title: React.ReactNode;
   /** Optional secondary line under the title. */
   subtitle?: React.ReactNode;
@@ -41,6 +48,8 @@ export type InspectorPanelProps = {
   resetIcon?: IconType | string;
   /** Custom footer content, replacing the built-in reset action. */
   footer?: React.ReactNode;
+  /** Label overrides; English fallbacks are used for anything omitted. */
+  labels?: Partial<InspectorPanelLabels>;
   /** Panel width in pixels. */
   width?: number;
   /** Extra styles merged onto the panel surface. */
@@ -48,9 +57,10 @@ export type InspectorPanelProps = {
 };
 
 /**
- * A dismissible panel anchored to the right edge, floating over a dimmed backdrop.
- * Its body is a scrollable column of grouped sections (`InspectorSection`) with an
- * optional footer action (typically "reset"). Shared by application settings and
+ * A dismissible panel anchored to the right edge, floating over a dimmed backdrop. It is a modal
+ * dialog: it closes on Escape, keeps the focus while open and hides the page behind it from
+ * assistive technology. Its body is a scrollable column of grouped sections (`InspectorSection`)
+ * with an optional footer action (typically "reset"). Shared by application settings and
  * advanced filters — keep it presentational: all data and callbacks come via props.
  */
 export const InspectorPanel = ({
@@ -64,102 +74,96 @@ export const InspectorPanel = ({
   resetLabel = 'Reset',
   resetIcon = IconType.Autorenew,
   footer,
+  labels,
   width = 380,
   sx,
 }: InspectorPanelProps) => {
   const theme = useTheme();
+  const titleId = useId();
+  const l = {...DEFAULT_LABELS, ...labels};
   const hasFooter = footer !== undefined || onReset !== undefined;
 
   return (
-    // Portal to `document.body` so the fixed backdrop overlays the whole app (top bar, side nav)
-    // regardless of where the panel is mounted — a toolbar-deep mount would otherwise trap the
-    // backdrop inside a local stacking context and paint it under the layout (a modal-like overlay
-    // must escape its ancestors, exactly as MUI Dialog/Drawer do).
-    <Portal>
-      {/* The backdrop styling (primary tint + blur) comes from the MuiBackdrop theme override, so it
-          matches dialogs; here we only lay the panel out on the right. */}
-      <Backdrop
-        open={open}
-        onClick={onClose}
-        sx={{
-          zIndex: theme.zIndex.modal,
-          justifyContent: 'flex-end',
-          alignItems: 'stretch',
-          p: 1,
-        }}
-      >
-        <Slide direction="left" in={open} mountOnEnter unmountOnExit>
-          <Box
-            // Clicks inside the panel must not bubble to the backdrop (which closes it).
-            onClick={(event) => event.stopPropagation()}
-            sx={{
-              position: 'relative',
-              width,
-              maxWidth: '100%',
-              display: 'flex',
-              flexDirection: 'column',
-              overflow: 'hidden',
-              borderRadius: `${theme.radius.lg}px`,
-              background: theme.palette.background.gradient?.subtle,
-              ...sx,
-            }}
+    // The backdrop styling (primary tint + blur) comes from the MuiBackdrop theme override, so it
+    // matches dialogs. The panel is the modal's content, a sibling of the backdrop, not its child.
+    <Modal open={open} onClose={onClose} closeAfterTransition slots={{backdrop: Backdrop}}>
+      <Slide direction="left" in={open}>
+        <Box
+          role="dialog"
+          aria-modal
+          aria-labelledby={titleId}
+          tabIndex={-1}
+          sx={{
+            position: 'absolute',
+            top: theme.spacing(1),
+            right: theme.spacing(1),
+            bottom: theme.spacing(1),
+            width,
+            maxWidth: `calc(100% - ${theme.spacing(2)})`,
+            display: 'flex',
+            flexDirection: 'column',
+            overflow: 'hidden',
+            outline: 'none',
+            borderRadius: `${theme.radius.lg}px`,
+            background: theme.palette.background.gradient?.subtle,
+            ...sx,
+          }}
+        >
+          <CloseButton onClick={onClose} aria-label={l.close} />
+          <Stack
+            direction="row"
+            spacing={1.5}
+            alignItems="flex-start"
+            sx={{px: 2, py: 1.75, pr: 6}}
           >
-            <CloseButton onClick={onClose} />
-            <Stack
-              direction="row"
-              spacing={1.5}
-              alignItems="flex-start"
-              sx={{px: 2, py: 1.75, pr: 6}}
-            >
-              {icon && (
-                <Box pt={0.5}>
-                  <Icon icon={icon} width={22} sx={{color: 'text.primary'}} />
-                </Box>
-              )}
-              <Box sx={{flexGrow: 1, minWidth: 0}}>
-                <Typography variant="h4" noWrap>
-                  {title}
-                </Typography>
-                {subtitle && (
-                  <Typography variant="body2" sx={{color: 'divider'}}>
-                    {subtitle}
-                  </Typography>
-                )}
-              </Box>
-            </Stack>
-            <Scrollbar fillContent sx={{minHeight: 0}}>
-              {/* No horizontal padding here so the between-section dividers bleed to the
-                panel edges; each section carries its own gutter. */}
-              <Stack divider={<Divider />} spacing={2.5} sx={{py: 2.5}}>
-                {children}
-              </Stack>
-            </Scrollbar>
-            {hasFooter && (
-              <Box
-                sx={{
-                  px: 2,
-                  py: 1.25,
-                  backgroundColor: alpha(theme.palette.background.paper, 0.5),
-                }}
-              >
-                {footer ?? (
-                  <Button
-                    variant="text"
-                    color="inherit"
-                    size="small"
-                    onClick={onReset}
-                    startIcon={<Icon icon={resetIcon} width={18} />}
-                    sx={{color: 'text.secondary'}}
-                  >
-                    {resetLabel}
-                  </Button>
-                )}
+            {icon && (
+              <Box pt={0.5}>
+                <Icon icon={icon} width={22} sx={{color: 'text.primary'}} />
               </Box>
             )}
-          </Box>
-        </Slide>
-      </Backdrop>
-    </Portal>
+            <Box sx={{flexGrow: 1, minWidth: 0}}>
+              <Typography id={titleId} variant="h4" component="h2" noWrap>
+                {title}
+              </Typography>
+              {subtitle && (
+                <Typography variant="body2" sx={{color: 'text.secondary'}}>
+                  {subtitle}
+                </Typography>
+              )}
+            </Box>
+          </Stack>
+          <Scrollbar fillContent sx={{minHeight: 0}}>
+            {/* No horizontal padding here so the between-section dividers bleed to the
+              panel edges; each section carries its own gutter. */}
+            <Stack divider={<Divider />} spacing={2.5} sx={{py: 2.5}}>
+              {children}
+            </Stack>
+          </Scrollbar>
+          {hasFooter && (
+            <Box
+              sx={{
+                px: 2,
+                py: 1.25,
+                backgroundColor: alpha(theme.palette.background.paper, 0.5),
+              }}
+            >
+              {footer ?? (
+                <Button
+                  variant="text"
+                  color="inherit"
+                  size="small"
+                  onClick={onReset}
+                  startIcon={<Icon icon={resetIcon} width={18} />}
+                  sx={{color: 'text.secondary'}}
+                >
+                  {resetLabel}
+                </Button>
+              )}
+            </Box>
+          )}
+        </Box>
+      </Slide>
+    </Modal>
   );
 };
 

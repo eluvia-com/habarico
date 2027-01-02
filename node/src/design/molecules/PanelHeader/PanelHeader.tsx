@@ -15,8 +15,8 @@ import {
   chipClasses,
   useTheme,
 } from '@mui/material';
+import {DragHandle} from '../../atoms/DragHandle';
 import {Icon, IconType} from '../../atoms/Icon';
-import {DragHandle} from '../DragHandle';
 import {usePanelContext} from '../Panel/PanelContext';
 import {HELP_CLASS, PANEL_DRAG_HANDLE_CLASS} from './constants';
 

@@ -38,9 +38,9 @@ app-shell chrome, too app-specific to be an "organism") and `pages/` (story-only
 
 | Directory / file | Contents                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `atoms/`         | Smallest building blocks — do **not** compose other design components. `Button`, `Icon`/`Iconify`/`SvgColor`, `Chip`, the plain surfaces (`Card`, `Paper`, `CardHeader`, `Table`, `Tabs`), form atoms (`TextField`, `OutlinedInput`, `Autocomplete`, `Checkbox`, `Radio`, `PasswordField`, `SearchField`), links (`Link`, `RouterLink`), the semaphore `StatusDot`, and the logos/marks (`EluviaLogo`, `HabaricoLogo`, `NoLogo`, `FlagIcon`, `SocialIcon`).                                                                          |
-| `molecules/`     | A handful of atoms composed into one reusable unit. `Panel` (+ `PanelHeader`/`PanelContent`/`PanelFooter`), `PropertyItem`/`PropertyList`, `InputLayout`, `ActionsStack`, `TreeSelect`, `RichText`, `EnumChip`, `DragHandle`, `CustomDialog` (+ `CustomDialogTitle`), `ImagePanel`/`DraggableImagePanel`/`GhostPanel`, the statistics `KpiTile`/`KpiTileGroup` and `SegmentedProgress`, and the page control strip `ControlBar`, and the editable table cell `EditableCell`.                                                                                                                                                                                                          |
-| `organisms/`     | Self-contained, complex sections. `DataGrid` / `DataTable` / `FormTable` / `PeriodTable`, `BulkActionsBar`, `InspectorPanel`, `ObjectHero`, `Gallery`, `PanelGrid`, `DashboardGrid`, `UploadArea`, `ConfirmDialog`, the chart `TimeSeriesChart` and the month view `MonthCalendar`.                                                                                                                                                                                                                                                                                                                         |
+| `atoms/`         | Smallest building blocks — do **not** compose other design components. `Button`, `Icon`/`Iconify`/`SvgColor`, `Chip`, the plain surfaces (`Card`, `Paper`, `CardHeader`, `Table`, `Tabs`), form atoms (`TextField`, `OutlinedInput`, `Autocomplete`, `Checkbox`, `Radio`, `PasswordField`, `SearchField`), links (`Link`, `RouterLink`), the semaphore `StatusDot`, the drag grip `DragHandle`, and the logos/marks (`EluviaLogo`, `HabaricoLogo`, `NoLogo`, `FlagIcon`, `SocialIcon`).                                                                          |
+| `molecules/`     | A handful of atoms composed into one reusable unit. `Panel` (+ `PanelHeader`/`PanelContent`/`PanelFooter`), `PropertyItem`/`PropertyList`, `InputLayout`, `ActionsStack`, `TreeSelect`, `RichText`, `EnumChip`, `CustomDialog` (+ `CustomDialogTitle`), `ImagePanel`/`DraggableImagePanel`/`GhostPanel`, the statistics `KpiTile`/`KpiTileGroup` and `SegmentedProgress`, and the page control strip `ControlBar`, and the editable table cell `EditableCell`.                                                                                                                                                                                                          |
+| `organisms/`     | Self-contained, complex sections. `DataGrid` / `DataTable` / `FormTable` / `PeriodTable`, `BulkActionsBar`, `InspectorPanel`, `MessageList` / `MessageListItem`, `ObjectHero`, `Gallery`, `PanelGrid`, `DashboardGrid`, `UploadArea`, `ConfirmDialog`, the chart `TimeSeriesChart` and the month view `MonthCalendar`.                                                                                                                                                                                                                                                                                                                         |
 | `layouts/`       | App **shells** and their chrome — fully presentational (props/context-driven, no schema/RA): `DashboardLayout` / `AuthLayout` / `SimpleLayout`, the shared header & navigation parts under `shared/` (app bar, `Menu`, `Breadcrumbs`, `Search`, account / notifications / settings panels, mode & width toggles), and the layout contexts under `contexts/` (`LayoutProvider`, `LayoutDynamicContext`, `SettingsContext`). The `admin` layer wraps these into `AdminDashboardLayout` / `AdminAuthLayout`. |
 | `theme/`         | MUI theme — tokens + component overrides + `ThemeProvider` / `LocaleProvider` (`@design/theme`). `createLightTheme` / `createDarkTheme` / `createBrandThemes` take a brand configuration over the `habarico` defaults; `core/navigation.ts` holds the navigation colours, `composeComponents` lays an application's component overrides over the library's. |
 | `hooks/`         | Presentation-only hooks (local UI state, no data fetching): `useDialog`, `useMenu`, `usePopover`, `useConfirm`.                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -56,7 +56,9 @@ app-shell chrome, too app-specific to be an "organism") and `pages/` (story-only
 Classify by **composition depth**, not by size or importance:
 
 - **atom** — renders on its own; does not import another `@design` component (it may wrap
-  a single MUI atom or an SVG). _Button, Chip, Divider, Icon, SvgColor, EluviaLogo._
+  a single MUI atom or an SVG). `Icon` counts as such a glyph, so a control built of one MUI
+  element and an `Icon` is still an atom. _Button, Chip, Divider, Icon, SvgColor, EluviaLogo,
+  CloseButton, DragHandle._
 - **molecule** — composes a few atoms into one labelled, reusable unit with a bit of local
   behaviour. _Panel (a `Card`/`CardHeader`/`CardContent` compound + `Icon`/`Typography`),
   PropertyItem (label + value/input), InputLayout (fieldset frame + legend), ActionsStack._
@@ -77,6 +79,54 @@ would be a molecule.
 When a component sits on a boundary, place it by the **highest-level thing it composes**
 (a component that composes a molecule is an organism). Reclassifying later is a cheap
 move + a title change — don't over-think the first placement.
+
+### Naming collections
+
+A collection is named by its layout, and its entry by the collection:
+
+- `…Grid` — an MUI X grid with columns, sorting and paging (`DataGrid`), or a layout of panels
+  (`PanelGrid`, `DashboardGrid`).
+- `…Table` — a fixed table with columns (`DataTable`, `FormTable`, `PeriodTable`).
+- `…List` — entries without columns, each a composed block (`PropertyList`, `MessageList`).
+- The entry of a list or a panel layout is `…Item` (`PropertyItem`, `MessageListItem`,
+  `PanelGridItem`); a table's is `…Row` (`FormTableRow`).
+
+### Naming rows and strips
+
+A horizontal row is named by what it belongs to:
+
+- `…Header` — the top row of a container, in the place a `PanelHeader` takes (`CardHeader`,
+  `PanelHeader`, `SectionHeader`, `NavigationHeader` of a tab or wizard box).
+- `…Bar` — a strip of its own, not the header of a container (`ControlBar` on the page background,
+  `BulkActionsBar` above a list).
+- `…Toolbar` — a row of buttons and actions (`DataGridToolbar`, `OverflowToolbar`).
+
+### Naming by role
+
+- `…Toggle` — a header button that opens or switches something: a `…Panel` (`SettingsToggle`),
+  a `…Popover` (`AccountPopover`) or an `…Overlay` (`SearchToggle` → `SearchOverlay`).
+- `…Field` — an input atom (`PasswordField`, `SearchField`, `AvatarField`).
+- `…Dialog` — a modal dialog (`ConfirmDialog`, `CustomDialog`, `HelpDialog`).
+- `…Header` / `…Content` / `…Footer` — the parts of a compound component (`Panel`, `Section`).
+- `Draggable…` — the draggable variant of a component (`DraggableImagePanel`).
+
+### Naming props
+
+- **Labels** — `labels?: Partial<XLabels>`, merged over English defaults in `DEFAULT_LABELS`
+  (`DEFAULT_X_LABELS` when exported). A label that depends on a count is a function of it:
+  `more: (count) => string`. Some older components still take single `xLabel` props; new ones
+  use `labels`.
+- **Controlled state** — a value and `on<Value>Change` (`collapsed` / `onCollapsedChange`,
+  `detailsOpen` / `onDetailsOpenChange`, `selected` / `onSelectionChange`). An overlay takes
+  `open` and `onClose`.
+- **Clicks** — a click on an entry of a collection is `onItemClick(item)`, on a table row
+  `onRowClick`; the entry component itself takes `onClick(item)` (`MessageListItem`).
+- **Appearance** — `variant` for the look, `size` as a subset of `'small' | 'medium' | 'large'`
+  (a number of px for a glyph such as `DragHandle`), `density: Density` for components made of
+  rows, `sx` merged as an array with the caller's last.
+- **Style exports** — a reusable `sx` fragment is `camelCaseSx` (`editableCellFrameSx`), a class
+  name constant is `UPPER_CASE_CLASS` (`CHANGED_CELL_CLASS`), the slot classes of a component are
+  a `…Classes` object (`scrollbarClasses`).
 
 The tier directories deliberately have **no `index.ts`** of their own. `src/design/index.ts`
 re-exports leaf modules directly (e.g. `export * from './molecules/Panel';`), and code that

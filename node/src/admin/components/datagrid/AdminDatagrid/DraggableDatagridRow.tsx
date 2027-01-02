@@ -3,7 +3,7 @@ import React, {forwardRef, useRef} from 'react';
 import {DatagridRowProps, RaRecord, useRecordContext, useTranslate} from 'react-admin';
 import {DraggableCore, type DraggableEventHandler} from 'react-draggable';
 import {DatagridTooltipFn} from '@admin/components/datagrid/DatagridRowTooltip';
-import {DragHandle} from '@design/molecules/DragHandle';
+import {DragHandle} from '@design/atoms/DragHandle';
 import {getEventClientPoint} from '@foundation/utils/dragEvents';
 import {Box, BoxProps} from '@mui/material';
 import {DatagridRow} from './DatagridRow';

@@ -2,7 +2,7 @@ import React, {useRef} from 'react';
 import {DraggableCore, type DraggableEventHandler} from 'react-draggable';
 import {getEventClientPoint} from '@foundation/utils/dragEvents';
 import {Box} from '@mui/material';
-import {DragHandle} from '../../molecules/DragHandle';
+import {DragHandle} from '../../atoms/DragHandle';
 import {DRAG_HANDLE_ATTR} from './constants';
 
 type RowHandleProps = {

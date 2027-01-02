@@ -1,12 +1,14 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import {MemoryRouter, Route, Routes} from 'react-router-dom';
-import {describe, expect, it} from 'vitest';
+import {describe, expect, it, vi} from 'vitest';
 import {createLightTheme} from '@design/theme';
 import {ThemeProvider} from '@mui/material';
 import {render, screen, waitFor, within} from '@testing-library/react';
 import userEvent, {UserEvent} from '@testing-library/user-event';
 import {HabaricoLogo} from '../../../atoms/HabaricoLogo';
-import {LayoutMenuItem} from '../../types';
+import type {MessageSummary} from '../../../organisms/MessageListItem/types';
+import {LayoutDynamicProvider, useLayoutDynamicContext} from '../../contexts/LayoutDynamicContext';
+import {LayoutMenuItem, NotificationsComponentProps, NotificationsSlot} from '../../types';
 import {DashboardLayout} from '../DashboardLayout';
 
 const theme = createLightTheme();
@@ -78,5 +80,70 @@ describe('DashboardLayout mobile nav drawer', () => {
     await user.click(drawer.getByRole('link', {name: 'Categories'}));
 
     await waitFor(() => expect(screen.queryByRole('presentation')).not.toBeInTheDocument());
+  });
+});
+
+const notificationItems: MessageSummary[] = [
+  {
+    id: 1,
+    sender: 'Order desk',
+    subject: 'Order placed',
+    preview: 'Waiting',
+    time: '10:00',
+    unread: true,
+  },
+  {id: 2, sender: 'Warehouse', subject: 'Order shipped', preview: 'On its way', time: '09:00'},
+];
+
+const SeedNotifications = ({children}: {children: React.ReactNode}) => {
+  const {setNotifications} = useLayoutDynamicContext();
+  useEffect(() => setNotifications(notificationItems), [setNotifications]);
+  return <>{children}</>;
+};
+
+const renderWithNotifications = (notifications: NotificationsSlot) =>
+  render(
+    <MemoryRouter>
+      <ThemeProvider theme={theme}>
+        <LayoutDynamicProvider currentUser={null}>
+          <SeedNotifications>
+            <DashboardLayout notifications={notifications}>content</DashboardLayout>
+          </SeedNotifications>
+        </LayoutDynamicProvider>
+      </ThemeProvider>
+    </MemoryRouter>
+  );
+
+describe('DashboardLayout notifications slot', () => {
+  it('counts the unread notifications of the context and closes on an item click', async () => {
+    const onItemClick = vi.fn();
+    renderWithNotifications({tooltip: 'Notifications', onItemClick});
+    const user = userEvent.setup();
+    const bell = await screen.findByRole('button', {name: 'Notifications'});
+    expect(within(bell).getByText('1')).toBeInTheDocument();
+
+    await user.click(bell);
+    const dialog = await screen.findByRole('dialog', {name: 'Notifications'});
+    await user.click(within(dialog).getByText('Order shipped'));
+
+    expect(onItemClick).toHaveBeenCalledWith(notificationItems[1]);
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('opens its own Component and shows its count', async () => {
+    const Inbox = ({open, onClose}: NotificationsComponentProps) =>
+      open ? (
+        <div role={'dialog'} aria-label={'Inbox'}>
+          <button onClick={onClose}>Done</button>
+        </div>
+      ) : null;
+    renderWithNotifications({Component: Inbox, count: 7, tooltip: 'Inbox'});
+    const user = userEvent.setup();
+    const bell = screen.getByRole('button', {name: 'Inbox'});
+    expect(within(bell).getByText('7')).toBeInTheDocument();
+
+    await user.click(bell);
+    await user.click(within(screen.getByRole('dialog', {name: 'Inbox'})).getByText('Done'));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
