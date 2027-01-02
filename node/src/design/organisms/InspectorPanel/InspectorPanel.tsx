@@ -17,6 +17,13 @@ import {CloseButton} from '../../atoms/CloseButton';
 import {Icon, IconType} from '../../atoms/Icon';
 import {Scrollbar} from '../../atoms/Scrollbar';
 
+export type InspectorPanelLabels = {
+  /** Accessible name of the close button. */
+  close: string;
+};
+
+const DEFAULT_LABELS: InspectorPanelLabels = {close: 'Close'};
+
 export type InspectorPanelProps = {
   /** Whether the panel (and its backdrop) is visible. */
   open: boolean;
@@ -41,8 +48,8 @@ export type InspectorPanelProps = {
   resetIcon?: IconType | string;
   /** Custom footer content, replacing the built-in reset action. */
   footer?: React.ReactNode;
-  /** Accessible name of the close button. */
-  closeLabel?: string;
+  /** Label overrides; English fallbacks are used for anything omitted. */
+  labels?: Partial<InspectorPanelLabels>;
   /** Panel width in pixels. */
   width?: number;
   /** Extra styles merged onto the panel surface. */
@@ -67,12 +74,13 @@ export const InspectorPanel = ({
   resetLabel = 'Reset',
   resetIcon = IconType.Autorenew,
   footer,
-  closeLabel = 'Close',
+  labels,
   width = 380,
   sx,
 }: InspectorPanelProps) => {
   const theme = useTheme();
   const titleId = useId();
+  const l = {...DEFAULT_LABELS, ...labels};
   const hasFooter = footer !== undefined || onReset !== undefined;
 
   return (
@@ -101,7 +109,7 @@ export const InspectorPanel = ({
             ...sx,
           }}
         >
-          <CloseButton onClick={onClose} aria-label={closeLabel} />
+          <CloseButton onClick={onClose} aria-label={l.close} />
           <Stack
             direction="row"
             spacing={1.5}

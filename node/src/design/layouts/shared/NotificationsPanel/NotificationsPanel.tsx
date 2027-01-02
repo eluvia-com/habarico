@@ -34,7 +34,7 @@ export const NotificationsPanel = <T extends MessageSummary>({
       icon={IconType.Notifications}
       title={l.title}
       subtitle={totalUnread > 0 ? l.unread(totalUnread) : undefined}
-      closeLabel={l.close}
+      labels={{close: l.close}}
       width={420}
       footer={
         onViewAll ? (
@@ -58,7 +58,7 @@ export const NotificationsPanel = <T extends MessageSummary>({
         <Box>
           <Box component="ul" sx={{listStyle: 'none', m: 0, p: 0}}>
             {items.slice(0, maxItems).map((item) => (
-              <MessageListItem key={item.id} item={item} variant="narrow" onOpen={onItemClick} />
+              <MessageListItem key={item.id} item={item} variant="narrow" onClick={onItemClick} />
             ))}
           </Box>
           {hidden > 0 && (

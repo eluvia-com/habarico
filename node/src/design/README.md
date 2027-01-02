@@ -88,7 +88,45 @@ A collection is named by its layout, and its entry by the collection:
   (`PanelGrid`, `DashboardGrid`).
 - `…Table` — a fixed table with columns (`DataTable`, `FormTable`, `PeriodTable`).
 - `…List` — entries without columns, each a composed block (`PropertyList`, `MessageList`).
-- The entry of a list is `…Item` (`PropertyItem`, `MessageListItem`); `…Row` is a table's.
+- The entry of a list or a panel layout is `…Item` (`PropertyItem`, `MessageListItem`,
+  `PanelGridItem`); a table's is `…Row` (`FormTableRow`).
+
+### Naming rows and strips
+
+A horizontal row is named by what it belongs to:
+
+- `…Header` — the top row of a container, in the place a `PanelHeader` takes (`CardHeader`,
+  `PanelHeader`, `SectionHeader`, `NavigationHeader` of a tab or wizard box).
+- `…Bar` — a strip of its own, not the header of a container (`ControlBar` on the page background,
+  `BulkActionsBar` above a list).
+- `…Toolbar` — a row of buttons and actions (`DataGridToolbar`, `OverflowToolbar`).
+
+### Naming by role
+
+- `…Toggle` — a header button that opens or switches something: a `…Panel` (`SettingsToggle`),
+  a `…Popover` (`AccountPopover`) or an `…Overlay` (`SearchToggle` → `SearchOverlay`).
+- `…Field` — an input atom (`PasswordField`, `SearchField`, `AvatarField`).
+- `…Dialog` — a modal dialog (`ConfirmDialog`, `CustomDialog`, `HelpDialog`).
+- `…Header` / `…Content` / `…Footer` — the parts of a compound component (`Panel`, `Section`).
+- `Draggable…` — the draggable variant of a component (`DraggableImagePanel`).
+
+### Naming props
+
+- **Labels** — `labels?: Partial<XLabels>`, merged over English defaults in `DEFAULT_LABELS`
+  (`DEFAULT_X_LABELS` when exported). A label that depends on a count is a function of it:
+  `more: (count) => string`. Some older components still take single `xLabel` props; new ones
+  use `labels`.
+- **Controlled state** — a value and `on<Value>Change` (`collapsed` / `onCollapsedChange`,
+  `detailsOpen` / `onDetailsOpenChange`, `selected` / `onSelectionChange`). An overlay takes
+  `open` and `onClose`.
+- **Clicks** — a click on an entry of a collection is `onItemClick(item)`, on a table row
+  `onRowClick`; the entry component itself takes `onClick(item)` (`MessageListItem`).
+- **Appearance** — `variant` for the look, `size` as a subset of `'small' | 'medium' | 'large'`
+  (a number of px for a glyph such as `DragHandle`), `density: Density` for components made of
+  rows, `sx` merged as an array with the caller's last.
+- **Style exports** — a reusable `sx` fragment is `camelCaseSx` (`editableCellFrameSx`), a class
+  name constant is `UPPER_CASE_CLASS` (`CHANGED_CELL_CLASS`), the slot classes of a component are
+  a `…Classes` object (`scrollbarClasses`).
 
 The tier directories deliberately have **no `index.ts`** of their own. `src/design/index.ts`
 re-exports leaf modules directly (e.g. `export * from './molecules/Panel';`), and code that

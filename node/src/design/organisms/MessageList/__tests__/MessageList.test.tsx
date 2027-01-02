@@ -23,13 +23,13 @@ const message = (id: number, extra: Partial<MessageSummary> = {}): MessageSummar
 describe('MessageList', () => {
   it('toggles the selection without opening the item', async () => {
     const onSelectionChange = vi.fn();
-    const onOpen = vi.fn();
+    const onItemClick = vi.fn();
     render(
       <MessageList
         items={[message(1), message(2)]}
         selected={[1]}
         onSelectionChange={onSelectionChange}
-        onOpen={onOpen}
+        onItemClick={onItemClick}
       />,
       {wrapper}
     );
@@ -37,7 +37,7 @@ describe('MessageList', () => {
     expect(onSelectionChange).toHaveBeenLastCalledWith([1, 2]);
     await userEvent.click(screen.getByRole('checkbox', {name: 'Select: Subject 1'}));
     expect(onSelectionChange).toHaveBeenLastCalledWith([]);
-    expect(onOpen).not.toHaveBeenCalled();
+    expect(onItemClick).not.toHaveBeenCalled();
   });
 
   it('pages the items', async () => {

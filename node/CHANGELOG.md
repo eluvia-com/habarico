@@ -6,12 +6,13 @@
 
 - `MessageList`: a list of messages as e-mail clients show it, with a selection checkbox per item
   (`selected`, `onSelectionChange`), `actions` that replace an item's time on hover and focus,
-  `onOpen` on a click or Enter, `density`, a paging footer and `labels`. Its entry
+  `onItemClick` on a click or Enter, `density`, a paging footer and `labels`. Its entry
   `MessageListItem` has a `wide` and a `narrow` `variant`; an unread message is bold with an
   accent stripe, which `accentUnread` turns off. Both take a `MessageSummary`. (HAB-1112)
 - `NotificationsPanel` and `DEFAULT_NOTIFICATIONS_LABELS` are exported, so an application can
   show the panel over its own notifications. (HAB-1112)
-- `InspectorPanel` takes `closeLabel`, the accessible name of its close button. (HAB-1112)
+- `InspectorPanel` takes `labels` with `close`, the accessible name of its close button.
+  (HAB-1112)
 - `TimeSeriesChart`: a line chart over a time axis on the MUI X `LineChart`, for statistics
   panels. Series are solid or `dashed` in a palette colour or `grey`, `annotations` draw event
   diamonds and rings around compared values, `current` marks the open period and `legend` draws a

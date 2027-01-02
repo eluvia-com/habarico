@@ -21,11 +21,11 @@ const message = (id: number, extra: Partial<MessageSummary> = {}): MessageSummar
 });
 
 describe('MessageListItem', () => {
-  it('opens on a click and on Enter', async () => {
-    const onOpen = vi.fn();
+  it('is clicked by the pointer and by Enter', async () => {
+    const onClick = vi.fn();
     render(
       <ul>
-        <MessageListItem item={message(1)} onOpen={onOpen} />
+        <MessageListItem item={message(1)} onClick={onClick} />
       </ul>,
       {wrapper}
     );
@@ -33,18 +33,18 @@ describe('MessageListItem', () => {
     await userEvent.click(item);
     item.focus();
     await userEvent.keyboard('{Enter}');
-    expect(onOpen).toHaveBeenCalledTimes(2);
-    expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({id: 1}));
+    expect(onClick).toHaveBeenCalledTimes(2);
+    expect(onClick).toHaveBeenCalledWith(expect.objectContaining({id: 1}));
   });
 
-  it('runs an action without opening the item', async () => {
-    const onOpen = vi.fn();
+  it('runs an action without clicking the item', async () => {
+    const onClick = vi.fn();
     const onDelete = vi.fn();
     render(
       <ul>
         <MessageListItem
           item={message(1)}
-          onOpen={onOpen}
+          onClick={onClick}
           actions={[{label: 'Delete', icon: 'Delete', onClick: onDelete}]}
         />
       </ul>,
@@ -52,10 +52,10 @@ describe('MessageListItem', () => {
     );
     await userEvent.click(screen.getByRole('button', {name: 'Delete', hidden: true}));
     expect(onDelete).toHaveBeenCalledTimes(1);
-    expect(onOpen).not.toHaveBeenCalled();
+    expect(onClick).not.toHaveBeenCalled();
   });
 
-  it('is not focusable without onOpen', () => {
+  it('is not focusable without onClick', () => {
     render(
       <ul>
         <MessageListItem item={message(1)} />

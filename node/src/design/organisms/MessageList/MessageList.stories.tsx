@@ -23,7 +23,7 @@ const SelectionDemo = ({density}: DemoProps) => {
         density={density}
         selected={selected}
         onSelectionChange={setSelected}
-        onOpen={(item) => markRead(item, false)}
+        onItemClick={(item) => markRead(item, false)}
         actions={(item) => [
           {
             label: item.unread ? 'Mark as read' : 'Mark as unread',
@@ -57,12 +57,12 @@ const meta = {
           'wide variant — sender, subject and time on one line, the start of the text below. ' +
           'Unread messages are bold with an accent stripe. With `onSelectionChange` every item ' +
           'gets a checkbox; `actions` returns an item’s icon buttons, which take the place of the ' +
-          'time while it is hovered or focused; `onOpen` fires on a click or Enter. A paging footer ' +
+          'time while it is hovered or focused; `onItemClick` fires on a click or Enter. A paging footer ' +
           'follows. Click a message to mark it read, hover it for the actions.',
       },
       source: {
         transform: (_code: string, {args}: {args: DemoProps}) =>
-          `<MessageList\n  items={items}\n  density="${args.density}"\n  selected={selected}\n  onSelectionChange={setSelected}\n  onOpen={(item) => markRead(item)}\n  actions={(item) => [\n    {label: 'Mark as unread', icon: 'MarkEmailUnread', onClick: () => markUnread(item)},\n    {label: 'Delete', icon: 'Delete', color: 'error', onClick: () => remove(item)},\n  ]}\n/>`,
+          `<MessageList\n  items={items}\n  density="${args.density}"\n  selected={selected}\n  onSelectionChange={setSelected}\n  onItemClick={(item) => markRead(item)}\n  actions={(item) => [\n    {label: 'Mark as unread', icon: 'MarkEmailUnread', onClick: () => markUnread(item)},\n    {label: 'Delete', icon: 'Delete', color: 'error', onClick: () => remove(item)},\n  ]}\n/>`,
       },
     },
     controls: {include: ['density']},

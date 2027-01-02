@@ -14,7 +14,7 @@ export type MessageListProps<T extends MessageSummary> = {
   /** Adds a selection checkbox to each item. */
   onSelectionChange?: (ids: T['id'][]) => void;
   /** A click on an item outside its checkbox and actions, or Enter / Space on it. */
-  onOpen?: (item: T) => void;
+  onItemClick?: (item: T) => void;
   /** An item's actions: small icon buttons that replace its time while it is hovered. */
   actions?: (item: T) => ButtonDefinition[];
   density?: Density;
@@ -33,7 +33,7 @@ export const MessageList = <T extends MessageSummary>({
   items,
   selected = [],
   onSelectionChange,
-  onOpen,
+  onItemClick,
   actions,
   density = 'standard',
   pageSizeOptions = [25, 50, 100],
@@ -70,7 +70,7 @@ export const MessageList = <T extends MessageSummary>({
                       )
                   : undefined
               }
-              onOpen={onOpen}
+              onClick={onItemClick}
               actions={actions?.(item)}
               labels={{select: l.select}}
             />

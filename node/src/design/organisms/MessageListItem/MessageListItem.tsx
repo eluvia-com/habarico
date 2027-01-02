@@ -21,7 +21,7 @@ export type MessageListItemProps<T extends MessageSummary> = {
   /** Shows a selection checkbox. */
   onSelectedChange?: (selected: boolean) => void;
   /** A click on the item outside its checkbox and actions, or Enter / Space on it. */
-  onOpen?: (item: T) => void;
+  onClick?: (item: T) => void;
   /** Small icon buttons that replace the time while the item is hovered or focused. */
   actions?: ButtonDefinition[];
   /** Marks an unread item with an accent stripe and time besides the bold text. */
@@ -41,7 +41,7 @@ export const MessageListItem = <T extends MessageSummary>({
   density = 'standard',
   selected = false,
   onSelectedChange,
-  onOpen,
+  onClick,
   actions = [],
   accentUnread = true,
   labels,
@@ -52,10 +52,10 @@ export const MessageListItem = <T extends MessageSummary>({
   const accent = accentUnread && !!item.unread;
   const hasActions = actions.length > 0;
 
-  const openOnKey = (event: KeyboardEvent) => {
+  const clickOnKey = (event: KeyboardEvent) => {
     if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
       event.preventDefault();
-      onOpen?.(item);
+      onClick?.(item);
     }
   };
 
@@ -119,9 +119,9 @@ export const MessageListItem = <T extends MessageSummary>({
   return (
     <Box
       component="li"
-      tabIndex={onOpen ? 0 : undefined}
-      onClick={onOpen ? () => onOpen(item) : undefined}
-      onKeyDown={onOpen ? openOnKey : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onClick={onClick ? () => onClick(item) : undefined}
+      onKeyDown={onClick ? clickOnKey : undefined}
       sx={[
         (theme) => ({
           display: 'flex',
@@ -133,7 +133,7 @@ export const MessageListItem = <T extends MessageSummary>({
           borderTop: 1,
           borderColor: 'divider',
           '&:first-of-type': {borderTop: 0},
-          cursor: onOpen ? 'pointer' : undefined,
+          cursor: onClick ? 'pointer' : undefined,
           boxShadow: accent ? `inset 3px 0 0 ${theme.palette.primary.main}` : undefined,
           backgroundColor: selected ? alpha(theme.palette.primary.main, 0.08) : undefined,
           outline: 'none',
